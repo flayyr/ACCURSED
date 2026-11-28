@@ -4,6 +4,12 @@ using FMODUnity;
 public class FMODEvents : MonoBehaviour
 {
 
+    [field: Header("Start Music")]
+    [field: SerializeField] public EventReference startMenuMusic { get; private set; }
+
+    [field: Header("Vita Ambience")]
+    [field: SerializeField] public EventReference vitaAmbience { get; private set; }
+
     [field: Header("tall grass walk sfx")]
     [field: SerializeField] public EventReference tallGrassWalkSFX { get; private set; }
     [field: Header("foliage walk sfx")]

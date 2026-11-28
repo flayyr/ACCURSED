@@ -2,11 +2,16 @@ using UnityEngine;
 using FMODUnity;
 using FMOD;
 using FMOD.Studio;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
-
+    private List<EventInstance> eventInstances;
+    private List<StudioEventEmitter> eventEmitters;
     public static AudioManager instance { get; private set; }
+
+    private EventInstance ambienceEventInstance;
 
     private void Awake()
     {
@@ -16,6 +21,41 @@ public class AudioManager : MonoBehaviour
             UnityEngine.Debug.LogError("more than one audio manager in scene");
         }
         instance = this;
+
+        eventInstances = new List<EventInstance>();
+        eventEmitters = new List<StudioEventEmitter>();
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        //Debug.Log("Loaded scene: " + scene.name);
+        //Cleanup();
+
+        if (SceneManager.GetActiveScene().name == "StartMenu")
+        {
+            InitializeAmbience(FMODEvents.instance.startMenuMusic);
+        }
+    }
+
+    private void Start()
+    {
+
+    }
+
+    private void InitializeAmbience(EventReference ambienceEventReference)
+    {
+        ambienceEventInstance = CreateEventInstance(ambienceEventReference);
+        ambienceEventInstance.start();
     }
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
@@ -26,7 +66,22 @@ public class AudioManager : MonoBehaviour
     public EventInstance CreateEventInstance(EventReference eventReference)
     {
         EventInstance eventinstance = RuntimeManager.CreateInstance(eventReference);
+        eventInstances.Add(eventinstance);
         return eventinstance;
+    }
+
+    private void Cleanup()
+    {
+        foreach(EventInstance eventInstance in eventInstances)
+        {
+            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            eventInstance.release();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        Cleanup();
     }
 
 }
