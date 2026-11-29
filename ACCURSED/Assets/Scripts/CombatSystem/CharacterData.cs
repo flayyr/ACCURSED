@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CharacterData : MonoBehaviour
 {
-    const float _horizontalDirectionalPriority = 0.15f;
+    const float _horizontalDirectionalPriority = 0.03f;
 
     [SerializeField] public Collider2D characterCollider;
     [SerializeField] public ContactFilter2D movementCheckContactFilter;

@@ -9,19 +9,25 @@ public class ActionInstance
     public ActionSO actionSO;
     public float queueTime { set; get; }
     public bool skipWindWhenQueued { set; get; } = false;
+    public int priority { set; get; }
+
+
     public bool loaded { set; get; } = false;
     public float finishTime { set; get; } = -1;//time when completed
     public float startTime { set; get; } = -1;//time when wind ended
     public float loadTime { set; get; } = -1;//time when loaded into actionManager
     public bool interrupted { set; get; } = false;
     public FunctionCall onFinish;
+    public FunctionCall onStart;
 
-    public ActionInstance(ActionSO actionSO, float currTime, FunctionCall func=null)
+    public ActionInstance(ActionSO actionSO, float currTime, FunctionCall onFinishFunc=null, FunctionCall onStartFunc = null, int priority=0)
     {
         this.actionSO = actionSO;
         queueTime = currTime;
         skipWindWhenQueued = false;
-        onFinish = func;
+        onFinish = onFinishFunc;
+        onStart = onStartFunc;
+        this.priority = priority;
     }
 
     public void UpdateQueueTime() {
@@ -36,19 +42,26 @@ public class ActionQueuer : MonoBehaviour
 
     [SerializeField] float queueWindow = 0f;
 
-    Queue<ActionInstance> actionQueue;
+    PriorityQueue<ActionInstance> actionQueue;
 
     ActionInstance lastQueuedInstance;
     ActionInstance lastPlayedInstance;
 
     private void Awake()
     {
-        actionQueue = new Queue<ActionInstance>();
+        actionQueue = new PriorityQueue<ActionInstance>();
     }
 
-    public ActionInstance QueueAction(ActionSO attack, ActionInstance.FunctionCall func = null)
+    public ActionInstance QueueAction(ActionSO action, ActionInstance.FunctionCall onFinishFunc = null, ActionInstance.FunctionCall onStartFunc = null, int priority = 0, bool updateIfLatest = false)
     {
-        ActionInstance instance = new ActionInstance(attack, Time.time, func);
+        if (updateIfLatest && action == (lastQueuedInstance!=null)?lastQueuedInstance.actionSO:null) {
+            lastQueuedInstance.queueTime = Time.time;
+            lastQueuedInstance.onFinish = onFinishFunc;
+            lastQueuedInstance.onStart = onStartFunc;
+            return lastQueuedInstance;
+        }
+
+        ActionInstance instance = new ActionInstance(action, Time.time, onFinishFunc, onStartFunc, priority);
         actionQueue.Enqueue(instance);
         lastQueuedInstance = instance;
 
@@ -56,12 +69,6 @@ public class ActionQueuer : MonoBehaviour
         OnActionQueued?.Invoke();
 
         return instance;
-    }
-    public ActionInstance QueueAction(ActionSO attack, ref bool condition, ActionInstance.FunctionCall func = null) {
-        if (condition) {
-            return QueueAction(attack, func);
-        }
-        return null;
     }
 
     public ActionInstance GetNextAction()
@@ -81,6 +88,11 @@ public class ActionQueuer : MonoBehaviour
         }
 
         lastPlayedInstance = actionQueue.Dequeue();
+
+        if(lastPlayedInstance == lastQueuedInstance) {
+            lastQueuedInstance = null;
+        }
+
         return lastPlayedInstance;
     }
 
@@ -101,12 +113,12 @@ public class ActionQueuer : MonoBehaviour
         if (lastQueuedInstance == null)
             return null;
 
-        if(lastQueuedInstance.finishTime != -1) {//latest instance had finished playing;
-            if (lastQueuedInstance.finishTime + queueWindow < Time.time) {//it finished too long ago to be chained
-                lastQueuedInstance = null;
-                return null;
-            }
-        }
+        //if (lastQueuedInstance.finishTime != -1) {//latest instance had finished playing;
+        //    if (lastQueuedInstance.finishTime + queueWindow < Time.time) {//it finished too long ago to be chained
+        //        lastQueuedInstance = null;
+        //        return null;
+        //    }
+        //}
 
         return lastQueuedInstance; 
     }

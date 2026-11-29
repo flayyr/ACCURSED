@@ -16,7 +16,6 @@ public class CharacterAnimatorNew : MonoBehaviour
     [LayoutStart("Library Management", ELayout.FoldoutBox)]
     [SerializeField] SpriteLibrary[] spriteLibraries;
     [SerializeField] private int directionIndex = 2; //0=up, 1=right, 2=down, 3=left
-    [SerializeField] private Transform attackRotator;
     [SerializeField] private List<SpriteLibraryAsset> libraryAssets = new List<SpriteLibraryAsset>();
 
     [LayoutStart("Visual Effects", ELayout.FoldoutBox)]

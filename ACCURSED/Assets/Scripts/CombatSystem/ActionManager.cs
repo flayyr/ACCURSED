@@ -75,6 +75,8 @@ public class ActionManager : MonoBehaviour
     }
 
     private void PerformAction() {
+        cData.currentAction.onStart?.Invoke();
+
         if (cData.currentAction.actionSO.allowDirectionUpdate) {
             cData.UpdateCurrDirection();
         }
