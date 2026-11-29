@@ -106558,22 +106558,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1652451624063166183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7834398076676444368}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1999020abfc6893469fc91bc5d6821de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttacker
-  attackList:
-  - {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
-  - {fileID: 11400000, guid: a3a549e0b60829a4bbc7791b6429129d, type: 2}
-  pickRandomAttack: 0
 --- !u!114 &2064164595605401263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113327,7 +113311,6 @@ GameObject:
   - component: {fileID: 4650013956109406569}
   - component: {fileID: 8526102268997206519}
   - component: {fileID: 2577175077375612931}
-  - component: {fileID: 1652451624063166183}
   - component: {fileID: 8565905479621379309}
   - component: {fileID: 8565905479621379308}
   - component: {fileID: 8565905479621379307}
@@ -113589,11 +113572,11 @@ MonoBehaviour:
     - requirementType: 0
       comparison: 4
       value: 4
-      actionValue: {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
+      actionValue: {fileID: 0}
     - requirementType: 3
       comparison: 2
       value: 3
-      actionValue: {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
+      actionValue: {fileID: 0}
     - requirementType: 4
       comparison: 0
       value: 0
