@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
@@ -37,7 +38,7 @@ public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
     protected override void OnTriggerEnter2D(Collider2D collision) {
         if(collision.gameObject.tag == "Player")
             base.OnTriggerEnter2D(collision);
-        else if(collision.gameObject.tag == "Illusion") {
+        else if(collision.gameObject.tag == "IllusionField") {
             SwitchState(State.broken);
         }
     }
@@ -45,7 +46,7 @@ public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
     protected override void OnTriggerExit2D(Collider2D collision) {
         if (collision.gameObject.tag == "Player")
             base.OnTriggerExit2D(collision);
-        else if (collision.gameObject.tag == "Illusion") {
+        else if (collision.gameObject.tag == "IllusionField") {
             SwitchState(picked ? State.picked : State.bloom);
         }
     }
@@ -95,5 +96,9 @@ public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
 
     public void SetVisibility(bool visible) {
         gameObject.SetActive(visible);
+    }
+
+    public int2 GetSize() {
+        return new int2(1,1);
     }
 }

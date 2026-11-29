@@ -3,6 +3,8 @@ using UnityEngine;
 [DefaultExecutionOrder(100)]
 public class CameraFollowWithMapEdges : MonoBehaviour
 {
+    public static CameraFollowWithMapEdges Instance;
+
     [Header("Target")]
     [SerializeField] private Transform target;
     [SerializeField] private string playerTag = "Player";
@@ -32,9 +34,17 @@ public class CameraFollowWithMapEdges : MonoBehaviour
     [SerializeField] private float smoothTime = 0.08f;
 
     private Vector3 velocity;
+    private float originalCameraSize;
+
+    float limitLeft = float.MinValue;
+    float limitRight = float.MaxValue;
+    float limitBottom = float.MinValue;
+    float limitTop = float.MaxValue;
 
     private void Awake()
     {
+        Instance = this;
+
         if (mainCamera == null)
         {
             mainCamera = GetComponentInChildren<Camera>();
@@ -44,6 +54,8 @@ public class CameraFollowWithMapEdges : MonoBehaviour
         {
             FindPlayerTarget();
         }
+
+        originalCameraSize = mainCamera.orthographicSize;
     }
 
     private void LateUpdate()
@@ -88,11 +100,11 @@ public class CameraFollowWithMapEdges : MonoBehaviour
         float cameraHalfHeight = mainCamera.orthographicSize;
         float cameraHalfWidth = cameraHalfHeight * mainCamera.aspect;
 
-        float minCameraCenterX = mapLeft + cameraHalfWidth;
-        float maxCameraCenterX = mapRight - cameraHalfWidth;
+        float minCameraCenterX = Mathf.Max(mapLeft + cameraHalfWidth, limitLeft);
+        float maxCameraCenterX = Mathf.Min(mapRight - cameraHalfWidth, limitRight);
 
-        float minCameraCenterY = mapBottom + cameraHalfHeight;
-        float maxCameraCenterY = mapTop - cameraHalfHeight;
+        float minCameraCenterY = Mathf.Max(mapBottom + cameraHalfHeight, limitBottom);
+        float maxCameraCenterY = Mathf.Min(mapTop - cameraHalfHeight, limitTop);
 
         Vector3 cameraOffsetFromRig = mainCamera.transform.position - transform.position;
 
@@ -159,11 +171,32 @@ public class CameraFollowWithMapEdges : MonoBehaviour
         FindPlayerTarget();
     }
 
+    public void SetCameraSize(float size) {
+        mainCamera.orthographicSize = size;
+    }
+
+    public void ResetCameraSize() {
+        mainCamera.orthographicSize = originalCameraSize;
+    }
+
     public void SetMapEdges(float left, float right, float bottom, float top)
     {
         mapLeft = left;
         mapRight = right;
         mapBottom = bottom;
         mapTop = top;
+    }
+
+    public void SetCameraLimits(float left, float right, float bottom, float top) {
+        limitLeft = left;
+        limitRight = right;
+        limitBottom = bottom;
+        limitTop = top;
+    }
+    public void ResetCameraLimits() {
+        limitLeft = float.MinValue;
+        limitRight  = float.MaxValue;
+        limitBottom = float.MinValue;
+        limitTop = float.MaxValue;
     }
 }

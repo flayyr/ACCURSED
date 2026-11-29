@@ -1,12 +1,14 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 //[ExecuteAlways]
 [RequireComponent(typeof(ReflectionSprite)), RequireComponent(typeof(DepthSort))]
 public class CustomDynamicLit : MonoBehaviour, ICullable
 {
-    [Header("Toggles")]
+    [Header("Culling")]
     [SerializeField] bool canMove = false;
-    [Tooltip("toggle updating shadow sprites")]
+    [SerializeField] int2 cullingChunkSize = new int2(1,1);
+    [Header("Animated"), Tooltip("toggle updating shadow sprites")]
     [SerializeField] bool isAnimated = false;
     [Header("Normal Map")]
     [SerializeField] Sprite normalMap;
@@ -74,6 +76,7 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
     public void SetUpLitMat()
     {
+
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.material = Resources.Load<Material>("CustomLitMat");
 
@@ -112,17 +115,18 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         //spriteRenderer.SetPropertyBlock(litMatProperty);
 
 
-        //Set up shadows
-        if (shadowMat == null)
-        {
-            return;
-        }
+        ////Set up shadows
+        //if (shadowMat == null)
+        //{
+        //    return;
+        //}
 
         shadowRenderers = new SpriteRenderer[4];
         shadowPrefab = Resources.Load<GameObject>("ShadowPrefab");
         if (useAmbientShadow)
         {
             GameObject shadowObj = Instantiate(shadowPrefab, transform);
+            //Debug.Log(gameObject.name);
             shadowObj.transform.localPosition = Vector3.zero;
             ambientShadowRenderer = shadowObj.GetComponent<SpriteRenderer>();
             ambientShadowRenderer.material = Resources.Load<Material>("SkewShadowMat");
@@ -302,5 +306,9 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         windStrength = other.windStrength;
         topSway = other.topSway;
         topSwayStrength = other.topSwayStrength;
+    }
+
+    public int2 GetSize() {
+        return cullingChunkSize;
     }
 }

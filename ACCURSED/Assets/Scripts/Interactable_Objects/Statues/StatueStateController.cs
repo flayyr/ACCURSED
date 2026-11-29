@@ -8,7 +8,7 @@ public enum StatueVisionState
     Seeing
 }
 
-public class StatueStateController : MonoBehaviour
+public class StatueStateController : MonoBehaviourID
 {
     [Header("State")]
     [Tooltip("Can be changed in the Inspector. During Play Mode, changing this value applies the new state immediately.")]
@@ -41,7 +41,6 @@ public class StatueStateController : MonoBehaviour
     [SerializeField] private string playerTag = "Player";
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private StatueSeeingField seeingField;
-    [SerializeField] private StatueInteractionMessageUI feedbackUI;
 
     private StatueVisionState appliedState;
     private bool hasAppliedState;
@@ -60,6 +59,13 @@ public class StatueStateController : MonoBehaviour
     private void Awake()
     {
         ResolveReferences();
+    }
+
+    private void Start() {
+        StatueVisionState savedState = currentState;
+        if (SavesManager.Instance.TryLoadData("IllusionStatue" + ID, out savedState)) {
+            currentState = savedState;
+        }
         ApplyState(currentState, true);
     }
 
@@ -87,9 +93,8 @@ public class StatueStateController : MonoBehaviour
         float interactionDistanceSqr = interactionDistance * interactionDistance;
 
         bool closeEnough = distanceSqr <= interactionDistanceSqr;
-        bool feedbackBlocking = feedbackUI != null && feedbackUI.IsShowing;
 
-        if (closeEnough && !IsOnCooldown && !feedbackBlocking)
+        if (closeEnough && !IsOnCooldown)
             TryOpenPrompt();
         else
             ClosePrompt();
@@ -100,14 +105,8 @@ public class StatueStateController : MonoBehaviour
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
 
-        if (seeingField == null)
-            seeingField = GetComponentInChildren<StatueSeeingField>(true);
-
-        if (feedbackUI == null)
-            feedbackUI = StatueInteractionMessageUI.Instance;
-
-        if (player == null)
-            FindPlayer();
+        //if (seeingField == null)
+        //    seeingField = GetComponentInChildren<StatueSeeingField>(true);
 
         if (playerInventory == null && player != null)
             playerInventory = player.GetComponent<PlayerInventory>();
@@ -115,15 +114,10 @@ public class StatueStateController : MonoBehaviour
 
     private void FindPlayer()
     {
-        GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
-
-        if (playerObject == null)
-            return;
-
-        player = playerObject.transform;
+        player = PersistentPlayer.Instance.transform;
 
         if (playerInventory == null)
-            playerInventory = playerObject.GetComponent<PlayerInventory>();
+            playerInventory = player.gameObject.GetComponent<PlayerInventory>();
     }
 
     private void TryOpenPrompt()
@@ -269,6 +263,7 @@ public class StatueStateController : MonoBehaviour
         if (seeingField != null)
             seeingField.SetSeeing(state == StatueVisionState.Seeing, instantField);
 
+        SavesManager.Instance.AddData("IllusionStatue"+ID, state);
         StateChanged?.Invoke(state);
     }
 
@@ -295,17 +290,7 @@ public class StatueStateController : MonoBehaviour
 
     private void ShowFeedback(string message)
     {
-        if (feedbackUI == null)
-            feedbackUI = StatueInteractionMessageUI.Instance;
-
-        if (feedbackUI != null)
-        {
-            feedbackUI.ShowMessage(message);
-        }
-        else
-        {
-            Debug.Log(message, this);
-        }
+        FlavorTextPopupManager.Instance.Prompt(message);
     }
 
     private void ClosePrompt()

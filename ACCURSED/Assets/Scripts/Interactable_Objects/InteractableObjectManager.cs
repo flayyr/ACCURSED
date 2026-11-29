@@ -26,32 +26,29 @@ public class InteractableObjectManager : MonoBehaviour
         {
             OpenPrompt();
         }
-
-        //Debug.Log(isInsideTrigger + "POOP");
-        //Debug.Log(GlobalUIController.Instance.CheckIfOtherUIOpen() + "POOOOP");
-        //Debug.Log(!promptOpen + "POOOOOOOOOOOOOP");
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        isInsideTrigger = true;
-        /*if (!promptOpen)
-        {
-            OpenPrompt();
-        }*/
+        if (collision.gameObject.tag == "Player")
+            isInsideTrigger = true;
        
     }
 
     protected virtual void OnTriggerStay2D(Collider2D collision)
     {
-        isInsideTrigger = true;
+        if (collision.gameObject.tag == "Player")
+            isInsideTrigger = true;
     }
 
     protected virtual void OnTriggerExit2D(Collider2D collision)
     {
-        isInsideTrigger = false;
-        promptOpen = false;
-        ToolTipManager.Instance.ManuallyRemovePrompt();
+        if (collision.gameObject.tag == "Player")
+        {
+            isInsideTrigger = false;
+            promptOpen = false;
+            ToolTipManager.Instance.ManuallyRemovePrompt();
+        }
     }
 
     protected void OpenPrompt()

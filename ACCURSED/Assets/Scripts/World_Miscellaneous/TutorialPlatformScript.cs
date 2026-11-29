@@ -9,6 +9,7 @@ public class TutorialPlatformScript : MonoBehaviour
     [Space]
     [SerializeField] float loweringSpeed;
     [SerializeField] float fadeDuration;
+    [SerializeField] float cameraSize;
     [Space]
     [SerializeField] EnemyDeath[] enemies;
     [SerializeField] AspectObject aspect;
@@ -16,7 +17,10 @@ public class TutorialPlatformScript : MonoBehaviour
     [SerializeField] ScreenFadeOverlay screenFadePrefab;
     [SerializeField] Collider2D platformCollider;
     [SerializeField] MMF_Player loweringFeedback;
+    [SerializeField] MMF_Player endFeedback;
     int numEnemies;
+
+    bool lowered = false;
 
     private void Awake()
     {
@@ -27,15 +31,39 @@ public class TutorialPlatformScript : MonoBehaviour
         }
     }
 
+    private void Start() {
+        if(SavesManager.Instance.TryLoadData("TutorialPlatformIsLowered", out lowered)) {
+            if (lowered) {
+                StartLowered();
+            }
+        }
+    }
+
     void DecrementEnemies(CharacterDeath enemy)
     {
         numEnemies--;
         enemy.OnCharacterDead -= DecrementEnemies;
 
-        if(numEnemies <= 0)
+        if(numEnemies <= 0 && !lowered)
         {
             StartCoroutine(LowerPlatform());
         }
+    }
+
+    void StartLowered() {
+        PlayerController playerController = PersistentPlayer.Instance.GetComponent<PlayerController>();
+
+        Vector3 moveAmount = new Vector3(0f, lowerYLevel - transform.localPosition.y, 0f);
+        transform.position += moveAmount;
+        playerController.transform.position += moveAmount;
+        aspect.Move(moveAmount);
+        platformCollider.enabled = false;
+
+        foreach (CharacterDeath enemy in enemies) {
+            enemy.Die();
+        }
+
+        lowered = true;
     }
 
     IEnumerator LowerPlatform()
@@ -46,11 +74,15 @@ public class TutorialPlatformScript : MonoBehaviour
         yield return screenFade.FadeToBlack(fadeDuration);
 
         //teleport player to position and fade from black
-        playerController.transform.position = playerSnapPosition.position;
+        CameraFollowWithMapEdges.Instance.SetTarget(playerSnapPosition);
+        CameraFollowWithMapEdges.Instance.SetCameraSize(cameraSize);
+        CullManager.instance.SetCullDist(3);
+
         playerController.SetState(PlayerControlState.Disabled);
+
+
         yield return new WaitForSeconds(fadeDuration);
         yield return screenFade.FadeFromBlack(fadeDuration);
-        Destroy(screenFade.gameObject);
 
         //lower platform and all objects
         loweringFeedback.PlayFeedbacks();
@@ -64,10 +96,25 @@ public class TutorialPlatformScript : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
         transform.localPosition = new Vector3(transform.localPosition.x, lowerYLevel, transform.localPosition.z);
+        loweringFeedback.StopFeedbacks();
+        endFeedback.PlayFeedbacks();
+
+        yield return screenFade.FadeToBlack(fadeDuration);
+
+        CameraFollowWithMapEdges.Instance.ResetTargetToPlayer();
+        CameraFollowWithMapEdges.Instance.ResetCameraSize();
+        CullManager.instance.ResetCullDist();
+
+        yield return new WaitForSeconds(fadeDuration);
+        yield return screenFade.FadeFromBlack(fadeDuration);
 
         playerController.SetState(PlayerControlState.Normal);
         platformCollider.enabled = false;
-        loweringFeedback.StopFeedbacks();
+
+        Destroy(screenFade.gameObject);
+
+        lowered = true;
+        SavesManager.Instance.AddData("TutorialPlatformIsLowered", lowered);
     }
 
     private void OnDisable()
