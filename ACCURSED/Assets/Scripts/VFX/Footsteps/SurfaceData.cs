@@ -5,6 +5,7 @@ using UnityEngine;
 /// The prefab needs a trigger Collider2D on one of CharacterAnimator's surfaceLayers
 /// (the collider can be on this object or on a child).
 /// Prefab surfaces are checked before tiles; if several overlap, the one closest to the camera (lowest z) wins.
+/// (Tiles are read straight from the tilemaps via FootstepTilemaps, so tilemaps don't need colliders.)
 /// </summary>
 public class SurfaceData : MonoBehaviour
 {
