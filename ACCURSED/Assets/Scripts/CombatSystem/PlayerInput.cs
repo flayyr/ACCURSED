@@ -52,6 +52,7 @@ public class PlayerInput : MonoBehaviour //replacing PlayerController
     public void UpdateAimingDirection() {
         if (pData.isIdle) {
             pData.currDirection = (mousePosition - (Vector2)transform.position).normalized;
+            pData.UpdateFacingDirection();
         }
     }
     #endregion

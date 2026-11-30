@@ -79,6 +79,7 @@ public class ActionManager : MonoBehaviour
 
         if (cData.currentAction.actionSO.allowDirectionUpdate) {
             cData.UpdateCurrDirection();
+            cData.UpdateFacingDirection();
         }
 
         cData.currentAction.loaded = true;

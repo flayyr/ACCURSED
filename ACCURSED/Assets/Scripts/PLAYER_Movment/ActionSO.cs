@@ -12,7 +12,11 @@ public class AttackData
     public float staggerAmount;
     public float vitalityBuildUp = 1;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
+    [Header("Auto Aim")]
+    public float attackLength = 3;
+    public float attackWidth = 1;
 
+    [Header("Buffs")]
     public BuffData buffData;
 }
 

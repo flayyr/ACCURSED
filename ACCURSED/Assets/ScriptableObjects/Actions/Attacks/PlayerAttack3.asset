@@ -16,21 +16,7 @@ MonoBehaviour:
   windAnimationState: Attack3Wind
   useWind: 1
   windDuration: 1.5
-  HorizontalDisplacementWind:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 6.7189565
-      outSlope: 6.7189565
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -63,6 +49,8 @@ MonoBehaviour:
     staggerAmount: 1
     vitalityBuildUp: 1
     parryLeniency: 0.4
+    attackLength: 3
+    attackWidth: 1
     buffData:
       type: 0
       target: 0

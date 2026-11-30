@@ -32,28 +32,29 @@ public class CharacterData : MonoBehaviour
     public Vector2 prevMoveInputDirection { get; private set; }
 
     //current direction translated into the othogonal directions
-    public Vector2 facingDirection { 
-        get {
-            Vector2[] orthogonalDirections = {Vector2.up, Vector2.right, Vector2.down, Vector2.left};
-            float[] dotToDirections = {
-                Vector2.Dot(orthogonalDirections[0], currDirection),
-                Vector2.Dot(orthogonalDirections[1], currDirection) + _horizontalDirectionalPriority,
-                Vector2.Dot(orthogonalDirections[2], currDirection),
-                Vector2.Dot(orthogonalDirections[3], currDirection) + _horizontalDirectionalPriority,
-            };
+    public Vector2 facingDirection {get; private set;} = Vector2.down;
+    Vector2[] orthogonalDirections = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
+    public Vector2 UpdateFacingDirection() {
+        float[] dotToDirections = {
+            Vector2.Dot(orthogonalDirections[0], currDirection),
+            Vector2.Dot(orthogonalDirections[1], currDirection) + _horizontalDirectionalPriority,
+            Vector2.Dot(orthogonalDirections[2], currDirection),
+            Vector2.Dot(orthogonalDirections[3], currDirection) + _horizontalDirectionalPriority,
+        };
 
-            int outputIndex = 0;
-            float largestDot = dotToDirections[0];
+        int outputIndex = 0;
+        float largestDot = dotToDirections[0];
 
-            for (int i = 1; i < dotToDirections.Length; i++) {
-                if (dotToDirections[i] > largestDot) {
-                    outputIndex = i;
-                    largestDot = dotToDirections[i];
-                }
+        for (int i = 1; i < dotToDirections.Length; i++) {
+            if (dotToDirections[i] > largestDot) {
+                outputIndex = i;
+                largestDot = dotToDirections[i];
             }
-            return orthogonalDirections[outputIndex];
         }
+        facingDirection = orthogonalDirections[outputIndex];
+        return facingDirection;
     }
+    public void SetFacingDirection(Vector2 dir) { facingDirection = dir; }
     #endregion
 
     #region hp
@@ -74,6 +75,9 @@ public class CharacterData : MonoBehaviour
     protected virtual void Update() {
         UpdateMovementState();
         UpdateBuffs();
+        if (isIdle) {
+            UpdateFacingDirection();
+        }
     }
 
     protected void UpdateMovementState() {
