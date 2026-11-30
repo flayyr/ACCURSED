@@ -35,6 +35,10 @@ public class DialogueSpawner : MonoBehaviour
     [SerializeField]
     private string[] varNames;
 
+    //[Header("this is for checking if player has an item \n LEAVE EMPTY IF NPC DOESNT NEED TO CHECK \n MUST MATCH VARNAMES")]
+    //[SerializeField]
+    //private string[] itemIDs;
+
     [Header("This section is for checking variables FOR SIDEBAR \n fill in with JUST name of variable \n example: exampleQuestStarted \n in order please")]
     [SerializeField]
     private string[] sideBarVarNames;
@@ -77,6 +81,7 @@ public class DialogueSpawner : MonoBehaviour
     [HideInInspector] public List<NPCDialogue> highway;
 
     [HideInInspector] public List<NPCDialogue> inUse;
+    private PlayerInventory inven;
 
     //[SerializeField]
     [HideInInspector] public bool[] tempRefVars;
@@ -88,7 +93,7 @@ public class DialogueSpawner : MonoBehaviour
 
     private void Start()
     {
-
+        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         placeholder = baseText;
 
         var i = 0;
@@ -98,17 +103,36 @@ public class DialogueSpawner : MonoBehaviour
 
         foreach (string var in varNames)
         {
-            //Debug.Log("hi");
-            tempRefVars[i] = QuestVarHolder.instance.questBools[var];
-            i++;
+            //checking if the key exists in dictionary and setting value accordingly
+            if (!QuestVarHolder.instance.questBools.ContainsKey(var))
+            {
+                tempRefVars[i] = QuestVarHolder.instance.questBools[var];
+                i++;
+            }
+            //if key does not exist in dictionary, checks if player has this item
+            else
+            {
+                tempRefVars[i] = inven.HasItem(var);
+                i++;
+            }
         }
 
         tempRefSideVars = new bool[sideBarVarNames.Length];
 
         foreach (string var in sideBarVarNames)
         {
-            //Debug.Log("yo");
-            tempRefSideVars[j] = QuestVarHolder.instance.questBools[var];
+            //checking if the key exists in dictionary and setting value accordingly
+            if (!QuestVarHolder.instance.questBools.ContainsKey(var))
+            {
+                tempRefVars[j] = QuestVarHolder.instance.questBools[var];
+                i++;
+            }
+            //if key does not exist in dictionary, checks if player has this item
+            else
+            {
+                tempRefVars[j] = inven.HasItem(var);
+                i++;
+            }
             j++;
         }
     }
@@ -136,7 +160,6 @@ public class DialogueSpawner : MonoBehaviour
                 tempRefSideVars[tIndex] = QuestVarHolder.instance.questBools[varName];
             }
 
-
             if (QuestVarHolder.instance.questBools[varName])
             {
                 //Debug.Log("or this");
@@ -148,7 +171,6 @@ public class DialogueSpawner : MonoBehaviour
                 sideBarPrefab.GetComponent<SideBar>().buttonName = sideBarCustomizations[tIndex].sideBarButtonNames;
                 sideBarPrefab.GetComponent<SideBar>().refTextbox = textBoxPrefab;
                 sideBarPrefab.GetComponent<SideBar>().refParent = this.gameObject;
-
             }
 
             tIndex++;
@@ -172,7 +194,6 @@ public class DialogueSpawner : MonoBehaviour
 
 
         textBoxPrefab.GetComponent<Textbox>().refSpawner = this.gameObject;
-
 
         foreach (string var in varNames)
         {
