@@ -1,3 +1,4 @@
+using Esper.ESave;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -32,6 +33,7 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     [Tooltip("Delete button belonging to this slot.")]
     [SerializeField] private Button deleteButton;
+    [SerializeField] private GameObject renameButton;
 
     [Tooltip("Popup used to create and rename saves.")]
     [SerializeField] private SaveNamePopup saveNamePopup;
@@ -60,8 +62,8 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [Tooltip("Hide Delete while this slot is empty.")]
     [SerializeField] private bool hideDeleteButtonWhenEmpty = true;
 
-    [Header("Scene Loading")]
-    [SerializeField] private string gameSceneName;
+    //[Header("Scene Loading")]
+    //[SerializeField] private string gameSceneName;
     
     private bool isSelected;
 
@@ -85,7 +87,22 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         get
         {
-            return PlayerPrefs.GetInt(GetExistsKey(), 0) == 1;
+            return SaveStorage.instance.HasSaveFileAtButtonRef(GetNameKey());
+            //return PlayerPrefs.GetInt(GetExistsKey(), 0) == 1;
+        }
+    }
+
+    public static bool HasAnySave
+    {
+        get
+        {
+            for (int slotIndex = 0; slotIndex <= (int)ButtonType.SlotFour; slotIndex++)
+            {
+                if (SaveStorage.instance.HasSaveFileAtButtonRef(GetNameKey(slotIndex)))
+                    return true;
+            }
+
+            return false;
         }
     }
 
@@ -93,7 +110,8 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         get
         {
-            return PlayerPrefs.GetString(GetNameKey(), SaveNamePopup.DefaultSaveName);
+            return SaveStorage.instance.GetSaveFileNameAtButtonRef(GetNameKey());
+            //return PlayerPrefs.GetString(GetNameKey(), SaveNamePopup.DefaultSaveName);
         }
     }
     
@@ -106,7 +124,6 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         the Inspector and the selection animation will respect it.
         */
         normalScale = transform.localScale;
-
 
         if (deleteButton != null)
             deleteButton.onClick.AddListener(DeleteSave);
@@ -253,15 +270,15 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         string finalName =NormalizeSaveName(enteredName);
 
-        PlayerPrefs.SetInt(GetExistsKey(), 1);
+        //PlayerPrefs.SetInt(GetExistsKey(), 1);
+        //PlayerPrefs.SetString(GetNameKey(), finalName);
+        //PlayerPrefs.Save();
 
-        PlayerPrefs.SetString(GetNameKey(), finalName);
-
-        PlayerPrefs.Save();
+        SaveStorage.instance.SaveFileNameOfButton(GetNameKey(), finalName);
 
         RefreshSlotDisplay();
 
-        Debug.Log("Created save slot " +(SlotIndex + 1) + " with the name: " + finalName);
+        //Debug.Log("Created save slot " +(SlotIndex + 1) + " with the name: " + CurrentSaveName);
 
         StartNewGame();
     }
@@ -274,13 +291,13 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         string finalName = NormalizeSaveName(enteredName);
 
-        PlayerPrefs.SetString(GetNameKey(),finalName);
-
-        PlayerPrefs.Save();
+        //PlayerPrefs.SetString(GetNameKey(),finalName);
+        //PlayerPrefs.Save();
+        SaveStorage.instance.SaveFileNameOfButton(GetNameKey(), finalName);
 
         RefreshSlotDisplay();
 
-        Debug.Log("Renamed save slot " + (SlotIndex + 1) + " to: " + finalName);
+        //Debug.Log("Renamed save slot " + (SlotIndex + 1) + " to: " + finalName);
     }
     
     // Delete Save
@@ -292,23 +309,24 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             return;
         }
 
-        PlayerPrefs.DeleteKey(GetExistsKey());
-
-        PlayerPrefs.DeleteKey(GetNameKey());
+        //PlayerPrefs.DeleteKey(GetExistsKey());
+        //PlayerPrefs.DeleteKey(GetNameKey());
+        SavesManager.Instance.DeleteSave(GetSavesKey());
+        SaveStorage.instance.DeleteButtonRef(GetNameKey());
 
 
         // If just deleted the save that was marked active, remove the active-save information too.
-        if (PlayerPrefs.GetInt("ActiveSaveSlot", -1) == SlotIndex)
-        {
-            PlayerPrefs.DeleteKey("ActiveSaveSlot");
+        //if (PlayerPrefs.GetInt("ActiveSaveSlot", -1) == SlotIndex)
+        //{
+        //    PlayerPrefs.DeleteKey("ActiveSaveSlot");
 
-            PlayerPrefs.DeleteKey("ActiveSaveIsNew");
-        }
+        //    PlayerPrefs.DeleteKey("ActiveSaveIsNew");
+        //}
 
         // Later, when there's actual save data, delete that file here as well.
-        DeleteActualSlotData();
+        //DeleteActualSlotData();
 
-        PlayerPrefs.Save();
+        //PlayerPrefs.Save();
 
         RefreshSlotDisplay();
 
@@ -324,47 +342,47 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     // Scene Loading
     private void StartNewGame()
     {
-        PlayerPrefs.SetInt("ActiveSaveSlot", SlotIndex);
+        //PlayerPrefs.SetInt("ActiveSaveSlot", SlotIndex);
+        //PlayerPrefs.SetInt("ActiveSaveIsNew", 1);
+        //PlayerPrefs.Save();
 
-        PlayerPrefs.SetInt("ActiveSaveIsNew", 1);
+        SavesManager.Instance.CreateNewSave(GetSavesKey());
 
-        PlayerPrefs.Save();
-
-        LoadGameScene();
+        //LoadGameScene();
     }
 
     private void LoadExistingSave()
     {
-        PlayerPrefs.SetInt("ActiveSaveSlot", SlotIndex);
+        //PlayerPrefs.SetInt("ActiveSaveSlot", SlotIndex);
+        //PlayerPrefs.SetInt("ActiveSaveIsNew", 0);
+        //PlayerPrefs.Save();
 
-        PlayerPrefs.SetInt("ActiveSaveIsNew", 0);
+        Debug.Log("Loading save slot " + (SlotIndex + 1) + ": " + GetSavesKey());
 
-        PlayerPrefs.Save();
+        SavesManager.Instance.OpenSave(GetSavesKey());
 
-        Debug.Log("Loading save slot " + (SlotIndex + 1) + ": " + CurrentSaveName);
-
-        LoadGameScene();
+        //LoadGameScene();
     }
 
-    private void LoadGameScene()
-    {
-        if (string.IsNullOrWhiteSpace(gameSceneName))
-        {
-            Debug.LogWarning("No game scene assigned to " + gameObject.name);
+    //private void LoadGameScene()
+    //{
+    //    if (string.IsNullOrWhiteSpace(gameSceneName))
+    //    {
+    //        Debug.LogWarning("No game scene assigned to " + gameObject.name);
 
-            return;
-        }
+    //        return;
+    //    }
 
-        // Keep using your existing transition system.
-        if (RoomTransitionManager.Instance == null)
-        {
-            Debug.LogError("No RoomTransitionManager instance exists.");
+    //    // Keep using your existing transition system.
+    //    if (RoomTransitionManager.Instance == null)
+    //    {
+    //        Debug.LogError("No RoomTransitionManager instance exists.");
 
-            return;
-        }
+    //        return;
+    //    }
 
-        RoomTransitionManager.Instance.BeginTransition(gameSceneName);
-    }
+    //    RoomTransitionManager.Instance.BeginTransition(gameSceneName);
+    //}
     
     // Display
     public void RefreshSlotDisplay()
@@ -398,6 +416,17 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             deleteButton.gameObject.SetActive(true);
 
             deleteButton.interactable = HasSave;
+        }
+
+        if (renameButton == null)
+            return;
+        if (hideDeleteButtonWhenEmpty)
+        {
+            renameButton.SetActive(HasSave);
+        }
+        else
+        {
+            renameButton.SetActive(true);
         }
     }
     
@@ -610,22 +639,27 @@ public class SaveMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         string enteredName
     )
     {
-        if (string.IsNullOrWhiteSpace(enteredName))
-            return SaveNamePopup.DefaultSaveName;
+        //if (string.IsNullOrWhiteSpace(enteredName))
+        //    return SlotIndex + SaveNamePopup.DefaultSaveName;
 
+        //return SlotIndex + enteredName.Trim();
         return enteredName.Trim();
     }
 
-    private string GetExistsKey()
+    private string GetSavesKey()
     {
         return
-            "SaveSlot_" + SlotIndex + "_Exists";
+            "SaveSlot_" + SlotIndex;
     }
 
     private string GetNameKey()
     {
-        return
-            "SaveSlot_" + SlotIndex + "_Name";
+        return GetNameKey(SlotIndex);
+    }
+
+    private static string GetNameKey(int slotIndex)
+    {
+        return "SaveSlot_" + slotIndex + "_Name";
     }
 
     private static void SortButtons()
