@@ -106,7 +106,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0
@@ -222,8 +222,8 @@ ParticleSystem:
     startColor:
       serializedVersion: 2
       minMaxState: 2
-      minColor: {r: 0.078431375, g: 0.07058824, b: 0.07058824, a: 1}
-      maxColor: {r: 0.13725491, g: 0.1254902, b: 0.1254902, a: 1}
+      minColor: {r: 0.735849, g: 0.5241189, b: 0.5241189, a: 1}
+      maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -287,8 +287,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.3
-      minScalar: 0.05
+      scalar: 0.5
+      minScalar: 0.3
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -1485,8 +1485,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startFrame:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
+      minMaxState: 3
+      scalar: 0.9999
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1541,11 +1541,15 @@ ParticleSystem:
     tilesY: 1
     animationType: 0
     rowIndex: 0
-    cycles: 1
+    cycles: 0.0001
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: -804496409128776492, guid: 07d32882ccad43f4a9574f4214f927d1, type: 3}
+    - sprite: {fileID: -8745475564719847443, guid: 7814c97543fb28d4dbcd39cfb074103f, type: 3}
+    - sprite: {fileID: 8306157100167105491, guid: 7814c97543fb28d4dbcd39cfb074103f, type: 3}
+    - sprite: {fileID: 7842079013695611872, guid: 7814c97543fb28d4dbcd39cfb074103f, type: 3}
+    - sprite: {fileID: 3302104026095426397, guid: 7814c97543fb28d4dbcd39cfb074103f, type: 3}
+    - sprite: {fileID: 3048510464342189395, guid: 7814c97543fb28d4dbcd39cfb074103f, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4859,8 +4863,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1559953539
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_RenderMode: 0

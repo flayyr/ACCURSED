@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5737467457054077799}
+  - {fileID: 294475774974303128}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4105276121205541724
@@ -169,9 +170,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1c78941c82fbc8458c5bd4505d3df90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactParticles
-  playOnEnter:
+  preciseLocationHitBox:
+    serializedVersion: 2
+    m_Bits: 524288
+  specPlayOnEnter:
+  - {fileID: 2322486576761028993}
+  specPlayOnExit:
+  - {fileID: 2322486576761028993}
+  generalHitBox:
+    serializedVersion: 2
+    m_Bits: 32832
+  genPlayOnEnter:
   - {fileID: 7760411704964098430}
-  playOnExit: []
+  genPlayOnExit: []
 --- !u!61 &1432111789950018509
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -292,4 +303,71 @@ Transform:
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 76533526564358724, guid: dac03bfe1c15ccf4a871d73a06643e94, type: 3}
   m_PrefabInstance: {fileID: 7691413148773770042}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4933902278391227316
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7339824910536370750}
+    m_Modifications:
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.030838
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.71838
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4722032726136226077, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_Name
+      value: RitusAshPuffSpec
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+--- !u!4 &294475774974303128 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+  m_PrefabInstance: {fileID: 4933902278391227316}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &2322486576761028993 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7224790608840991285, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+  m_PrefabInstance: {fileID: 4933902278391227316}
   m_PrefabAsset: {fileID: 0}

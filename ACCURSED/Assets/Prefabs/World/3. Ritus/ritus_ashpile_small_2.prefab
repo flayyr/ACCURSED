@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2043377746184239281}
+  - {fileID: 1637454705392379638}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7375407247169876718
@@ -215,9 +216,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1c78941c82fbc8458c5bd4505d3df90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ContactParticles
-  playOnEnter:
+  preciseLocationHitBox:
+    serializedVersion: 2
+    m_Bits: 524288
+  specPlayOnEnter:
+  - {fileID: 3644671544880086255}
+  specPlayOnExit:
+  - {fileID: 3644671544880086255}
+  generalHitBox:
+    serializedVersion: 2
+    m_Bits: 32832
+  genPlayOnEnter:
   - {fileID: 4068606642852635304}
-  playOnExit: []
+  genPlayOnExit: []
 --- !u!1001 &4141480941031811308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -292,4 +303,71 @@ Transform:
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 76533526564358724, guid: dac03bfe1c15ccf4a871d73a06643e94, type: 3}
   m_PrefabInstance: {fileID: 4141480941031811308}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6257722760106516186
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7060004801480901881}
+    m_Modifications:
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.030838
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.71838
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4722032726136226077, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+      propertyPath: m_Name
+      value: RitusAshPuffSpec
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+--- !u!4 &1637454705392379638 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4642804203405899820, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+  m_PrefabInstance: {fileID: 6257722760106516186}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &3644671544880086255 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7224790608840991285, guid: 482be6e9fe2b97c45b9d744689b578b1, type: 3}
+  m_PrefabInstance: {fileID: 6257722760106516186}
   m_PrefabAsset: {fileID: 0}
