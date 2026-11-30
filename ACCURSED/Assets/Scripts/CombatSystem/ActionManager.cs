@@ -1,3 +1,4 @@
+using System;
 using System.Security.Claims;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,8 +17,9 @@ public class ActionManager : MonoBehaviour
     protected float staggerTimer = 0;
     [Header("Stagger")]
     [SerializeField] protected float staggerDuration;
-    [Header("Hitbox Rotator")]
-    [SerializeField] private Transform attackRotator;
+    [Header("Attack Refs")]
+    [SerializeField] protected Transform attackRotator;
+    [SerializeField] protected LayerMask targetHurtboxLayer;
 
     protected virtual void Awake() {
         actionQueuer = GetComponent<ActionQueuer>();
@@ -85,7 +87,14 @@ public class ActionManager : MonoBehaviour
         cData.currentAction.loaded = true;
         cData.currentAction.loadTime = Time.time;
 
-        cData.characterRef.hitBox.SetAttackData(cData.currentAction.actionSO.attackData);
+        AttackData attackData = cData.currentAction.actionSO.attackData;
+        if (attackData.useAutoAim) {
+            Vector2 targetDirection;
+            if(CalculateAutoAim(attackData, out targetDirection)) {
+                cData.SetFacingDirection(targetDirection);
+            }
+        }
+        cData.characterRef.hitBox.SetAttackData(attackData);
         attackRotator.up = -cData.facingDirection;
 
         SetUpWinding();
@@ -116,6 +125,39 @@ public class ActionManager : MonoBehaviour
     protected virtual void EndWind() {
         cAnimator.SetWind(false);
         cData.currentAction.actionSO.GeneralActionTrigger(ref cData.characterRef);
+    }
+
+    protected bool CalculateAutoAim(AttackData attackData, out Vector2 targetDirection) {
+        Vector2 origin = (Vector2)transform.position + cData.currDirection.normalized * attackData.stepAmount;
+
+        Vector2[] orthogonals = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
+        Vector2 currDir = cData.currDirection.normalized;
+
+        Array.Sort(orthogonals, (a, b) =>
+            Vector2.Dot(currDir, b).CompareTo(Vector2.Dot(currDir, a))
+        );
+
+        float length = attackData.attackLength;
+        float width = attackData.attackWidth;
+
+        for (int i = 0; i < 2; i++) {
+            Vector2 dir = orthogonals[i];
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+            RaycastHit2D hit = Physics2D.BoxCast(
+                origin,
+                new Vector2(width, length),
+                angle,
+                dir,
+                length,
+                targetHurtboxLayer
+            );
+            if (hit.collider != null) {
+                targetDirection = dir;
+                return true;
+            }
+        }
+        targetDirection = orthogonals[0];
+        return false;
     }
     #endregion
 
@@ -192,5 +234,42 @@ public class ActionManager : MonoBehaviour
     public void Launch(Vector2 moveInput, float launchForce, bool resetVel) {
         //cMove.Knockback(moveInput, launchForce, resetVel);
     }
+
+    private void OnDrawGizmosSelected() {//visualization for autoAiming
+        if (cData == null || cData.currentAction == null || cData.currentAction.actionSO == null)
+            return;
+
+        AttackData attackData = cData.currentAction.actionSO.attackData;
+        if (attackData == null)
+            return;
+
+        Vector2 origin = (Vector2)transform.position + cData.currDirection.normalized * attackData.stepAmount;
+        Vector2[] orthogonals = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
+        Vector2 currDir = cData.currDirection.normalized;
+
+        Array.Sort(orthogonals, (a, b) =>
+            Vector2.Dot(currDir, b).CompareTo(Vector2.Dot(currDir, a))
+        );
+
+        float length = attackData.attackLength;
+        float width = attackData.attackWidth;
+
+        // Draw for the two most aligned directions
+        for (int i = 0; i < 2; i++) {
+            Vector2 dir = orthogonals[i];
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+
+            Vector2 boxCenter = origin + dir.normalized * (length / 2f);
+
+            Matrix4x4 oldMatrix = Gizmos.matrix;
+            Gizmos.matrix = Matrix4x4.TRS(boxCenter, Quaternion.Euler(0, 0, angle), Vector3.one);
+
+            Gizmos.color = (i == 0) ? Color.cyan : Color.magenta;
+            Gizmos.DrawWireCube(Vector3.zero, new Vector3(width, length, 0.01f));
+
+            Gizmos.matrix = oldMatrix;
+        }
+    }
+
 
 }

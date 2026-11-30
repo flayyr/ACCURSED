@@ -6,13 +6,14 @@ using UnityEngine;
 public class AttackData
 {
     public float attackDamage = 1;
-    public float stepAmount;
     public float knockbackPower;
     public float stunDuration;
     public float staggerAmount;
     public float vitalityBuildUp = 1;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
     [Header("Auto Aim")]
+    public bool useAutoAim = true;
+    public float stepAmount;
     public float attackLength = 3;
     public float attackWidth = 1;
 

@@ -112559,7 +112559,7 @@ GameObject:
   - component: {fileID: 8200630428171854395}
   - component: {fileID: 8758789176549820264}
   - component: {fileID: 2217997682467210048}
-  m_Layer: 7
+  m_Layer: 16
   m_Name: HurtBox
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -112738,6 +112738,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionManager
   staggerDuration: 0
   attackRotator: {fileID: 1051238106767444815}
+  targetHurtboxLayer:
+    serializedVersion: 2
+    m_Bits: 65536
 --- !u!114 &5672772566119063286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113635,7 +113638,7 @@ MonoBehaviour:
     cMovementNew: {fileID: 8565905479621379306}
     cDeath: {fileID: 8526102268997206519}
   staggerDuration: 0.5
-  maxHP: 200
+  maxHP: 2000
 --- !u!114 &8565905479621379308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113677,6 +113680,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionManager
   staggerDuration: 0
   attackRotator: {fileID: 4629069102476715305}
+  targetHurtboxLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &8565905479621379310
 MonoBehaviour:
   m_ObjectHideFlags: 0
