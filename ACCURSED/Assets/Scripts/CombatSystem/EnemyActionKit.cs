@@ -59,7 +59,8 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
         }
     }
 
-    public void TryQueueAttack() {
+    //called by enemyController. Goes through every actionRequest and queues the one with the highest priority that meets its requirements
+    public void TryQueueAction() {
         int highestPrio = -1;
         EnemyActionRequest requestToQueue = null;
 
@@ -71,10 +72,17 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
         }
 
         if (requestToQueue != null) {
-            actionQueuer.QueueAction(requestToQueue.action, null, requestToQueue.UpdateLastPlayedTime, highestPrio, true/*true to update queueTime instead of create new instance*/);
+            actionQueuer.QueueAction(
+                requestToQueue.action, 
+                null, 
+                requestToQueue.UpdateLastPlayedTime, //updates the lastPlayedTime of the request when the action starts playing
+                highestPrio, 
+                true//true to update queueTime of existing actionInstance instead of creating new instance every call
+            );
         }
     }
 
+    //Checks if a request meets all of its requirements.
     private bool ResolveRequest(EnemyActionRequest request) {
         ActionRequirement[] requirements = request.requirements;
         foreach (ActionRequirement requirement in requirements) {
@@ -85,6 +93,7 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
         return true;
     }
 
+    //Checks if a single requirement is met.
     private bool ResolveRequirement(ActionRequirement requirement, EnemyActionRequest request) {
         switch (requirement.requirementType) {
             case EnemyActionRequirementType.PlayerDistance:

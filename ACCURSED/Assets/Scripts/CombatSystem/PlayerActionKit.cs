@@ -79,9 +79,8 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
     }
 
     public bool CueRemembrance() {
-        if (remembranceAbilitySO == null || pData == null || actionQueuer == null)
+        if (remembranceAbilitySO == null)
             return false;
-
         if (pData.currentRemembranceCharge < remembranceAbilitySO.requiredCharge)
             return false;
 
@@ -93,9 +92,8 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
     }
 
     public bool CueVestige() {
-        if (vestigeAbilitySO == null || actionQueuer == null)
+        if (vestigeAbilitySO == null)
             return false;
-
         if (vestigeCDTimer < vestigeAbilitySO.vestigeCoolDown)
             return false;
 
@@ -110,7 +108,7 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     // Future entry point, not currently connected to a Player input action.
     public bool UseFable() {
-        if (fableAbility == null || actionQueuer == null)
+        if (fableAbility == null)
             return false;
 
         actionQueuer.QueueAction(fableAbility);
@@ -120,7 +118,7 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
     }
 
     public bool UseHeal() {
-        if (pData != null && actionQueuer != null && healingActionSO != null && pData.CanHeal()) {
+        if (pData.CanHeal()) {
             actionQueuer.QueueAction(healingActionSO);
             OnHealUsed?.Invoke();
             return true;
@@ -129,9 +127,6 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
     }
 
     public bool UseParry() {
-        if (actionQueuer == null || parryActionSO == null)
-            return false;
-
         actionQueuer.QueueAction(parryActionSO);
         return true;
     }

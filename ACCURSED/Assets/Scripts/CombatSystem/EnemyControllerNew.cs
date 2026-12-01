@@ -166,7 +166,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
                 wasIdle = true;
             }
 
-            enemyActionKit.TryQueueAttack();
+            enemyActionKit.TryQueueAction();
         } else {
             // Out of range: only break off if we aren't mid-combo, then close the gap.
             if (cData.isIdle) {

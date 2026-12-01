@@ -47,7 +47,9 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
         //if (playerManager.CueDash())
         //SetState(PlayerControlState.Normal);
     }
+    #endregion
 
+    #region Combat
     //aim currDirection to align with mouseDirection
     public void UpdateAimingDirection() {
         if (pData.isIdle) {
@@ -55,9 +57,7 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
             pData.UpdateFacingDirection();
         }
     }
-    #endregion
 
-    #region Combat
     public void OnAttack(InputValue value) {
         if (!pData.controlEnabled) return;
 
