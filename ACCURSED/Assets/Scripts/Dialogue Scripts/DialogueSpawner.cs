@@ -72,10 +72,10 @@ public class DialogueSpawner : MonoBehaviour
     //[Header("DONT TOUCH THESE")]
     [HideInInspector]
     public bool sidebarRunnin;
-    //[HideInInspector] 
+    [HideInInspector] 
     public int baseIndex;
     [HideInInspector] public int baseSideDex;
-    //[HideInInspector] 
+    [HideInInspector] 
     public List<NPCDialogue> placeholder;
     [HideInInspector] public NPCDialogue placeholderOptions;
     [HideInInspector] public List<NPCDialogue> highway;
@@ -84,7 +84,8 @@ public class DialogueSpawner : MonoBehaviour
     private PlayerInventory inven;
 
     //[SerializeField]
-    [HideInInspector] public bool[] tempRefVars;
+    [HideInInspector] 
+    public bool[] tempRefVars;
     [HideInInspector] public bool[] tempRefSideVars;
 
     //[Header("ignore this")]
@@ -109,7 +110,7 @@ public class DialogueSpawner : MonoBehaviour
                 tempRefVars[i] = QuestVarHolder.instance.questBools[var];
                 i++;
             }
-            //if key does not exist in dictionary, checks if player has this item
+            //if key does not exist in dictionary, compare it to item ID given and check inventory value
             else
             {
                 tempRefVars[i] = inven.HasItem(var);
@@ -125,15 +126,15 @@ public class DialogueSpawner : MonoBehaviour
             if (!QuestVarHolder.instance.questBools.ContainsKey(var))
             {
                 tempRefVars[j] = QuestVarHolder.instance.questBools[var];
-                i++;
+                j++;
             }
-            //if key does not exist in dictionary, checks if player has this item
+            //if key does not exist in dictionary, compare it to item ID given and check inventory value
             else
             {
                 tempRefVars[j] = inven.HasItem(var);
-                i++;
+                j++;
             }
-            j++;
+            //j++;
         }
     }
 
@@ -153,14 +154,21 @@ public class DialogueSpawner : MonoBehaviour
 
         foreach (string varName in sideBarVarNames)
         {
-            if (QuestVarHolder.instance.questBools[varName] != tempRefSideVars[tIndex])
+            if (QuestVarHolder.instance.questBools.ContainsKey(varName))
             {
-                //Debug.Log("yo");
-                //baseIndex = 0;
-                tempRefSideVars[tIndex] = QuestVarHolder.instance.questBools[varName];
+                if (QuestVarHolder.instance.questBools[varName] != tempRefSideVars[tIndex])
+                {
+                    //Debug.Log("yo");
+                    //baseIndex = 0;
+                    tempRefSideVars[tIndex] = QuestVarHolder.instance.questBools[varName];
+                }
+            }
+            else if (inven.HasItem(varName) != tempRefSideVars[tIndex])
+            {
+                tempRefSideVars[tIndex] = inven.HasItem(varName);
             }
 
-            if (QuestVarHolder.instance.questBools[varName])
+            if (QuestVarHolder.instance.questBools[varName] && QuestVarHolder.instance.questBools.ContainsKey(varName))
             {
                 //Debug.Log("or this");
                 //Debug.Log(tIndex);
@@ -172,8 +180,17 @@ public class DialogueSpawner : MonoBehaviour
                 sideBarPrefab.GetComponent<SideBar>().refTextbox = textBoxPrefab;
                 sideBarPrefab.GetComponent<SideBar>().refParent = this.gameObject;
             }
-
-            tIndex++;
+            else if (inven.HasItem(varName))
+            {
+                sideBarPrefab.GetComponent<SideBar>().NPCName = sideBarCustomizations[tIndex].sideBarNPCName;
+                sideBarPrefab.GetComponent<SideBar>().buttonClicked = -3;
+                sideBarPrefab.GetComponent<SideBar>().dialogueOrShop = sideBarCustomizations[tIndex].sidebarOptions;
+                sideBarPrefab.GetComponent<SideBar>().bunchaDialogues = sideBarCustomizations[tIndex].sidebarDialogues;
+                sideBarPrefab.GetComponent<SideBar>().buttonName = sideBarCustomizations[tIndex].sideBarButtonNames;
+                sideBarPrefab.GetComponent<SideBar>().refTextbox = textBoxPrefab;
+                sideBarPrefab.GetComponent<SideBar>().refParent = this.gameObject;
+            }
+                tIndex++;
         }
 
         if (textBoxPrefab.activeInHierarchy)
@@ -192,25 +209,50 @@ public class DialogueSpawner : MonoBehaviour
 
         var tIndex = 0;
 
-
         textBoxPrefab.GetComponent<Textbox>().refSpawner = this.gameObject;
 
         foreach (string var in varNames)
         {
-
-            if (var != "")
-            {
-
-                if (QuestVarHolder.instance.questBools[var] != tempRefVars[tIndex])
+            //Debug.Log(tIndex);
+            //if (var != "")
+            //{
+                if (QuestVarHolder.instance.questBools.ContainsKey(var))
                 {
+                    //Debug.Log("happened: " + var);
+                    if (QuestVarHolder.instance.questBools[var] != tempRefVars[tIndex])
+                    {
+                        baseIndex = 0;
+                        //Debug.Log("this is resetting");
+                        tempRefVars[tIndex] = QuestVarHolder.instance.questBools[var];
+                    }
+                }
+                else if (!inven.HasItem(var)) //!= tempRefSideVars[tIndex])
+                {
+                    //Debug.Log("item check: " + var);
+                    //Debug.Log(tempRefSideVars[0]);
                     baseIndex = 0;
-                    //Debug.Log("this is resetting");
-                    tempRefVars[tIndex] = QuestVarHolder.instance.questBools[var];
+                    tempRefVars[tIndex] = inven.HasItem(var);
+                    //tempRefSideVars[tIndex] = inven.HasItem(var);
+                    //Debug.Log(tempRefSideVars[tIndex]);
+                    //Debug.Log(inven.HasItem(var));
+                    //tempRefVars[tIndex] = QuestVarHolder.instance.questBools[var];
                 }
 
-                if (QuestVarHolder.instance.questBools[var])
+                if (QuestVarHolder.instance.questBools.ContainsKey(var))
                 {
-                    //inUse = triggeredDialogues[tIndex].questText;
+                    if (QuestVarHolder.instance.questBools[var])
+                    {
+                        //inUse = triggeredDialogues[tIndex].questText;
+                        var source = triggeredDialogues[tIndex].questText;
+                        if (source != null && !ReferenceEquals(placeholder, source))
+                        {
+                            inUse = new List<NPCDialogue>(source);
+                            placeholder = new List<NPCDialogue>(source);
+                        }
+                    }
+                }
+                else if (inven.HasItem(var))
+                {
                     var source = triggeredDialogues[tIndex].questText;
                     if (source != null && !ReferenceEquals(placeholder, source))
                     {
@@ -218,7 +260,7 @@ public class DialogueSpawner : MonoBehaviour
                         placeholder = new List<NPCDialogue>(source);
                     }
                 }
-            }
+            //}
 
             tIndex++;
         }
@@ -245,7 +287,7 @@ public class DialogueSpawner : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.F))
             {
-                Debug.Log("happening");
+                //Debug.Log("happening");
                 spawnText();
                 activeAndClear();
                 //baseIndex++;
