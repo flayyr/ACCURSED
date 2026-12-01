@@ -65,7 +65,7 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
             currAttackAction = actionQueuer.QueueAction(baseAttackSO);
         } else {
             if (currAttackAction != null) {
-                currAttackAction.skipWindWhenQueued = true;
+                currAttackAction.skipWind = true;
             }
         }
     }

@@ -8,7 +8,7 @@ public class ActionInstance
 
     public ActionSO actionSO;
     public float queueTime { set; get; }
-    public bool skipWindWhenQueued { set; get; } = false;
+    public bool skipWind { set; get; } = false;
     public int priority { set; get; }
 
 
@@ -24,7 +24,7 @@ public class ActionInstance
     {
         this.actionSO = actionSO;
         queueTime = currTime;
-        skipWindWhenQueued = false;
+        skipWind = false;
         onFinish = onFinishFunc;
         onStart = onStartFunc;
         this.priority = priority;

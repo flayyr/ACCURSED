@@ -180,7 +180,7 @@ public class CharacterManager : MonoBehaviour
         cAnim.SwitchAnimationState(currAction.actionSO.windAnimationState);
 
         //end wind immediately if released key early (set thru PlayerAttacker), or the action has no wind
-        if (currAction.skipWindWhenQueued || windTimer <= 0)
+        if (currAction.skipWind || windTimer <= 0)
         {
             EndWind();
         }

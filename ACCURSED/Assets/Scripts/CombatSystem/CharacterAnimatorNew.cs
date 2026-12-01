@@ -88,6 +88,16 @@ public class CharacterAnimatorNew : MonoBehaviour
         vfxSpawner.SpawnAttackVFX(currentAction);
     }
 
+    public void OnActionEventCall0() {
+        cData.CallActionEvent(0);
+    }
+    public void OnActionEventCall1() {
+        cData.CallActionEvent(1);
+    }
+    public void OnActionEventCall2() {
+        cData.CallActionEvent(2);
+    }
+
     #region Set Animator Properties
 
     public void SetWind(bool wind) {

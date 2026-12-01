@@ -34,27 +34,6 @@ public class CharacterData : MonoBehaviour
     //current direction translated into the othogonal directions
     public Vector2 facingDirection {get; private set;} = Vector2.down;
     Vector2[] orthogonalDirections = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
-    public Vector2 UpdateFacingDirection() {
-        float[] dotToDirections = {
-            Vector2.Dot(orthogonalDirections[0], currDirection),
-            Vector2.Dot(orthogonalDirections[1], currDirection) + _horizontalDirectionalPriority,
-            Vector2.Dot(orthogonalDirections[2], currDirection),
-            Vector2.Dot(orthogonalDirections[3], currDirection) + _horizontalDirectionalPriority,
-        };
-
-        int outputIndex = 0;
-        float largestDot = dotToDirections[0];
-
-        for (int i = 1; i < dotToDirections.Length; i++) {
-            if (dotToDirections[i] > largestDot) {
-                outputIndex = i;
-                largestDot = dotToDirections[i];
-            }
-        }
-        facingDirection = orthogonalDirections[outputIndex];
-        return facingDirection;
-    }
-    public void SetFacingDirection(Vector2 dir) { facingDirection = dir; }
     #endregion
 
     #region hp
@@ -95,6 +74,11 @@ public class CharacterData : MonoBehaviour
         }
     }
 
+    public virtual void CallActionEvent(int key) {
+        currentAction?.actionSO.ActionEventCall(ref characterRef, key);
+    }
+
+    #region direction
     public void SetMoveInputDirection(Vector2 moveDir) {
         moveInputDirection = moveDir.normalized;
         if(moveInputDirection != Vector2.zero) {
@@ -102,10 +86,34 @@ public class CharacterData : MonoBehaviour
         }
     }
 
+    public Vector2 UpdateFacingDirection() {
+        float[] dotToDirections = {
+            Vector2.Dot(orthogonalDirections[0], currDirection),
+            Vector2.Dot(orthogonalDirections[1], currDirection) + _horizontalDirectionalPriority,
+            Vector2.Dot(orthogonalDirections[2], currDirection),
+            Vector2.Dot(orthogonalDirections[3], currDirection) + _horizontalDirectionalPriority,
+        };
+
+        int outputIndex = 0;
+        float largestDot = dotToDirections[0];
+
+        for (int i = 1; i < dotToDirections.Length; i++) {
+            if (dotToDirections[i] > largestDot) {
+                outputIndex = i;
+                largestDot = dotToDirections[i];
+            }
+        }
+        facingDirection = orthogonalDirections[outputIndex];
+        return facingDirection;
+    }
+    public void SetFacingDirection(Vector2 dir) { facingDirection = dir; }
+
     public void UpdateCurrDirection() {
         currDirection = prevMoveInputDirection;
     }
+    #endregion
 
+    #region HP
     public float UpdateHealth(float healthChange) {
         if (dead) return currHP;
 
@@ -126,6 +134,7 @@ public class CharacterData : MonoBehaviour
         dead = false;
         UpdateHealth(maxHP);
     }
+    #endregion
 
     #region Buffs
     struct BuffInstance {

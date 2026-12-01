@@ -47,6 +47,11 @@ public class PlayerData : CharacterData
 #endif
     }
 
+    public override void CallActionEvent(int key) {
+        base.CallActionEvent(key);
+        currentAction.actionSO.ActionEventCall(ref playerRef, key);
+    }
+
     public bool UseHealCharge() {
         if (CanHeal()) {
             UpdateHealth(1);

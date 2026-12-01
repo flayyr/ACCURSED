@@ -86,7 +86,10 @@ public class ActionSO : ScriptableObject
     }
 
     //events that can be triggered by animation events. key can be used to set up multiple events
-    public virtual void AnimationEventTrigger(ref CharacterReference characterRef, int key) {
+    public virtual void ActionEventCall(ref CharacterReference characterRef, int key) {
+
+    }
+    public virtual void ActionEventCall(ref PlayerReference playerRef, int key) {
 
     }
 }

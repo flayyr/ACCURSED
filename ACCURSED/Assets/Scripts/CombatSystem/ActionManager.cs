@@ -40,13 +40,14 @@ public class ActionManager : MonoBehaviour
     private void UpdateWind() {
         if (windTimer > 0) {
             windTimer -= Time.deltaTime;
-            if (windTimer < 0 || cData.currentAction.skipWindWhenQueued) {
+            if (windTimer < 0 || cData.currentAction.skipWind) {
                 windTimer = 0;
                 EndWind();
             }
         }
     }
 
+    // gets the next action from the queue and performs it
     private void GetNextAction() {
         if (!cData.isIdle)
             return;
@@ -56,6 +57,7 @@ public class ActionManager : MonoBehaviour
             PerformAction();
         }
     }
+    // overload for chaining actions
     private void GetNextAction(ActionSO previousAction) {
         if (!cData.isIdle)
             return;
@@ -67,6 +69,7 @@ public class ActionManager : MonoBehaviour
         }
     }
 
+    //currently only used for dashing. meant to play an action instantly, without queuing it. interrupts any current action.
     public void PlayActionInstantly(ActionSO actionSO, ActionInstance.FunctionCall func = null) {
         InterruptCurrentAction();
         cAnimator.SetStunned(false);
@@ -79,6 +82,7 @@ public class ActionManager : MonoBehaviour
     private void PerformAction() {
         cData.currentAction.onStart?.Invoke();
 
+        //some actions, like dashing, can change directions mid action chain. though this does not yet work with mouse directions
         if (cData.currentAction.actionSO.allowDirectionUpdate) {
             cData.UpdateCurrDirection();
             cData.UpdateFacingDirection();
@@ -89,16 +93,18 @@ public class ActionManager : MonoBehaviour
 
         AttackData attackData = cData.currentAction.actionSO.attackData;
         if (attackData.useAutoAim) {
+            //retarget direction based on autoaim results
             Vector2 targetDirection;
             if(CalculateAutoAim(attackData, out targetDirection)) {
                 cData.SetFacingDirection(targetDirection);
             }
         }
         cData.characterRef.hitBox.SetAttackData(attackData);
-        attackRotator.up = -cData.facingDirection;
+        attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
 
         SetUpWinding();
-
+        
+        //starts the action animation. windAnimationState should be renamed to just actionAnimation, but i dont feel like renaming all the SOs rn.
         cAnimator.SetAnimationState(cData.currentAction.actionSO.windAnimationState);
         cData.actionState = ActionState.Acting;
     }
@@ -112,8 +118,9 @@ public class ActionManager : MonoBehaviour
         GetNextAction(cData.currentAction.actionSO);
     }
 
+    // sets up the wind timer and animation state. if the action does not use wind, immediately call the endwind function.
     private void SetUpWinding() {
-        bool winding = cData.currentAction.actionSO.useWind && !cData.currentAction.skipWindWhenQueued;
+        bool winding = cData.currentAction.actionSO.useWind && !cData.currentAction.skipWind;
         cAnimator.SetWind(winding);
         if (winding && cData.currentAction.actionSO.windDuration>0) {
             windTimer = cData.currentAction.actionSO.windDuration;
@@ -124,9 +131,13 @@ public class ActionManager : MonoBehaviour
 
     protected virtual void EndWind() {
         cAnimator.SetWind(false);
+        //triggers action's special functions after winding is complete. mostly here for legacy reasons, new action events should use ActionEventTrigger instead
         cData.currentAction.actionSO.GeneralActionTrigger(ref cData.characterRef);
     }
 
+
+    //Auto aim works by casting a box in the two directions most aligned with the current direction. if a target is found, the facing direction is updated to that direction.
+    //the box cast information are arbitrary data inside the AttackData that would need to be kept updated to align with actual hitbox size
     protected bool CalculateAutoAim(AttackData attackData, out Vector2 targetDirection) {
         Vector2 origin = (Vector2)transform.position + cData.currDirection.normalized * attackData.stepAmount;
 
@@ -172,6 +183,7 @@ public class ActionManager : MonoBehaviour
 
         InterruptCurrentAction();
 
+        //sets up the stun timers. stunCancel is used for dashing which lets player cancel out of a stun
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
         stunCancelTimer = timeBeforeCancellable;
@@ -181,6 +193,7 @@ public class ActionManager : MonoBehaviour
         }
     }
 
+    //stagger works the same way as stun for now, but with different animations
     public void Stagger(float staggerValue) {
         if (staggerValue <= 0 || staggerDuration <= 0) return;
 

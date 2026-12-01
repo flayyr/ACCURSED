@@ -58,7 +58,7 @@ public class CharacterMovementNew : MonoBehaviour
         }
     }
 
-
+    //moves the character based on the horizontal displacement curve of the current action.
     private void HandleHorizontalDisplacement(float startTime, AnimationCurve displacementCurve) {
         float timeSincePlayed = Time.time - startTime;
         float moveAmt = displacementCurve.Evaluate(timeSincePlayed + Time.deltaTime) - displacementCurve.Evaluate(timeSincePlayed);
