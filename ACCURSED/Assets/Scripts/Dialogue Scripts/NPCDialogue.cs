@@ -42,5 +42,10 @@ public class NPCDialogue : ScriptableObject
     [Header("Name of variable this should flag (for quest)")]
     public string varName;
 
+    [Header("flip this on if npc should die")]
+    public bool kill;
+
+    [Header("item id to check if a thing has")]
+    public string itemCheckID;
 
 }
