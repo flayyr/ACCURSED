@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerInput : MonoBehaviour //replacing PlayerController
+public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
 {
     #region References
     PlayerData pData;
