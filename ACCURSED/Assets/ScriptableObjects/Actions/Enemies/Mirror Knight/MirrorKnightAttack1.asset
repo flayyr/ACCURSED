@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: MirrorKnightAttack1
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: Attack 1
+  actionAnimationState: Attack1
   windAnimationState: Attack1Wind
-  useWind: 0
   windDuration: 0.6
-  allowDirectionUpdate: 0
+  HorizontalDisplacementWind:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -28,7 +33,6 @@ MonoBehaviour:
     stepAmount: 0
     knockbackPower: 0
     stunDuration: 1.2
-    staggerAmount: 0
     vitalityBuildUp: 1
     parryLeniency: 0.6
     buffData:
@@ -36,9 +40,6 @@ MonoBehaviour:
       target: 0
       amount: 0
       duration: 0
-  chainedActions:
-  - key: {fileID: 11400000}
-    value: {fileID: 11400000, guid: a3a549e0b60829a4bbc7791b6429129d, type: 2}
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}

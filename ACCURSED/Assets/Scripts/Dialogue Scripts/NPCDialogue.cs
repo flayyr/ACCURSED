@@ -45,6 +45,12 @@ public class NPCDialogue : ScriptableObject
     [Header("flip this on if npc should die")]
     public bool kill;
 
+    [Header("item to give player")]
+    public ItemPickupSO itemGiveID;
+
+    [Header("amount of item to give")]
+    [SerializeField, Min(1)] public int itemAmt;
+   
     [Header("item id to check if a thing has")]
     public string itemCheckID;
 

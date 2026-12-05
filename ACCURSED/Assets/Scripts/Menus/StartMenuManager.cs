@@ -15,9 +15,6 @@ public class StartMenuManager : MonoBehaviour
     
     [Header("Menu Buttons")]
     public List<StartMenuButton> buttons = new List<StartMenuButton>();
-    [Header("Scene Transition")]
-    [SerializeField] private StartMenuCharacterTriggerable characterTriggerable;
-    [SerializeField] private float sceneTransitionDelay = 2f;
 
     [Header("Scene Names")]
     public string startScreenName = "StartMenu";
@@ -51,9 +48,6 @@ public class StartMenuManager : MonoBehaviour
     private float nextNavigationTime;
     private bool settingsOpen = false;
     private bool inputBlockedBySettings;
-
-    private string targetSceneName;
-    private bool transitioning = false;
 
     private void Awake()
     {
@@ -192,20 +186,13 @@ public class StartMenuManager : MonoBehaviour
         if (settingsOpen)
             return;
 
-        if(transitioning)
-            return;
-
         switch (button.buttonType)
         {
             case StartMenuButton.ButtonType.Play:
-                characterTriggerable.Trigger(true);
-                targetSceneName = playName;
-                transitioning = true;
-                Invoke("TransitionToTargetScene", sceneTransitionDelay);
+                RoomTransitionManager.Instance.BeginTransition(playName);
                 break;
 
             case StartMenuButton.ButtonType.Saves:
-                transitioning = true;
                 RoomTransitionManager.Instance.BeginTransition(saveName);
                 break;
 
@@ -214,7 +201,6 @@ public class StartMenuManager : MonoBehaviour
                 break;
 
             case StartMenuButton.ButtonType.Credits:
-                transitioning = true;
                 RoomTransitionManager.Instance.BeginTransition(creditName);
                 break;
 
@@ -222,11 +208,6 @@ public class StartMenuManager : MonoBehaviour
                 QuitGame();
                 break;
         }
-    }
-
-    private void TransitionToTargetScene()
-    {
-        RoomTransitionManager.Instance.BeginTransition(targetSceneName);
     }
 
     public void SelectButton(StartMenuButton button)
