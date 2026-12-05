@@ -4,22 +4,40 @@ public class EnemyData : CharacterData
 {
     [Header("Enemy Data")]
     [Header("Stagger")]
-    [SerializeField] private float staggerBaseMax;
-    [SerializeField] private float staggerBuildUp;
-    [SerializeField] private float staggerRecovery;
-    [SerializeField] private float staggerRecoveryDelay;
-    [SerializeField] private float staggerDecay;
-    public float staggerCurrent { get; private set; }
-    private float staggerMax;
+    [SerializeField] private float staggerBaseMax = 20;
+    [SerializeField] private float staggerBuildUp = 5;
+    [SerializeField] private float staggerRecovery = 3;
+    [SerializeField] private float staggerRecoveryDelay = 1;
+    [SerializeField] private float staggerDecay = 2;
+    public float currStagger { get; private set; }
+    private float maxStagger;
     private float staggerRecoveryTimer = 0f;
+
+    protected override void Update()
+    {
+        base.Update();
+        UpdateStagger();
+    }
+
+    private void UpdateStagger()
+    {
+        staggerRecoveryTimer += Time.deltaTime;
+        if (staggerRecoveryTimer > staggerRecoveryDelay && currStagger>0)
+        {
+            currStagger -= staggerRecovery * Time.deltaTime;
+        }
+
+        maxStagger -= staggerDecay * Time.deltaTime;
+        maxStagger = Mathf.Max(maxStagger, staggerBaseMax);
+    }
 
     public bool AddStagger(float amount)
     {
-        staggerCurrent += amount;
-        if (staggerCurrent >= staggerMax)
+        currStagger += amount;
+        if (currStagger >= maxStagger)
         {
-            staggerCurrent-=staggerMax;
-            staggerMax += staggerBuildUp;
+            currStagger-=maxStagger;
+            maxStagger += staggerBuildUp;
             return true;
         }
         return false;

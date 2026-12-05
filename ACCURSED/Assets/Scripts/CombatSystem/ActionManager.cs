@@ -14,9 +14,6 @@ public class ActionManager : MonoBehaviour
     protected float windTimer;
     protected float stunTimer = 0;
     protected float stunCancelTimer = 0;
-    protected float staggerTimer = 0;
-    [Header("Stagger")]
-    [SerializeField] protected float staggerDuration;
     [Header("Attack Refs")]
     [SerializeField] protected Transform attackRotator;
     [SerializeField] protected LayerMask targetHurtboxLayer;
@@ -193,19 +190,7 @@ public class ActionManager : MonoBehaviour
         }
     }
 
-    //stagger works the same way as stun for now, but with different animations
-    public void Stagger(float staggerValue) {
-        if (staggerValue <= 0 || staggerDuration <= 0) return;
-
-        cData.actionState = ActionState.Stunned;
-        cAnimator.SetStagger(true);//for stagger animations
-
-        InterruptCurrentAction();
-
-        staggerTimer = staggerDuration;
-    }
-
-    private void InterruptCurrentAction() {
+    protected void InterruptCurrentAction() {
         actionQueuer.ClearActions();
         cData.characterRef.hitBox.gameObject.SetActive(false);
         if (cData.currentAction != null) {
@@ -214,7 +199,7 @@ public class ActionManager : MonoBehaviour
         }
     }
 
-    protected void UpdateStunTimer() {
+    protected virtual void UpdateStunTimer() {
         if (stunCancelTimer > 0) {
             stunCancelTimer -= Time.deltaTime;
             if (stunCancelTimer <= 0) {
@@ -228,15 +213,6 @@ public class ActionManager : MonoBehaviour
             if (stunTimer <= 0) {
                 stunTimer = 0;
                 cAnimator.SetStunned(false);
-                cData.actionState = ActionState.Idle;
-            }
-        }
-
-        if (staggerTimer > 0) {
-            staggerTimer -= Time.deltaTime;
-            if (staggerTimer <= 0) {
-                staggerTimer = 0;
-                cAnimator.SetStagger(false);
                 cData.actionState = ActionState.Idle;
             }
         }

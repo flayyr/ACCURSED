@@ -112083,8 +112083,12 @@ MonoBehaviour:
     cMovement: {fileID: 0}
     cMovementNew: {fileID: 8565905479621379306}
     cDeath: {fileID: 8526102268997206519}
-  staggerDuration: 0
   maxHP: 2000
+  staggerBaseMax: 20
+  staggerBuildUp: 5
+  staggerRecovery: 3
+  staggerRecoveryDelay: 1
+  staggerDecay: 2
 --- !u!58 &8758789176549820264
 CircleCollider2D:
   m_ObjectHideFlags: 0

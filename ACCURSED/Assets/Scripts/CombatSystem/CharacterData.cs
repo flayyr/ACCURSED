@@ -13,7 +13,7 @@ public class CharacterData : MonoBehaviour
 
     public ActionInstance currentAction { get; set; }
 
-    public ActionState actionState { get; set; }
+    [SerializeField] public ActionState actionState;
     public bool isIdle { get { return actionState == ActionState.Idle; } }
     public BaseMoveState movementState { get; set; }
     public bool sprintInput { private get; set; } = false;
