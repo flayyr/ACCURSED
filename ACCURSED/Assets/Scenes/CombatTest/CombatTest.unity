@@ -1043,6 +1043,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2209470283213035963, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2633356291589596924, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: playerAbilities
       value: 
@@ -111950,7 +111954,7 @@ MonoBehaviour:
       actionValue: {fileID: 0}
     - requirementType: 3
       comparison: 2
-      value: 3
+      value: 2
       actionValue: {fileID: 0}
     - requirementType: 4
       comparison: 0
@@ -112011,7 +112015,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50d91821001ab9c408f662e36e6f69ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionManager
-  staggerDuration: 0
   attackRotator: {fileID: 4629069102476715305}
   targetHurtboxLayer:
     serializedVersion: 2
@@ -112084,6 +112087,7 @@ MonoBehaviour:
     cMovementNew: {fileID: 8565905479621379306}
     cDeath: {fileID: 8526102268997206519}
   maxHP: 2000
+  actionState: 0
   staggerBaseMax: 20
   staggerBuildUp: 5
   staggerRecovery: 3
