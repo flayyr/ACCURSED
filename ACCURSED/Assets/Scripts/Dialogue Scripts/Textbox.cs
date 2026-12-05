@@ -50,7 +50,6 @@ public class Textbox : MonoBehaviour
     [HideInInspector]
     public bool dodo;
 
-    private PlayerInventory inven;
     //[SerializeField]
     //private GameObject refQuest;
 
@@ -70,8 +69,7 @@ public class Textbox : MonoBehaviour
 
     private void Awake()
     {
-        //source = GetComponent<AudioSource>();
-        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
+        source = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -186,11 +184,6 @@ public class Textbox : MonoBehaviour
             {
                 //refSpawner.gameObject.transform.parent.gameObject.SetActive(false);
                 refSpawner.gameObject.SetActive(false);
-            }
-
-            if(npcText[baseIndexRef].itemGiveID != null)
-            {
-                inven.AddItem(npcText[baseIndexRef].itemGiveID, npcText[baseIndexRef].itemAmt);
             }
 
             gameObject.SetActive(false);
