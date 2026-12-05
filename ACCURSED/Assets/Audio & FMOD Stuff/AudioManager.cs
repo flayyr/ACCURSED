@@ -55,6 +55,11 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+
+    }
+
     private void InitializeAmbience(EventReference ambienceEventReference)
     {
         ambienceEventInstance = CreateEventInstance(ambienceEventReference);

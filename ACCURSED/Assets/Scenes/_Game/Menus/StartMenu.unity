@@ -5505,7 +5505,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200b600c61f80d54a9dbda9784513f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenuButton
-  buttonType: 4
   selectedScale: 1.2
   scaleSpeed: 12
   leftArrowPrefab: {fileID: 2851211850485231575, guid: e4f6cbb86a93f064181e5c0b1b29ecf9, type: 3}
@@ -5766,7 +5765,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200b600c61f80d54a9dbda9784513f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenuButton
-  buttonType: 2
   selectedScale: 1.2
   scaleSpeed: 12
   leftArrowPrefab: {fileID: 2851211850485231575, guid: e4f6cbb86a93f064181e5c0b1b29ecf9, type: 3}
@@ -6027,7 +6025,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200b600c61f80d54a9dbda9784513f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenuButton
-  buttonType: 1
   selectedScale: 1.2
   scaleSpeed: 12
   leftArrowPrefab: {fileID: 2851211850485231575, guid: e4f6cbb86a93f064181e5c0b1b29ecf9, type: 3}
@@ -6702,6 +6699,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1555592103624997867, guid: 564f0e2287fb7994680f697385922b4d, type: 3}
   m_PrefabInstance: {fileID: 1326372593975803680}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1093361163 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2386733280385434576, guid: 564f0e2287fb7994680f697385922b4d, type: 3}
+  m_PrefabInstance: {fileID: 1326372593975803680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c98056203fa0c149a846016c725ae3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartMenuCharacterTriggerable
 --- !u!1 &1125602391
 GameObject:
   m_ObjectHideFlags: 0
@@ -7044,6 +7052,8 @@ MonoBehaviour:
   - {fileID: 302649815}
   - {fileID: 1343217945}
   - {fileID: 124687841}
+  characterTriggerable: {fileID: 1093361163}
+  sceneTransitionDelay: 2
   startScreenName: StartMenu
   playName: AltarInterior
   saveName: SaveFiles
@@ -7256,7 +7266,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200b600c61f80d54a9dbda9784513f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenuButton
-  buttonType: 0
   selectedScale: 1.2
   scaleSpeed: 12
   leftArrowPrefab: {fileID: 2851211850485231575, guid: e4f6cbb86a93f064181e5c0b1b29ecf9, type: 3}
@@ -7519,7 +7528,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 200b600c61f80d54a9dbda9784513f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartMenuButton
-  buttonType: 3
   selectedScale: 1.2
   scaleSpeed: 12
   leftArrowPrefab: {fileID: 2851211850485231575, guid: e4f6cbb86a93f064181e5c0b1b29ecf9, type: 3}
@@ -13103,7 +13111,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3318803591101926459, guid: 564f0e2287fb7994680f697385922b4d, type: 3}
       propertyPath: m_Name
-      value: accursed_title_idle
+      value: accursed_character
       objectReference: {fileID: 0}
     - target: {fileID: 7475116521106075654, guid: 564f0e2287fb7994680f697385922b4d, type: 3}
       propertyPath: m_SortingOrder

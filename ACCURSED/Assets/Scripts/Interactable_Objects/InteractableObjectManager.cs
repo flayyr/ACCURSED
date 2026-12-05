@@ -8,6 +8,8 @@ public class InteractableObjectManager : MonoBehaviour
 
     //[SerializeField] private GameObject player;
     [SerializeField] private string promptText;
+    [Header("Triggerables")]
+    [SerializeField] private Triggerable[] triggerables;
 
     protected bool isInsideTrigger;
 
@@ -17,7 +19,7 @@ public class InteractableObjectManager : MonoBehaviour
 
     void Awake()
     {
-        
+        OnPromptTriggered += TriggerTriggerables;
     }
 
     protected virtual void Update()
@@ -56,6 +58,15 @@ public class InteractableObjectManager : MonoBehaviour
         //Debug.Log("prompt appear");
         promptOpen = true;
         ToolTipManager.Instance.Prompt(promptText, obj, OnPromptTriggered);
+    }
+
+
+    protected void TriggerTriggerables()
+    {
+        foreach(Triggerable t in triggerables)
+        {
+            t.Trigger(true);
+        }
     }
 
 }

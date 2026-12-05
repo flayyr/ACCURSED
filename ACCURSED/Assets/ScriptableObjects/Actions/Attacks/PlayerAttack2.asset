@@ -13,24 +13,10 @@ MonoBehaviour:
   m_Name: PlayerAttack2
   m_EditorClassIdentifier: Assembly-CSharp::ChargeableActionSO
   actionName: Attack 2
-  actionAnimationState: Attack2
   windAnimationState: Attack2Wind
+  useWind: 1
   windDuration: 1.5
-  HorizontalDisplacementWind:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 5.043137
-      outSlope: 5.043137
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -57,17 +43,21 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 100
-    stepAmount: 0
     knockbackPower: 0
     stunDuration: 0
     staggerAmount: 1
     vitalityBuildUp: 1
     parryLeniency: 0.4
+    useAutoAim: 1
+    stepAmount: 1
+    attackLength: 3
+    attackWidth: 1
     buffData:
       type: 0
       target: 0
       amount: 0
       duration: 0
+  chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
