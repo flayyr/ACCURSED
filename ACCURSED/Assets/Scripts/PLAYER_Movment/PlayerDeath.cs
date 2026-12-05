@@ -12,12 +12,6 @@ public class PlayerDeath : CharacterDeath
     [SerializeField] Collider2D hurtBoxCollider;
     [SerializeField] AnimationClip reviveClip;
 
-    PlayerData pData;
-
-    private void Awake() {
-        pData = GetComponent<PlayerData>();
-    }
-
     public void SetRespawnAspect(AspectSO aspect)
     {
         respawnAspect = aspect;
@@ -26,14 +20,7 @@ public class PlayerDeath : CharacterDeath
     public override void Die()
     {
         base.Die();
-        PlayerController playerController = GetComponent<PlayerController>();
-        if (playerController != null) {
-            playerController.SetState(PlayerControlState.Disabled);
-        }
-
-        if(pData != null)
-            pData.controlEnabled = false;
-
+        GetComponent<PlayerController>().SetState( PlayerControlState.Disabled);
         hurtBoxCollider.enabled = false;
         OnDeath?.Invoke();
         Invoke("StartRespawnTransition", deathWaitBeforeFadeTime);
@@ -57,12 +44,7 @@ public class PlayerDeath : CharacterDeath
     private void ResetPlayerStates() {
         OnReviveAnimFinished?.Invoke();
         hurtBoxCollider.enabled = true;
-        if(GetComponent<PlayerController>() != null)
-            GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
-        if(GetComponent<PlayerStatistics>() != null)
-            GetComponent<PlayerStatistics>().Reset();
-
-        if (pData != null)
-            pData.Reset();
+        GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
+        GetComponent<PlayerStatistics>().Reset();
     }
 }

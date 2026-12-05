@@ -8,13 +8,6 @@ public class ParryAction : ActionSO
 
     public override void PlayerActionTrigger(ref PlayerReference playerRef)
     {
-        Vector2 direction = Vector2.zero;
-        if(playerRef.playerManager !=null) {
-            direction = playerRef.playerManager.GetFacingDirection();
-        } 
-        if(playerRef.playerData != null) {
-            direction = playerRef.playerData.facingDirection;
-        }
-        playerRef.hurtBox.Parry(parryDuration, direction);
+        playerRef.hurtBox.Parry(parryDuration, playerRef.playerManager.GetFacingDirection());
     }
 }

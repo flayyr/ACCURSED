@@ -13,9 +13,6 @@ public struct PlayerReference
     public PlayerStatistics playerStats;
     public PlayerManager playerManager;
     public MMF_Player hitFeedback;
-
-    public PlayerData playerData;
-    public PlayerActionManager playerActionManager;
 }
 
 public class PlayerManager : CharacterManager
