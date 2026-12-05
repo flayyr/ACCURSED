@@ -106027,7 +106027,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3190111603747131121}
   - {fileID: 143627827681012170}
   - {fileID: 4550652123773778527}
   m_Father: {fileID: 0}
@@ -106107,65 +106106,6 @@ MonoBehaviour:
   personalHurtBoxes: []
   personalHitBoxes: []
   invincible: 0
---- !u!331 &2325325979359503143
-SpriteMask:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5885653417208592731}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 15d0c3709176029428a0da2f8cecf0b5, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -1592437940277037658, guid: e1157f4affbdca74894fa6e7ff0b2a69, type: 3}
-  m_MaskAlphaCutoff: 0.2
-  m_FrontSortingLayerID: 0
-  m_BackSortingLayerID: 0
-  m_FrontSortingLayer: 0
-  m_BackSortingLayer: 0
-  m_FrontSortingOrder: 0
-  m_BackSortingOrder: 0
-  m_IsCustomRangeActive: 0
-  m_SpriteSortPoint: 0
-  m_MaskSource: 0
 --- !u!195 &2577175077375612931
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -106217,21 +106157,6 @@ MonoBehaviour:
   widthIncreaseRate: 2.75
   trailDuration: 1
   inWater: 0
---- !u!4 &3190111603747131121
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5885653417208592731}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.27, z: 0}
-  m_LocalScale: {x: 1.93, y: 1.93, z: 1.93}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 710964938775447286}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &3440095664193462423
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -111540,23 +111465,6 @@ PolygonCollider2D:
       - {x: 2.2072616, y: -1.2717245}
       - {x: 3.7903967, y: 2.286049}
   m_UseDelaunayMesh: 1
---- !u!1 &5885653417208592731
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3190111603747131121}
-  - component: {fileID: 2325325979359503143}
-  m_Layer: 0
-  m_Name: Sprite Mask
-  m_TagString: Player
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
 --- !u!114 &5912694614373515465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -111828,10 +111736,10 @@ GameObject:
   - component: {fileID: 2577175077375612931}
   - component: {fileID: 8565905479621379309}
   - component: {fileID: 8565905479621379308}
-  - component: {fileID: 8565905479621379307}
   - component: {fileID: 8565905479621379306}
   - component: {fileID: 8565905479621379305}
   - component: {fileID: 8565905479621379310}
+  - component: {fileID: 8565905479621379311}
   m_Layer: 19
   m_Name: MirrorKnightEnemy
   m_TagString: Enemy
@@ -112064,45 +111972,6 @@ MonoBehaviour:
   baseMovementSpeed: 3
   fasterMovementSpeed: 3
   slowerMovementSpeed: 12
---- !u!114 &8565905479621379307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7834398076676444368}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07aa91cd2eed7af45a9f1a1af21fe945, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  characterCollider: {fileID: 8565905479621379304}
-  movementCheckContactFilter:
-    useTriggers: 0
-    useLayerMask: 1
-    useDepth: 0
-    useOutsideDepth: 0
-    useNormalAngle: 0
-    useOutsideNormalAngle: 0
-    layerMask:
-      serializedVersion: 2
-      m_Bits: 786432
-    minDepth: 0
-    maxDepth: 0
-    minNormalAngle: 0
-    maxNormalAngle: 0
-  characterRef:
-    spriteRenderer: {fileID: 3604962094357247477}
-    hurtBox: {fileID: 2217997682467210048}
-    hitBox: {fileID: 4284883582681133554}
-    cStats: {fileID: 0}
-    cManager: {fileID: 0}
-    vfxSpawner: {fileID: 0}
-    cMovement: {fileID: 0}
-    cMovementNew: {fileID: 8565905479621379306}
-    cDeath: {fileID: 8526102268997206519}
-  staggerDuration: 0.5
-  maxHP: 2000
 --- !u!114 &8565905479621379308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112177,6 +112046,45 @@ MonoBehaviour:
   agent: {fileID: 0}
   stoppingDistance: 0.2
   playerTransform: {fileID: 0}
+--- !u!114 &8565905479621379311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7834398076676444368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d3d487b638e6f4dad98b7040940eec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  characterCollider: {fileID: 8565905479621379304}
+  movementCheckContactFilter:
+    useTriggers: 0
+    useLayerMask: 1
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 786432
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0
+  characterRef:
+    spriteRenderer: {fileID: 3604962094357247477}
+    hurtBox: {fileID: 2217997682467210048}
+    hitBox: {fileID: 4284883582681133554}
+    cStats: {fileID: 0}
+    cManager: {fileID: 0}
+    vfxSpawner: {fileID: 0}
+    cMovement: {fileID: 0}
+    cMovementNew: {fileID: 8565905479621379306}
+    cDeath: {fileID: 8526102268997206519}
+  staggerDuration: 0
+  maxHP: 2000
 --- !u!58 &8758789176549820264
 CircleCollider2D:
   m_ObjectHideFlags: 0
