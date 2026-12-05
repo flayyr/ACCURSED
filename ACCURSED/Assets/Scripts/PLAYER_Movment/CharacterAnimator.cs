@@ -31,7 +31,7 @@ public class CharacterAnimator : MonoBehaviour
     [SerializeField] TileSurfaceDataBaseSO tileSurfaceDataBase;
     [Tooltip("Played when no prefab surface or mapped tile is under the feet")]
     [SerializeField] ParticleSystem defaultFootstepVFX;
-    [Tooltip("Layers holding ground colliders (SurfaceData prefabs + walkable tilemaps). Must not include the player's own colliders")]
+    [Tooltip("Layers holding SurfaceData prefab colliders. Tiles are read directly from the tilemaps and don't need colliders")]
     [SerializeField] LayerMask surfaceLayers;
     [Tooltip("Dictionary holding the references to the particle system instances (prefab-instance) for quick finding")]
     [SerializeField] readonly Dictionary<ParticleSystem, ParticleSystem> footstepVFXPool = new Dictionary<ParticleSystem, ParticleSystem>();
@@ -221,27 +221,41 @@ public class CharacterAnimator : MonoBehaviour
 
         ParticleSystem vfx = GetPooledFootstepVFX(prefab);
         vfx.transform.position = transform.position;
+        MatchCharacterSorting(vfx);
 
         // StopEmitting keeps the last step's particles alive (world space), Play restarts the burst
         vfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         vfx.Play(true);
     }
 
-    // OverlapPoint returns the lowest-z collider on surfaceLayers, so the top surface wins (prefab or tilemap)
+    // 1. SurfaceData prefabs (bridges, puddles...) via their trigger colliders. OverlapPointAll is sorted by z (lowest first), so the top one wins.
+    // 2. Tiles, read straight from every tilemap in the scene, top-most first (no tilemap colliders needed).
+    //    The top-most visible tilemap with a tile under the feet decides; if that tile isn't in the database, the default plays.
+    // 3. defaultFootstepVFX
     private ParticleSystem FindFootstepVFX(Vector2 footPos)
     {
-        Collider2D ground = Physics2D.OverlapPoint(footPos, surfaceLayers);
-        if (ground == null) return defaultFootstepVFX;
-
-        SurfaceData surface = ground.GetComponentInParent<SurfaceData>();
-        if (surface != null && surface.FootstepVFX != null) return surface.FootstepVFX;
-
-        if (tileSurfaceDataBase != null && ground.TryGetComponent(out Tilemap tilemap))
+        foreach (Collider2D hit in Physics2D.OverlapPointAll(footPos, surfaceLayers))
         {
-            Vector3Int cell = tilemap.WorldToCell(footPos);
-            cell.z = 0; // ignore the tilemap's z offset
-            if (tileSurfaceDataBase.TryGetFootstepVFX(tilemap.GetTile(cell), out ParticleSystem tileVFX))
-                return tileVFX;
+            SurfaceData surface = hit.GetComponentInParent<SurfaceData>();
+            if (surface != null && surface.FootstepVFX != null) return surface.FootstepVFX;
+        }
+
+        if (tileSurfaceDataBase != null)
+        {
+            // The top-most visible tilemap with a tile under the feet decides: its VFX if mapped, otherwise the default
+            // (so a mapped tile covered by an unmapped one doesn't play)
+            foreach (Tilemap tilemap in FootstepTilemaps.Get())
+            {
+                if (tilemap == null) continue;
+                if (!tilemap.TryGetComponent(out TilemapRenderer tilemapRenderer) || !tilemapRenderer.enabled) continue; // collider-only/hidden tilemaps
+
+                Vector3Int cell = tilemap.WorldToCell(footPos);
+                cell.z = 0; // ignore the tilemap's z offset
+                TileBase tile = tilemap.GetTile(cell);
+                if (tile == null) continue;
+
+                return tileSurfaceDataBase.TryGetFootstepVFX(tile, out ParticleSystem tileVFX) ? tileVFX : defaultFootstepVFX;
+            }
         }
 
         return defaultFootstepVFX;
@@ -264,6 +278,16 @@ public class CharacterAnimator : MonoBehaviour
 
         footstepVFXPool[prefab] = instance;
         return instance;
+    }
+
+    // Gives the footstep the same order in layer as the sprite with the DepthSort on it (set per step, since DepthSort changes it with y)
+    private void MatchCharacterSorting(ParticleSystem vfx)
+    {
+        DepthSort depthSort = transform.root.GetComponentInChildren<DepthSort>();
+        if (depthSort == null || !depthSort.TryGetComponent(out SpriteRenderer sprite)) return;
+
+        foreach (ParticleSystemRenderer r in vfx.GetComponentsInChildren<ParticleSystemRenderer>())
+            r.sortingOrder = sprite.sortingOrder;
     }
     #endregion
 }

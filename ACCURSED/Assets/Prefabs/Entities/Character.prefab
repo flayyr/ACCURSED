@@ -187,7 +187,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8970588119580333676}
-  m_Layer: 19
+  m_Layer: 0
   m_Name: FootStepParticleParent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1004,7 +1004,7 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: d430232e841c60c4eb0ec174562aee84, type: 3}
   vfxSpawner: {fileID: 7410480554128925755}
   footstepVFXParent: {fileID: 8970588119580333676}
-  tileSurfaceDataBase: {fileID: 0}
+  tileSurfaceDataBase: {fileID: 11400000, guid: 414d50d81fc157741af491ff3249c37c, type: 2}
   defaultFootstepVFX: {fileID: 0}
   surfaceLayers:
     serializedVersion: 2
@@ -1054,6 +1054,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 802e8324263a44740a24785a84fe8c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  _id:
+    Value: 
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   hurtBoxCollider: {fileID: 4240068660205235035}

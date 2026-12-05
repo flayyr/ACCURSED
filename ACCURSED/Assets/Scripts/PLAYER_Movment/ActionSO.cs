@@ -6,14 +6,25 @@ using UnityEngine;
 public class AttackData
 {
     public float attackDamage = 1;
-    public float stepAmount;
     public float knockbackPower;
     public float stunDuration;
     public float staggerAmount;
     public float vitalityBuildUp = 1;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
+    [Header("Auto Aim")]
+    public bool useAutoAim = true;
+    public float stepAmount;
+    public float attackLength = 3;
+    public float attackWidth = 1;
 
+    [Header("Buffs")]
     public BuffData buffData;
+}
+
+[Serializable]
+public struct ActionKeyValuePair {
+    public ActionSO key;
+    public ActionSO value;
 }
 
 [Serializable]
@@ -30,16 +41,21 @@ public enum BuffTarget { Enemy, Player }
 public class ActionSO : ScriptableObject
 {
     [SerializeField] public string actionName;
-    [SerializeField] public string actionAnimationState;
-    [SerializeField] public string windAnimationState;
+    [SerializeField] public string windAnimationState;//will need to rename this at some point, not done rn cus i dont want to reinput all the animation names just yet
+
+    [Header("Winding")]
+    [SerializeField] public bool useWind;
     [SerializeField] public float windDuration;
 
-    [Header("Movement")] 
-    [SerializeField] public AnimationCurve HorizontalDisplacementWind;
+    [Header("Movement")]
+    [SerializeField] public bool allowDirectionUpdate;
     [SerializeField] public AnimationCurve HorizontalDisplacement;
 
     [Header("Attack Data")]
     [SerializeField] public AttackData attackData;
+
+    [Header("Chained Actions")]
+    [SerializeField] public ActionKeyValuePair[] chainedActions;
 
     [Header("Visual Feedback")]
     [Tooltip("Insert prefab of the vfx you want playing when winding (leave null for nothing)")]
@@ -49,6 +65,14 @@ public class ActionSO : ScriptableObject
     [Tooltip("Insert prefab of the vfx you want playing when successfully hitting an attack (leave null for nothing)")]
     [SerializeField] public GameObject attackHitFeedback;
 
+    public virtual ActionSO GetChainedAction(ActionSO previousAction) {
+        foreach(ActionKeyValuePair pair in chainedActions) {
+            if (pair.key == previousAction) {
+                return pair.value;
+            }
+        }
+        return this;
+    }
 
     //only triggered for the player. Ideally id have it so that enemy actions don't have this
     public virtual void PlayerActionTrigger(ref PlayerReference playerRef)
@@ -58,6 +82,14 @@ public class ActionSO : ScriptableObject
 
     public virtual void GeneralActionTrigger(ref CharacterReference characterRef)
     {
+
+    }
+
+    //events that can be triggered by animation events. key can be used to set up multiple events
+    public virtual void ActionEventCall(ref CharacterReference characterRef, int key) {
+
+    }
+    public virtual void ActionEventCall(ref PlayerReference playerRef, int key) {
 
     }
 }

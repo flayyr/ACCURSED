@@ -32,6 +32,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9213543786288932361}
+  - {fileID: 3076097247333557186}
+  - {fileID: 956064123237248604}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2652279069169310878
@@ -69,6 +71,256 @@ MonoBehaviour:
     aesIV: 
     addToStorage: 0
     backgroundTask: 0
+--- !u!1 &7682590973019346722
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3076097247333557186}
+  - component: {fileID: 3573708222592183774}
+  - component: {fileID: 8262516887154302151}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3076097247333557186
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682590973019346722}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3265875408935953274}
+  m_Father: {fileID: 2239335932896235020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3573708222592183774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682590973019346722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf848df46061064478e7d800252f1d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!114 &8262516887154302151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682590973019346722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9468c5f457ace64f8d4df6d642b107f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioBankLoader
+  LoadEvent: 1
+  UnloadEvent: 2
+  Banks:
+  - Master
+  CollisionTag: 
+  PreloadSamples: 0
+--- !u!1 &8626738683647554594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3265875408935953274}
+  - component: {fileID: 6119691180756522413}
+  m_Layer: 0
+  m_Name: FMODEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3265875408935953274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8626738683647554594}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3076097247333557186}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6119691180756522413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8626738683647554594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebd651dbbe152dd4d83ae59b01d56628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
+  <startMenuMusic>k__BackingField:
+    Guid:
+      Data1: 544610017
+      Data2: 1222161181
+      Data3: 1415269794
+      Data4: -1552156609
+    Path: event:/Music/Title Theme
+  <altarAmbience>k__BackingField:
+    Guid:
+      Data1: 398869502
+      Data2: 1283323863
+      Data3: 1635699870
+      Data4: 284215473
+    Path: event:/Music/Altar Theme
+  <vitaAmbience>k__BackingField:
+    Guid:
+      Data1: -2015969440
+      Data2: 1203583466
+      Data3: 518309507
+      Data4: -2023173891
+    Path: event:/Music/Vita_Ambience_FINALdraft_11-26-26
+  <tallGrassWalkSFX>k__BackingField:
+    Guid:
+      Data1: 2145208848
+      Data2: 1254289312
+      Data3: -2040084546
+      Data4: -1982228492
+    Path: event:/Footsteps/Footsteps_tallGrass
+  <foliageWalkSFX>k__BackingField:
+    Guid:
+      Data1: -393932086
+      Data2: 1316446354
+      Data3: 607543476
+      Data4: -734612625
+    Path: event:/Footsteps/Footsteps_foliage
+  <waterWalkSFX>k__BackingField:
+    Guid:
+      Data1: -407504660
+      Data2: 1105270125
+      Data3: -1814096966
+      Data4: 280309312
+    Path: event:/Footsteps/Footsteps_water
+  <betterWaterWalkSFX>k__BackingField:
+    Guid:
+      Data1: -1475172682
+      Data2: 1225369811
+      Data3: 426915494
+      Data4: 1586577349
+    Path: event:/Footsteps/Footsteps_betterWater
+  <dirtWalkSFX>k__BackingField:
+    Guid:
+      Data1: -1567873184
+      Data2: 1286492144
+      Data3: 1421068936
+      Data4: 1971110202
+    Path: event:/Footsteps/Footsteps_dirt
+  <grassWalkSFX>k__BackingField:
+    Guid:
+      Data1: -1508961773
+      Data2: 1145255679
+      Data3: 890791059
+      Data4: -867147911
+    Path: event:/Footsteps/Footsteps_grass
+  <leavesWalkSFX>k__BackingField:
+    Guid:
+      Data1: -656392121
+      Data2: 1341221745
+      Data3: 1568581530
+      Data4: -388101667
+    Path: event:/Footsteps/Footsteps_leaves
+  <sandWalkSFX>k__BackingField:
+    Guid:
+      Data1: 56531261
+      Data2: 1310501771
+      Data3: 208302748
+      Data4: 1533436042
+    Path: event:/Footsteps/Footsteps_sand
+  <stoneWalkSFX>k__BackingField:
+    Guid:
+      Data1: 1582359762
+      Data2: 1074010086
+      Data3: 109525667
+      Data4: -1499099646
+    Path: event:/Footsteps/Footsteps_stone
+  <snowWalkSFX>k__BackingField:
+    Guid:
+      Data1: 1282842966
+      Data2: 1325441247
+      Data3: -1906660438
+      Data4: 1074718185
+    Path: event:/Footsteps/Footsteps_snow
+  <woodWalkSFX>k__BackingField:
+    Guid:
+      Data1: -903588230
+      Data2: 1200763817
+      Data3: -963305572
+      Data4: -2120877292
+    Path: event:/Footsteps/Footsteps_wood
+--- !u!1 &8632725546895505598
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 956064123237248604}
+  - component: {fileID: 8514141812917054024}
+  m_Layer: 0
+  m_Name: QuestVarHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &956064123237248604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8632725546895505598}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2239335932896235020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8514141812917054024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8632725546895505598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05029a177eebb7b42bfa8430d0e20139, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestVarHolder
 --- !u!1 &8974382083906741591
 GameObject:
   m_ObjectHideFlags: 0
