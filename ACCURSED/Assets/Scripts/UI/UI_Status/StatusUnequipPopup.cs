@@ -22,6 +22,7 @@ public class StatusUnequipPopup : MonoBehaviour
     private StatusItemSlot selectedSlot;
 
     public bool IsOpen => popupRoot != null && popupRoot.activeSelf;
+    public StatusItemSlot SelectedSlot => selectedSlot;
 
     private void Awake()
     {

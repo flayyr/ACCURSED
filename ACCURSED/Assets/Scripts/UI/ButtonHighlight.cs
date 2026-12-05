@@ -6,6 +6,7 @@ public class ButtonHighlight : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private GameObject highlight;
 
     private bool isHighlighted;
+    private bool keyboardSelected;
     public bool isEnabled;
     void Awake()
     {
@@ -29,10 +30,22 @@ public class ButtonHighlight : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (isHighlighted && highlight != null && isEnabled)
+        if (isHighlighted && highlight != null && isEnabled && !keyboardSelected)
         {
             HideHighlight();
         }
+    }
+
+    public void SetKeyboardSelected(bool selected)
+    {
+        keyboardSelected = selected;
+        if (highlight == null || !isEnabled)
+            return;
+
+        if (selected)
+            ShowHighlight();
+        else
+            HideHighlight();
     }
 
     private void ShowHighlight()

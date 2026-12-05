@@ -90,6 +90,33 @@ public class StatusItemSlot : MonoBehaviour, IPointerClickHandler
             StatusEquipmentSelection.Instance.BeginSelection(this);
     }
 
+    public void ActivateFromKeyboard()
+    {
+        if (manager == null || (category != StatusEquipmentCategory.Items && skills == null))
+        {
+            Debug.LogWarning("StatusItemSlot: Equipment is not ready yet.", this);
+            return;
+        }
+
+        bool equipped = category == StatusEquipmentCategory.Items
+            ? !string.IsNullOrEmpty(manager.GetEquippedItemID(category, slotIndex))
+            : skills.GetEquippedItem(category) != null;
+
+        if (!equipped)
+        {
+            button.onClick.Invoke();
+            return;
+        }
+
+        if (StatusUnequipPopup.Instance == null)
+        {
+            Debug.LogWarning("StatusItemSlot: No unequip popup was found.", this);
+            return;
+        }
+
+        StatusUnequipPopup.Instance.Open(this, Vector2.zero);
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Right || manager == null)
