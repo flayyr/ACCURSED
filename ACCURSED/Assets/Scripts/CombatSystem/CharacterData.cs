@@ -9,8 +9,6 @@ public class CharacterData : MonoBehaviour
     [SerializeField] public Collider2D characterCollider;
     [SerializeField] public ContactFilter2D movementCheckContactFilter;
     [SerializeField] public CharacterReference characterRef;
-    [Header("Stagger")]
-    [SerializeField] public float staggerDuration;
     [SerializeField] protected float maxHP;
 
     public ActionInstance currentAction { get; set; }
