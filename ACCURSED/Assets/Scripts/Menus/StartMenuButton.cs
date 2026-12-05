@@ -13,7 +13,7 @@ public class StartMenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
     }
 
     [Header("Button Type")]
-    public ButtonType buttonType { get; set; }
+    public ButtonType buttonType;
 
     [Header("Selection Visualization")]
     public float selectedScale = 1.2f;

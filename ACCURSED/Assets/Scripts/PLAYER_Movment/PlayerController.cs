@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.LowLevel;
 
 public enum PlayerControlState
 {
-    Normal, Disabled
+    Normal, Disabled, None
 }
 
 public class PlayerController : MonoBehaviour

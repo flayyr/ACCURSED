@@ -1,12 +1,10 @@
 using UnityEngine;
 
-[DefaultExecutionOrder(-100)]
 public class PersistentPlayer : MonoBehaviour
 {
     public static PersistentPlayer Instance { get; private set; }
     public static PlayerController controllerInstance { get; private set; }
     public static PlayerManager managerInstance { get; private set; }
-    public static PlayerData playerDataInstance { get; private set; }
 
     private void Awake()
     {
@@ -21,8 +19,6 @@ public class PersistentPlayer : MonoBehaviour
         Instance = this;
         controllerInstance = GetComponent<PlayerController>();
         managerInstance = GetComponent<PlayerManager>();
-
-        playerDataInstance = GetComponent<PlayerData>();
 
         DontDestroyOnLoad(gameObject);
     }

@@ -13,10 +13,24 @@ MonoBehaviour:
   m_Name: PlayerAttack1
   m_EditorClassIdentifier: Assembly-CSharp::ChargeableActionSO
   actionName: Attack 1
+  actionAnimationState: Attack1
   windAnimationState: Attack1Wind
-  useWind: 1
   windDuration: 1.5
-  allowDirectionUpdate: 0
+  HorizontalDisplacementWind:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 5.043137
+      outSlope: 5.043137
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -43,29 +57,17 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 100
+    stepAmount: 0
     knockbackPower: 0
     stunDuration: 0
     staggerAmount: 1
     vitalityBuildUp: 1
     parryLeniency: 0.4
-    useAutoAim: 1
-    stepAmount: 1
-    attackLength: 3
-    attackWidth: 1
     buffData:
       type: 0
       target: 0
       amount: 0
       duration: 0
-  chainedActions:
-  - key: {fileID: 11400000}
-    value: {fileID: 11400000, guid: 1eac571b22be33b458efa26b052a0d65, type: 2}
-  - key: {fileID: 11400000, guid: c5fdfd0220b3d7442a91ef9138e47b0f, type: 2}
-    value: {fileID: 11400000, guid: 1eac571b22be33b458efa26b052a0d65, type: 2}
-  - key: {fileID: 11400000, guid: 1eac571b22be33b458efa26b052a0d65, type: 2}
-    value: {fileID: 11400000, guid: 5f35715d7f7d3404a9560feea5e55f3a, type: 2}
-  - key: {fileID: 11400000, guid: 809a3f891621f62459b9d75032bfb332, type: 2}
-    value: {fileID: 11400000, guid: 5f35715d7f7d3404a9560feea5e55f3a, type: 2}
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
