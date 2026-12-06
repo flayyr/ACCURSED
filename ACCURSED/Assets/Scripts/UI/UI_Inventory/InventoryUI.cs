@@ -19,27 +19,4 @@ public class InventoryUI : MonoBehaviour
         Instance = this;
 
     }
-
-
-    void checkIfClosed()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (RightClickOptions.Instance.GetIsOpen())
-            {
-                RightClickOptions.Instance.Close();
-            }
-            else
-            {
-                InventoryController.Instance.CloseInventory();
-            }
-        }
-    }
-
-
-    void Update()
-    {
-        checkIfClosed();
-    }
-
 }

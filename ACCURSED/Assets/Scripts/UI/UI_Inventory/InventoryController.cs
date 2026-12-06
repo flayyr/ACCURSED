@@ -31,16 +31,14 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
-
+        EscPressedThisFrame = false;
         if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             EscPressedThisFrame = true;
-            isOpen = false;
-            CloseInventory();
-        }
-        else if (Input.GetKeyDown(KeyCode.Escape) && EscPressedThisFrame)
-        {
-            EscPressedThisFrame = false;
+            if (RightClickOptions.Instance != null && RightClickOptions.Instance.GetIsOpen())
+                RightClickOptions.Instance.Close();
+            else
+                CloseInventory();
         }
     }
 

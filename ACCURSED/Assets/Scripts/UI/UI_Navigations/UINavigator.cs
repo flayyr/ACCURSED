@@ -48,8 +48,8 @@ public class UINavigator : MonoBehaviour
     private Button selectedPopupButton;
     private bool popupWasOpen;
     private float nextNavigationTime;
+    private int enabledFrame;
     private EventSystem eventSystem;
-    private bool previousNavigationEvents;
     private Image highlightImage;
     private Sprite defaultHighlightSprite;
     private Color defaultHighlightColor;
@@ -71,23 +71,15 @@ public class UINavigator : MonoBehaviour
 
     private void OnEnable()
     {
-        AcquireEventSystem();
+        UINavigationInput.Acquire(this);
+        eventSystem = EventSystem.current;
+        enabledFrame = Time.frameCount;
         selectedSlot = firstSlot;
         selectedPopupButton = null;
         popupWasOpen = false;
         nextNavigationTime = 0f;
         lastMousePosition = Input.mousePosition;
         RefreshHighlights();
-    }
-
-    private void AcquireEventSystem()
-    {
-        eventSystem = EventSystem.current;
-        if (eventSystem != null)
-        {
-            previousNavigationEvents = eventSystem.sendNavigationEvents;
-            eventSystem.sendNavigationEvents = false;
-        }
     }
 
     private void Start()
@@ -102,9 +94,7 @@ public class UINavigator : MonoBehaviour
 
     private void OnDisable()
     {
-        if (eventSystem != null)
-            eventSystem.sendNavigationEvents = previousNavigationEvents;
-
+        UINavigationInput.Release(this);
         eventSystem = null;
         if (slotHighlight != null)
             slotHighlight.gameObject.SetActive(false);
@@ -113,8 +103,10 @@ public class UINavigator : MonoBehaviour
 
     private void Update()
     {
-        if (eventSystem == null)
-            AcquireEventSystem();
+        UINavigationInput.EnsureEventSystem();
+        eventSystem = EventSystem.current;
+        if (!UINavigationInput.HasFocus(this) || Time.frameCount == enabledFrame)
+            return;
 
         bool popupOpen = popupRoot != null && popupRoot.activeInHierarchy;
         if (popupOpen != popupWasOpen)
@@ -146,10 +138,10 @@ public class UINavigator : MonoBehaviour
         if (Time.unscaledTime >= nextNavigationTime)
         {
             Button next = null;
-            if (Input.GetKeyDown(KeyCode.UpArrow)) next = entry.up;
-            else if (Input.GetKeyDown(KeyCode.DownArrow)) next = entry.down;
-            else if (Input.GetKeyDown(KeyCode.LeftArrow)) next = entry.left;
-            else if (Input.GetKeyDown(KeyCode.RightArrow)) next = entry.right;
+            if (UINavigationInput.Up()) next = entry.up;
+            else if (UINavigationInput.Down()) next = entry.down;
+            else if (UINavigationInput.Left()) next = entry.left;
+            else if (UINavigationInput.Right()) next = entry.right;
 
             if (next != null && (popupOpen ? FindEntry(popupButtons, next) : FindEntry(slots, next)) != null &&
                 next.gameObject.activeInHierarchy && next.IsInteractable())
@@ -159,8 +151,7 @@ public class UINavigator : MonoBehaviour
             }
         }
 
-        if (!Input.GetKeyDown(KeyCode.Return) && !Input.GetKeyDown(KeyCode.KeypadEnter) &&
-            !Input.GetKeyDown(KeyCode.Space))
+        if (!UINavigationInput.Submit())
             return;
 
         current = popupOpen ? selectedPopupButton : selectedSlot;

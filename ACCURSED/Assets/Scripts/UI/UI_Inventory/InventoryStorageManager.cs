@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,7 @@ public class InventoryStorageManager : MonoBehaviour
     private bool sortByNewestPickup;
 
     public bool IsSortedByNewestPickup => sortByNewestPickup;
+    public event Action InventoryRebuilt;
 
     public void SetSortByNewestPickup(bool enabled)
     {
@@ -126,6 +128,7 @@ public class InventoryStorageManager : MonoBehaviour
         // Remove currently displayed slots.
         for (int i = content.childCount - 1; i >= 0; i--)
         {
+            content.GetChild(i).gameObject.SetActive(false);
             Destroy(content.GetChild(i).gameObject);
         }
 
@@ -164,5 +167,7 @@ public class InventoryStorageManager : MonoBehaviour
 
             slot.Bind(stack, playerInventory, infoPanel);
         }
+
+        InventoryRebuilt?.Invoke();
     }
 }
