@@ -35,6 +35,8 @@ public class FlavorTextPopupManager : MonoBehaviour
     }
     private void OnDisable()
     {
+        if (!PersistentPlayer.Instance)
+            return;
         if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
             pController.InteractKeyPressed -= CheckPromptTrigger;
         if (PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew pControllerNew))

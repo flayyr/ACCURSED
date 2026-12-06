@@ -4,19 +4,40 @@ using UnityEngine;
 public class SpawnAttackSO : ActionSO
 {
     [Header("Attack Spawning")]
+    [SerializeField] bool spawnAfterWind = true;
     [SerializeField] SpawnedAttackInstance attackPrefab;
     [SerializeField] Vector2 spawnOffset;
     [SerializeField] SpawnLocation spawnLocationType;
+    [SerializeField] bool UpdateAnimationDirection = false;
 
     public enum SpawnLocation { SpriteRenderer, HitBox, PlayerPos}
 
     public override void GeneralActionTrigger(ref CharacterReference characterRef )
     {
         base.GeneralActionTrigger(ref characterRef);
-        if (attackPrefab != null) {
+        if (spawnAfterWind)
+        {
+            SpawnAttack(ref characterRef);
+        }
+    }
+
+    public override void ActionEventCall(ref CharacterReference characterRef, int key)
+    {
+        base.ActionEventCall(ref characterRef, key);
+        if(!spawnAfterWind && key == 0)
+        {
+            SpawnAttack(ref characterRef);
+        }
+    }
+
+    private void SpawnAttack(ref CharacterReference characterRef)
+    {
+        if (attackPrefab != null)
+        {
             SpawnedAttackInstance attackInstance = Instantiate(attackPrefab);
 
-            switch (spawnLocationType) {
+            switch (spawnLocationType)
+            {
                 case SpawnLocation.SpriteRenderer:
                     attackInstance.transform.position = characterRef.hitBox.transform.position;
                     break;
@@ -27,6 +48,10 @@ public class SpawnAttackSO : ActionSO
                     attackInstance.transform.position = PersistentPlayer.Instance.transform.position;
                     break;
             }
+
+            if (UpdateAnimationDirection)
+                attackInstance.SetAnimationDirection(characterRef.cData.facingDirection);
+
             attackInstance.transform.position += (Vector3)spawnOffset;
 
             attackInstance.SetAttackData(attackData, ref characterRef.hurtBox, characterRef.vfxSpawner);

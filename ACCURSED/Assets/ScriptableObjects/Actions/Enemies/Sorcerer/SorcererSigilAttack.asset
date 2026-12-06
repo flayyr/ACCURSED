@@ -13,15 +13,10 @@ MonoBehaviour:
   m_Name: SorcererSigilAttack
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: 
-  actionAnimationState: 
   windAnimationState: Attack2Wind
+  useWind: 0
   windDuration: 0.2
-  HorizontalDisplacementWind:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -30,19 +25,26 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 1
-    stepAmount: 0
     knockbackPower: 0
     stunDuration: 1
+    staggerAmount: 0
     vitalityBuildUp: 1
     parryLeniency: 0.5
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
     buffData:
       type: 0
       target: 0
       amount: 0
       duration: 0
+  chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
+  spawnAfterWind: 1
   attackPrefab: {fileID: 1669622592779770018, guid: c245117b6aee48c4995a662fa6b1f6c3, type: 3}
   spawnOffset: {x: 0, y: 0}
   spawnLocationType: 2
+  UpdateAnimationDirection: 0
