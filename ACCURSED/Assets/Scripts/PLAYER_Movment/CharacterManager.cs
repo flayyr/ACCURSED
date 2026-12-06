@@ -13,8 +13,10 @@ public struct CharacterReference
     public CharacterManager cManager;
     public VFXSpawner vfxSpawner;
     public CharacterMovement cMovement;
+    public CharacterMovementNew cMovementNew;
+    public CharacterDeath cDeath;
 }
-public enum ActionState { Idle, Winding, Attacking, Stunned, StunnedCancellable }
+public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
 public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3 }
 
 public class CharacterManager : MonoBehaviour
@@ -178,7 +180,7 @@ public class CharacterManager : MonoBehaviour
         cAnim.SwitchAnimationState(currAction.actionSO.windAnimationState);
 
         //end wind immediately if released key early (set thru PlayerAttacker), or the action has no wind
-        if (currAction.skipWindWhenQueued || windTimer <= 0)
+        if (currAction.skipWind || windTimer <= 0)
         {
             EndWind();
         }
@@ -203,7 +205,7 @@ public class CharacterManager : MonoBehaviour
 
         windTimer = 0;
         cAnim.SetWind(false);
-        combatState = ActionState.Attacking;
+        combatState = ActionState.Acting;
 
         Launch(moveDir, currAction.actionSO.attackData.stepAmount, true);
 

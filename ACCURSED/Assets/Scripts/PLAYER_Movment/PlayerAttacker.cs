@@ -28,7 +28,7 @@ public class PlayerAttacker : MonoBehaviour
         else if(currAttackInstance != null)
         {
             //skip wind when let go
-            currAttackInstance.skipWindWhenQueued = true;
+            currAttackInstance.skipWind = true;
             playerManager.SkipWind(currAttackInstance);
         }
     }
