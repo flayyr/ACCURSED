@@ -256,7 +256,7 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: 172e6fa02cd568748a33415b55278bec, type: 3}
   - {fileID: 7108339969198208228, guid: 56e8a91d407e5964bbad23404926fe78, type: 3}
   - {fileID: 7108339969198208228, guid: e4b3be61f971cce42b4826f306677096, type: 3}
-  vfxSpawner: {fileID: 0}
+  vfxSpawner: {fileID: 2716332199338259992}
   footstepVFXParent: {fileID: 0}
   tileSurfaceDataBase: {fileID: 0}
   defaultFootstepVFX: {fileID: 0}
@@ -307,7 +307,7 @@ MonoBehaviour:
   healingActionSO: {fileID: 11400000, guid: 4031b5dd3d605ad4dab4a2abbbc97b95, type: 2}
   parryActionSO: {fileID: 11400000, guid: 259ebed5e6e56c042b53c768bbb2e8e1, type: 2}
   vestigeAbilitySO: {fileID: 11400000, guid: 6dcaae1234e06bf4599e6936aaaf2944, type: 2}
-  remembranceAbilitySO: {fileID: 11400000, guid: 07216a182842f8347b98f69422053c9d, type: 2}
+  remembranceAbilitySO: {fileID: 11400000, guid: a0909b132e9042a4a8e2a00335d8171d, type: 2}
   fableAbility: {fileID: 0}
 --- !u!114 &1362048148186770832
 MonoBehaviour:
@@ -343,11 +343,12 @@ MonoBehaviour:
     cStats: {fileID: 0}
     cManager: {fileID: 0}
     vfxSpawner: {fileID: 0}
+    cData: {fileID: 1362048148186770832}
     cMovement: {fileID: 0}
     cMovementNew: {fileID: 8516911726618201637}
     cDeath: {fileID: 1992967473608033683}
-  staggerDuration: 1
   maxHP: 2
+  actionState: 0
   playerRef:
     particleSystem: {fileID: 0}
     spriteRenderer: {fileID: 1436262778071095987}
@@ -378,7 +379,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e294e10627e9ef40b61d234ca47c658, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionManager
-  staggerDuration: 0
   attackRotator: {fileID: 8025778845402178163}
   targetHurtboxLayer:
     serializedVersion: 2

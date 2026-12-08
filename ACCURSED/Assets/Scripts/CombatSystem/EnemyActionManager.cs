@@ -1,0 +1,40 @@
+using UnityEngine;
+
+public class EnemyActionManager : ActionManager
+{
+    protected float staggerTimer = 0;
+    [Header("Stagger")]
+    [SerializeField] protected float staggerDuration;
+
+    protected override void UpdateStunTimer()
+    {
+        base.UpdateStunTimer();
+
+        if (staggerTimer > 0)
+        {
+            staggerTimer -= Time.deltaTime;
+            if (staggerTimer <= 0)
+            {
+                staggerTimer = 0;
+                cAnimator.SetStagger(false);
+                cData.actionState = ActionState.Idle;
+            }
+        }
+    }
+
+    //stagger works the same way as stun for now, but with different animations and duration
+    public void Stagger(float staggerValue)
+    {
+        if (staggerValue <= 0 || staggerDuration <= 0) return;
+
+        if (cData is EnemyData enemyData && enemyData.AddStagger(staggerValue))
+        {
+            cData.actionState = ActionState.Stunned;
+            cAnimator.SetStagger(true);//for stagger animations
+
+            InterruptCurrentAction();
+
+            staggerTimer = staggerDuration;
+        }
+    }
+}
