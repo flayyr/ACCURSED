@@ -4,6 +4,7 @@ using System.Collections;
 using MoreMountains.Feedbacks;
 using static UnityEngine.Rendering.DebugUI;
 using NUnit.Framework;
+using Unity.VisualScripting;
 
 public class HurtBox : MonoBehaviour
 {
@@ -101,7 +102,8 @@ public class HurtBox : MonoBehaviour
                 }
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
-                    cActionManager.Stagger(attackData.staggerAmount);
+                    if(cActionManager is EnemyActionManager eActionManager)
+                        eActionManager.Stagger(attackData.staggerAmount);
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 

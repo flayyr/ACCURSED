@@ -36,9 +36,9 @@ public class SavesManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Backslash)) {
             saveFile.DeleteFile();
             SaveStorage.instance.DeleteAllSaves();
+            Debug.Log("deleted all saves");
         }
     }
-
 #endif
 
     public void AddData<T>(string reference, T data) {

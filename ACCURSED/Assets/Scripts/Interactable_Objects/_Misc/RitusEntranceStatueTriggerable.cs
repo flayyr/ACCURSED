@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class RitusEntranceStatueTriggerable : Triggerable
@@ -12,7 +13,9 @@ public class RitusEntranceStatueTriggerable : Triggerable
 
     Animator animator;
 
-    private void Awake()
+    bool startAtEnd = false;
+
+    private void Start()
     {
         animator = GetComponent<Animator>();
 
@@ -20,19 +23,28 @@ public class RitusEntranceStatueTriggerable : Triggerable
         {
             if (triggered)
             {
-                animator.Play(endState);
+                startAtEnd = true;//for some reason the animator doesn't update during start so i have to do this in update
                 triggerCollider.SetActive(false);
                 OpenDoor();
             }
         }
     }
 
+    private void Update()
+    {
+        if(startAtEnd)
+        {
+            animator.Play(endState);
+            startAtEnd = false;
+        }
+    }
+
     public override void Trigger(bool activate)
     {
+        SavesManager.Instance.AddData(saveRef, true);
         base.Trigger(activate);
         triggerCollider.SetActive(false);
         animator.Play(playState);
-        SavesManager.Instance.AddData(saveRef, true);
         Invoke("OpenDoor", doorOpenDelay);
     }
 
