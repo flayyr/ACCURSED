@@ -5,8 +5,8 @@ using UnityEngine;
 public class VFX : MonoBehaviour
 {
     [SerializeField] float lifeTime = 1;
-    public bool doNotRotate;
-    public bool animated;
+    public bool doNotRotate { get; set; }
+    [HideInInspector]public bool animated;//planning to deprecate this, thats why I hid it
 
     int direction;//0-3:up,right,down,left
     Animator animator;
@@ -23,7 +23,7 @@ public class VFX : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void SetDirection(int dir)
+    public void SetDirection(int dir)//planning to deprecate this cus I dont think it makes sense anymore
     {
         direction = dir;
         if(animated)

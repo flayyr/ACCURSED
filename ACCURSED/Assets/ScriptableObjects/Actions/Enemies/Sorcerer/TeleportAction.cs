@@ -8,6 +8,6 @@ public class TeleportAction : ActionSO
 
     public override void GeneralActionTrigger(ref CharacterReference characterRef) {
         base.GeneralActionTrigger(ref characterRef);
-        characterRef.cManager.transform.position += (Vector3)Random.onUnitCircle * teleportDistance;
+        characterRef.cDeath.transform.position += (Vector3)Random.onUnitCircle * teleportDistance;
     }
 }

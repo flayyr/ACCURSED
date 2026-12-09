@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 // This class manages the overall Item Pickup UI System 
 public class FlavorTextPopupManager : MonoBehaviour
@@ -27,13 +28,19 @@ public class FlavorTextPopupManager : MonoBehaviour
     private void Start()
     {
         //for some reason onEnable gets called before persistent player instance is set sometimes, assigning again in start to avoid that.
-        if (PersistentPlayer.Instance != null)
-            PersistentPlayer.Instance.GetComponent<PlayerController>().InteractKeyPressed += CheckPromptTrigger;
+        if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
+            pController.InteractKeyPressed += CheckPromptTrigger;
+        if(PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew pControllerNew))
+            pControllerNew.InteractKeyPressed += CheckPromptTrigger;
     }
     private void OnDisable()
     {
-        if(PersistentPlayer.Instance!=null)
-            PersistentPlayer.Instance.GetComponent<PlayerController>().InteractKeyPressed -= CheckPromptTrigger;
+        if (!PersistentPlayer.Instance)
+            return;
+        if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
+            pController.InteractKeyPressed -= CheckPromptTrigger;
+        if (PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew pControllerNew))
+            pControllerNew.InteractKeyPressed -= CheckPromptTrigger;
     }
 
     private void PromptAppear(string text)

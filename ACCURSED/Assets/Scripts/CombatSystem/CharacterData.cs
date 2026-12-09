@@ -9,13 +9,11 @@ public class CharacterData : MonoBehaviour
     [SerializeField] public Collider2D characterCollider;
     [SerializeField] public ContactFilter2D movementCheckContactFilter;
     [SerializeField] public CharacterReference characterRef;
-    [Header("Stagger")]
-    [SerializeField] public float staggerDuration;
     [SerializeField] protected float maxHP;
 
     public ActionInstance currentAction { get; set; }
 
-    public ActionState actionState { get; set; }
+    [SerializeField] public ActionState actionState;
     public bool isIdle { get { return actionState == ActionState.Idle; } }
     public BaseMoveState movementState { get; set; }
     public bool sprintInput { private get; set; } = false;
