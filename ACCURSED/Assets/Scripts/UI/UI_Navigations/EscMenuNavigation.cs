@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
+ 
 public class EscMenuNavigation : MonoBehaviour
 {
     [SerializeField, Min(0f)] private float navigationCooldown = 0.25f;
