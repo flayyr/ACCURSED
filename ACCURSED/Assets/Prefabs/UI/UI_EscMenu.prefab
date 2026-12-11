@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 3837759192912997444}
   - component: {fileID: 5872907635855192188}
   - component: {fileID: 6888903984392157591}
+  - component: {fileID: 6888903984392157592}
   m_Layer: 5
   m_Name: UI_EscMenu
   m_TagString: Untagged
@@ -181,6 +182,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6888903984392157592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211488820781036145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad2ae7d2e20d2434a818633704e9439b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EscMenuNavigation
+  navigationCooldown: 0.25
 --- !u!1001 &1278283002611659611
 PrefabInstance:
   m_ObjectHideFlags: 0

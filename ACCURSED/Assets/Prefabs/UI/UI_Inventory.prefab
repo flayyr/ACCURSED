@@ -3434,6 +3434,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4304853422388347417}
   - component: {fileID: 4746463243789469602}
+  - component: {fileID: 5123460000000000001}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -3484,6 +3485,20 @@ MonoBehaviour:
   m_Spacing: {x: 10, y: 10}
   m_Constraint: 0
   m_ConstraintCount: 2
+--- !u!114 &5123460000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3281124334865049538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &3315419145484297079
 GameObject:
   m_ObjectHideFlags: 0
@@ -5352,6 +5367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3968804553735139384}
   - component: {fileID: 1196994901599904974}
+  - component: {fileID: 5123460000000000002}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -5413,6 +5429,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &5123460000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698156403537474949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 2
+  m_VerticalFit: 0
 --- !u!1 &4735548265973084530
 GameObject:
   m_ObjectHideFlags: 0
@@ -7923,6 +7953,7 @@ GameObject:
   - component: {fileID: 8743696241900919171}
   - component: {fileID: 5843764926739690897}
   - component: {fileID: 8377803392042645826}
+  - component: {fileID: 5123460000000000003}
   m_Layer: 5
   m_Name: UI_Inventory
   m_TagString: Untagged
@@ -8105,6 +8136,24 @@ MonoBehaviour:
   droppedImportantItemPrefab: {fileID: 0}
   dropOrigin: {fileID: 0}
   dropOffset: {x: 0.75, y: -0.25, z: 0}
+--- !u!114 &5123460000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8269450814097592461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65c1be22152cc264db62c6b94cdc06d1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::UIInventoryNavigator
+  filterScroll: {fileID: 8472994096592482435}
+  itemScroll: {fileID: 3038982385072609348}
+  options: {fileID: 5843764926739690897}
+  storage: {fileID: 8743696241900919171}
+  filterHighlightPrefab: {fileID: 8083698694407690079, guid: dffb6ed8d13796348b120048afd084bb, type: 3}
+  navigationCooldown: 0.25
 --- !u!1 &8381476784748709511
 GameObject:
   m_ObjectHideFlags: 0

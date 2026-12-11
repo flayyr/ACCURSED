@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class AbilitySO : ActionSO
+public class AbilitySO : SpawnAttackSO
 {
     [Header("Ability")]
     public Sprite abilityIcon;

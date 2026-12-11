@@ -12,6 +12,7 @@ public struct CharacterReference
     public CharacterStatistics cStats;
     public CharacterManager cManager;
     public VFXSpawner vfxSpawner;
+    public CharacterData cData;
     public CharacterMovement cMovement;
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
