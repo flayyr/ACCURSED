@@ -81,7 +81,10 @@ crashlytics-build.properties
 !/[Aa]ssets/Gizmos/FMOD/*
 !/[Aa]ssets/Editor Default Resources/FMOD/*
 
-# Ignore the Cache folder since it is updated locally.
+# Ignore these generated files since they are updated locally
+/[Aa]ssets/Resources/FMOD/FMODStudioCache.asset
+/[Aa]ssets/Resources/FMOD/RegisterStaticPlugins.cs
+
 /[Aa]ssets/Plugins/FMOD/Cache/*
 
 # Ignore bank files in the StreamingAssets folder.

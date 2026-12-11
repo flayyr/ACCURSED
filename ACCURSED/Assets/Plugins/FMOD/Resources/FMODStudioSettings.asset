@@ -318,7 +318,7 @@ MonoBehaviour:
   HasSourceProject: 0
   HasPlatforms: 0
   sourceProjectPath: ../FMOD/Accursed/Accursed.fspro
-  sourceBankPath: Assets/FMODBanks/Desktop
+  sourceBankPath: FMOD/Desktop
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
@@ -342,10 +342,16 @@ MonoBehaviour:
   Plugins: []
   MasterBanks:
   - Master
+  - fmod-test-audio-prj/Build/Desktop/Master
+  - Desktop/Master
   Banks:
-  - Music
-  - SFX
-  - Vita
+  - Desktop/Music
+  - Desktop/SFX
+  - Desktop/Vita
+  - fmod-test-audio-prj/Build/Desktop/Music
+  - fmod-test-audio-prj/Build/Desktop/SFX
+  - fmod-test-audio-prj/Build/Desktop/Vita
+  - Player
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0
