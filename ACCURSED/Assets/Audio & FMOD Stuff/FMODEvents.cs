@@ -12,6 +12,20 @@ public class FMODEvents : MonoBehaviour
     [field: Header("Vita Ambience")]
     [field: SerializeField] public EventReference vitaAmbience { get; private set; }
 
+    //demo sfx
+    [field: Header("parry sfx TEMP")]
+    [field: SerializeField] public EventReference parryTempSFX { get; private set; }
+    [field: Header("attack miss sfx TEMP")]
+    [field: SerializeField] public EventReference attackTempMissSFX { get; private set; }
+    [field: Header("attack hit wood sfx TEMP")]
+    [field: SerializeField] public EventReference attackWoodTempSFX { get; private set; }
+    [field: Header("attack hit enemy sfx TEMP")]
+    [field: SerializeField] public EventReference attackTempEnemyHitSFX { get; private set; }
+    [field: Header("enemy attack miss sfx TEMP")]
+    [field: SerializeField] public EventReference enemyTempMissSFX { get; private set; }
+    [field: Header("enemy attack hit sfx TEMP")]
+    [field: SerializeField] public EventReference enemyTempHitSFX { get; private set; }
+
 
     //walking sfx
     [field: Header("tall grass walk sfx")]
