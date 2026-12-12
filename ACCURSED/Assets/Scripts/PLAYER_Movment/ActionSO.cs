@@ -1,6 +1,8 @@
 using MoreMountains.Feedbacks;
 using System;
 using UnityEngine;
+using FMOD.Studio;
+using FMODUnity;
 
 [Serializable]
 public class AttackData
@@ -65,6 +67,9 @@ public class ActionSO : ScriptableObject
     [Tooltip("Insert prefab of the vfx you want playing when successfully hitting an attack (leave null for nothing)")]
     [SerializeField] public GameObject attackHitFeedback;
 
+    //private EventInstance playerWalk;
+    [SerializeField] private EventReference[] SFX;
+
     public virtual ActionSO GetChainedAction(ActionSO previousAction) {
         foreach(ActionKeyValuePair pair in chainedActions) {
             if (pair.key == previousAction) {
@@ -74,6 +79,32 @@ public class ActionSO : ScriptableObject
         return this;
     }
 
+    /*
+    private void Start()
+    {
+        //playerWalk = AudioManager.instance.CreateEventInstance(FMODEvents.instance.dirtWalkSFX);
+    }
+
+    private void UpdateSound()
+    {
+        //if player moving then play sound
+        //if (rb.linearVelocityX != 0 || rb.linearVelocityY != 0)
+        {
+            PLAYBACK_STATE playbackState;
+            playerWalk.getPlaybackState(out playbackState);
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerWalk.start();
+            }
+        }
+        //if player stops moving
+        else
+        {
+            playerWalk.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+    }
+    */
+
     //only triggered for the player. Ideally id have it so that enemy actions don't have this
     public virtual void PlayerActionTrigger(ref PlayerReference playerRef)
     {
@@ -82,12 +113,15 @@ public class ActionSO : ScriptableObject
 
     public virtual void GeneralActionTrigger(ref CharacterReference characterRef)
     {
-
+        
     }
 
     //events that can be triggered by animation events. key can be used to set up multiple events
     public virtual void ActionEventCall(ref CharacterReference characterRef, int key) {
-
+        if (key == 4)
+        {
+            AudioManager.instance.PlayOneShot(SFX[0], characterRef.cData.transform.position);
+        }
     }
     public virtual void ActionEventCall(ref PlayerReference playerRef, int key) {
 
