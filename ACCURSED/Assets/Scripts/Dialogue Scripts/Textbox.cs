@@ -50,6 +50,8 @@ public class Textbox : MonoBehaviour
     [HideInInspector]
     public bool dodo;
 
+    private int randomizer;
+
     //[SerializeField]
     //private GameObject refQuest;
 
@@ -102,12 +104,17 @@ public class Textbox : MonoBehaviour
         index = 0;
         typing = false;
 
+        if (npcText[baseIndexRef].randomize)
+        {
+            randomizer = Random.Range(0, npcText[baseIndexRef].dialogueList.Length);
+        }
         nextSentence();
     }
 
     private void OnDisable()
     {
         index = 0;
+        randomizer = 0;
         setSpecial();
     }
 
@@ -127,7 +134,14 @@ public class Textbox : MonoBehaviour
 
     IEnumerator WriteSentence()
     {
-        textDisplay.text = npcText[baseIndexRef].dialogueList[index];
+        if (npcText[baseIndexRef].randomize)
+        {
+            textDisplay.text = npcText[baseIndexRef].dialogueList[randomizer];
+        }
+        else if (!npcText[baseIndexRef].randomize)
+        {
+            textDisplay.text = npcText[baseIndexRef].dialogueList[index];
+        }
         index++;
 
         yield return null;
@@ -224,8 +238,16 @@ public class Textbox : MonoBehaviour
     IEnumerator SkipSentence()
     {
         textDisplay.text = npcText[baseIndexRef].dialogueList[index];
-        index++;
-        yield return null;
+        if (npcText[baseIndexRef].randomize)
+        {
+            //index = npcText[baseIndexRef].dialogueList.Length - 1;
+            index++;
+        }
+        else if (!npcText[baseIndexRef].randomize)
+        {
+            index++;
+        }
+            yield return null;
     }
 
 
