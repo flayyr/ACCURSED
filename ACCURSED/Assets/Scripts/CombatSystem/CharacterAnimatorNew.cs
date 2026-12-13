@@ -98,6 +98,16 @@ public class CharacterAnimatorNew : MonoBehaviour
         cData.CallActionEvent(2);
     }
 
+    public void PlayActionSFX0() {
+        cData.PlayActionSFX(0);
+    }
+    public void PlayActionSFX1() {
+        cData.PlayActionSFX(1);
+    }
+    public void PlayActionSFX2() {
+        cData.PlayActionSFX(2);
+    }
+
     #region Set Animator Properties
 
     public void SetWind(bool wind) {

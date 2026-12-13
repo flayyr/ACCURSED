@@ -219,6 +219,14 @@ public class ActionManager : MonoBehaviour
     }
     #endregion
 
+    #region Attack connection
+
+    public virtual void ConnectAttack(Vector3 hitLocation) {
+        cData.currentAction.actionSO.ConnectAttack(ref cData.characterRef, hitLocation);
+    }
+
+    #endregion
+
     //need to rethink how knockback should work
     public void Launch(Vector2 moveInput, float launchForce, bool resetVel) {
         //cMove.Knockback(moveInput, launchForce, resetVel);
