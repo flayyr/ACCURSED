@@ -31,6 +31,11 @@ public class QuestVarHolder : MonoBehaviour
         //Dictionary<bool, QuestVarHolder> questbools = new Dictionary<bool, QuestVarHolder>();
         DontDestroyOnLoad(gameObject);
 
+
+        questBools.Add("talkedToAnsele", false);
+        //questBools.Add("takeYourPlace", false);
+        //questBools.Add("dontTakeYourPlace", false);
+
         questBools.Add("reckonerDefeat", false);
         questBools.Add("ReckonerEcho", false);
         questBools.Add("gotEye", false);

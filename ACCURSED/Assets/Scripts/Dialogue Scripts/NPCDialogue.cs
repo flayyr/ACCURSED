@@ -48,4 +48,7 @@ public class NPCDialogue : ScriptableObject
     [Header("item id to check if a thing has")]
     public string itemCheckID;
 
+    [Header("check this box if the stuff in it needs to be randomized")]
+    public bool randomize;
+
 }

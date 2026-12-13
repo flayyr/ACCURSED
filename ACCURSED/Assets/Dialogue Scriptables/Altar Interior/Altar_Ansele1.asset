@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac237efeeb0f6044cb8fb8c56455004c, type: 3}
+  m_Name: Altar_Ansele1
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  dialogueList:
+  - Hand of eternal Death.
+  - 'I am glad you have come. It is you who will absolve this grieved world. '
+  - "I am Ansel\xE8, the ward of the Altar. "
+  - But its vitality is fading, wrought by the grasp of the Cursebind.
+  - You must know your purpose already. Lost souls, and the great Soulwards, scattered
+    across the world...
+  - Please return them here, so that they may know peace.
+  - 'With the ashes of their strength, the Cursebind may be undone. '
+  - ...
+  - Forgive me for asking this. I know it is strange, but I...
+  - 'Would you take my place if you could? '
+  branchNum: 10
+  branching: 1
+  branches:
+  - {fileID: 11400000, guid: d95ffa6f39534d144b71959341e5efc5, type: 2}
+  - {fileID: 11400000, guid: 8cd3b38047cf3334f9e3f36d929cd28e, type: 2}
+  ButtonText: 
+  sound: {fileID: 0}
+  sideBarOrNot: 0
+  summonSidebar: 0
+  varName: 
+  kill: 0
+  itemCheckID: 
+  randomize: 0
