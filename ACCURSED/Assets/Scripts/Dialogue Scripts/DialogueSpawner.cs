@@ -24,6 +24,8 @@ public class DialogueSpawner : MonoBehaviour
     [Header("insert DEFAULT/FIRST sidebar here \n only fill out with initial side bar information")]
     [SerializeField] protected List<sideBarCustomization> sideBarFirst = new List<sideBarCustomization>();
 
+    [SerializeField]
+    private string NPCID;
 
     [Serializable]
    public class triggeredDialogue
@@ -86,8 +88,26 @@ public class DialogueSpawner : MonoBehaviour
     //[SerializeField]
     [HideInInspector] public List<NPCDialogue> tempDialogueHolder;
 
+    private void Awake()
+    {
+        if (SavesManager.Instance.TryLoadData<int>(NPCID, out int temp))
+        {
+            Debug.Log(temp);
+            baseIndex = temp;
+        }
+        else
+        {
+            Debug.Log("not working");
+        }
+    }
+
     private void Start()
     {
+
+        //SavesManager.Instance.
+
+        //Debug.Log(SavesManager.Instance.TryLoadData<int>(NPCID, out baseIndex));
+        //baseIndex = 
 
         placeholder = baseText;
 
@@ -154,8 +174,6 @@ public class DialogueSpawner : MonoBehaviour
             tIndex++;
         }
 
-        freezePlayer();
-
         if (textBoxPrefab.activeInHierarchy)
         {
             textBoxPrefab.SetActive(false);
@@ -163,6 +181,7 @@ public class DialogueSpawner : MonoBehaviour
 
         if (!sideBarPrefab.activeInHierarchy)
         {
+            freezePlayer();
             sideBarPrefab.SetActive(true); 
         }
     }
@@ -194,6 +213,16 @@ public class DialogueSpawner : MonoBehaviour
         }
     }
     */
+
+    private void OnDestroy()
+    {
+        //Debug.Log("saving");
+        if (baseIndex != 0)
+        {
+            SavesManager.Instance.AddData<int>(NPCID, baseIndex);
+        }
+        //Debug.Log(SavesManager.Instance.TryLoadData<int>(NPCID, out int temp));
+    }
 
     public void spawnText()
     {
