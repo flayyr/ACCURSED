@@ -6,7 +6,7 @@ public class DepthSort : MonoBehaviour
 
     [SerializeField] int sortOrderOffset;
     [SerializeField] bool useParticle;
-    [SerializeField] Transform baseTransform;
+    [SerializeField] public Transform baseTransform;
     [SerializeField] bool selfUpdate;
     
     float depth;

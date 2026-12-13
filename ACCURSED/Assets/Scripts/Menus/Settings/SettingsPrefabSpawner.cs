@@ -107,6 +107,10 @@ public class SettingsPrefabSpawner : MonoBehaviour
         bool gamepadCancelPressed =
             Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
 
+        if (settingsNavigator != null && (settingsNavigator.IsListeningForControllerBinding ||
+            settingsNavigator.ControllerBindingHandledThisFrame))
+            return;
+
         if (!escapePressed && !gamepadCancelPressed)
             return;
 
@@ -223,7 +227,10 @@ public class SettingsPrefabSpawner : MonoBehaviour
         if (settingsNavigator != null)
         {
             if (settingsNavigator.IsListeningForBinding)
+            {
                 settingsNavigator.CancelKeybindListen();
+                settingsNavigator.CancelControllerBindingListen();
+            }
 
             if (settingsNavigator.IsAdjustingSlider)
                 settingsNavigator.StopSliderAdjustMode();

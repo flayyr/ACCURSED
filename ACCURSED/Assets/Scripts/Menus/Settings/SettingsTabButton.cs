@@ -38,7 +38,7 @@ public class SettingsTabButton : SettingsMenuSelectable
 
     public override void OnPointerEnter(PointerEventData eventData)
     {
-        if (navigator != null && navigator.IsAdjustingSlider)
+        if (navigator != null && (navigator.IsAdjustingSlider || navigator.IsListeningForBinding))
             return;
 
         if (navigator != null)
@@ -49,7 +49,7 @@ public class SettingsTabButton : SettingsMenuSelectable
 
     public override void OnPointerClick(PointerEventData eventData)
     {
-        if (navigator != null && navigator.IsAdjustingSlider)
+        if (navigator != null && (navigator.IsAdjustingSlider || navigator.IsListeningForBinding))
             return;
 
         if (navigator != null)

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class SettingsMenuNavigator : MonoBehaviour
 {
@@ -44,6 +45,12 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     private SettingsKeybindRow activeKeybindRow;
     private SettingsKeybindSlot activeKeybindSlot = SettingsKeybindSlot.Trigger;
+    private SettingsControllerBindingRow activeControllerBindingRow;
+    private Gamepad bindingGamepad;
+    private readonly HashSet<SettingsControllerControl> readyControllerControls = new HashSet<SettingsControllerControl>();
+    private float eastPressedTime = -1f;
+    private const float ControllerCancelHoldSeconds = 0.75f;
+    private int controllerBindingHandledFrame = -1;
 
     private bool isListeningForBinding;
     private int bindingStartFrame;
@@ -56,6 +63,32 @@ public class SettingsMenuNavigator : MonoBehaviour
     public bool IsAdjustingSlider
     {
         get { return isAdjustingSlider; }
+    }
+
+    public bool IsListeningForControllerBinding
+    {
+        get { return isListeningForBinding && activeControllerBindingRow != null; }
+    }
+
+    public bool ControllerBindingHandledThisFrame
+    {
+        get { return controllerBindingHandledFrame == Time.frameCount; }
+    }
+
+    public bool IsControllerBindingPageActive
+    {
+        get
+        {
+            foreach (SettingsTabButton tab in tabs)
+            {
+                if (tab == null || tab.tabPanel == null || !tab.tabPanel.activeInHierarchy)
+                    continue;
+
+                if (tab.tabPanel.GetComponentInChildren<SettingsControllerBindingPageDisplay>(true) != null)
+                    return true;
+            }
+            return false;
+        }
     }
 
     private void Start()
@@ -74,7 +107,10 @@ public class SettingsMenuNavigator : MonoBehaviour
     {
         if (isListeningForBinding)
         {
-            HandleKeybindListeningInput();
+            if (activeControllerBindingRow != null)
+                HandleControllerBindingInput();
+            else
+                HandleKeybindListeningInput();
             return;
         }
 
@@ -334,12 +370,133 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     public void CancelKeybindListen(SettingsKeybindRow requestingRow = null)
     {
+        if (activeControllerBindingRow != null)
+            return;
+
         if (requestingRow != null && requestingRow != activeKeybindRow)
             return;
 
         SettingsKeybindRow cancelledRow = activeKeybindRow;
 
         EndListeningState(cancelledRow);
+    }
+
+    public void StartControllerBindingListen(SettingsControllerBindingRow row)
+    {
+        if (row == null)
+        {
+            Debug.LogWarning("StartControllerBindingListen received a null row.", this);
+            return;
+        }
+        if (isListeningForBinding || isAdjustingSlider)
+            return;
+
+        SelectOptionByMouse(row);
+        activeControllerBindingRow = row;
+        isListeningForBinding = true;
+        bindingStartFrame = Time.frameCount;
+        bindingGamepad = null;
+        readyControllerControls.Clear();
+        eastPressedTime = -1f;
+
+        foreach (SettingsMenuSelectable option in currentOptions)
+        {
+            if (option != null)
+                option.SetSelected(option == row);
+        }
+        row.SetListening(true);
+    }
+
+    private void HandleControllerBindingInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            CancelControllerBindingListen();
+            return;
+        }
+
+        if (Time.frameCount <= bindingStartFrame + 1)
+            return;
+
+        Gamepad gamepad = Gamepad.current;
+        if (gamepad != bindingGamepad)
+        {
+            bindingGamepad = gamepad;
+            readyControllerControls.Clear();
+            eastPressedTime = -1f;
+        }
+        if (gamepad == null)
+            return;
+
+        foreach (SettingsControllerControl control in Enum.GetValues(typeof(SettingsControllerControl)))
+        {
+            ButtonControl button = SettingsControllerBindingManager.GetControl(gamepad, control);
+            if (button == null)
+                continue;
+
+            bool pressed = button.ReadValue() > 0.5f;
+            if (control == SettingsControllerControl.ButtonEast && eastPressedTime >= 0f)
+            {
+                if (pressed && Time.unscaledTime - eastPressedTime >= ControllerCancelHoldSeconds)
+                {
+                    CancelControllerBindingListen();
+                    return;
+                }
+                if (!pressed)
+                {
+                    FinishControllerBindingListen(control);
+                    return;
+                }
+                continue;
+            }
+
+            if (!pressed)
+            {
+                readyControllerControls.Add(control);
+                continue;
+            }
+            if (!readyControllerControls.Contains(control))
+                continue;
+
+            if (control == SettingsControllerControl.ButtonEast)
+            {
+                eastPressedTime = Time.unscaledTime;
+                continue;
+            }
+
+            FinishControllerBindingListen(control);
+            return;
+        }
+    }
+
+    private void FinishControllerBindingListen(SettingsControllerControl control)
+    {
+        SettingsControllerBindingRow row = activeControllerBindingRow;
+        CancelControllerBindingListen();
+        if (row != null)
+            row.ApplyBinding(control);
+    }
+
+    public void CancelControllerBindingListen(SettingsControllerBindingRow requestingRow = null)
+    {
+        if (activeControllerBindingRow == null ||
+            (requestingRow != null && requestingRow != activeControllerBindingRow))
+            return;
+
+        SettingsControllerBindingRow row = activeControllerBindingRow;
+        activeControllerBindingRow = null;
+        isListeningForBinding = false;
+        controllerBindingHandledFrame = Time.frameCount;
+        bindingGamepad = null;
+        readyControllerControls.Clear();
+        eastPressedTime = -1f;
+        row.SetListening(false);
+        nextNavigationTime = Time.unscaledTime + navigationCooldown;
+        foreach (SettingsMenuSelectable option in currentOptions)
+        {
+            if (option != null)
+                option.SetSelected(option == row);
+        }
     }
 
     private void EndListeningState(SettingsKeybindRow previouslyActiveRow)
@@ -621,6 +778,7 @@ public class SettingsMenuNavigator : MonoBehaviour
     public void ResetNavigation()
     {
         CancelKeybindListen();
+        CancelControllerBindingListen();
         StopSliderAdjustMode();
         RegisterAllSelectables();
 

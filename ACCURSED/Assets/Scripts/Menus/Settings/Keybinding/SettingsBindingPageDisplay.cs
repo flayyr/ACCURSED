@@ -24,6 +24,7 @@ public class SettingsBindingPageDisplay : MonoBehaviour
 
         public BindingEntry()
         {
+            
         }
 
         /// <summary>
