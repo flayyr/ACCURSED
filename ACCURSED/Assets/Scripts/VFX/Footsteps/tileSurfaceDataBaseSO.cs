@@ -1,3 +1,5 @@
+using FMOD.Studio;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +17,8 @@ public class TileSurfaceDataBaseSO : ScriptableObject
     {
         public string name; // inspector label only (e.g. Grass, Sand)
         public ParticleSystem footstepVFX;
+        public EventReference footstepSFX;
+        //private EventInstance playerSteps;
         public List<TileBase> tiles = new List<TileBase>();
     }
 
@@ -39,6 +43,30 @@ public class TileSurfaceDataBaseSO : ScriptableObject
 
         return lookup.TryGetValue(tile, out vfx) && vfx != null;
     }
+
+    /*
+    public bool TryGetFootstepSFX(TileBase tile, out EventReference sfx)
+    {
+        //sfx = null;
+        //setting it to a default sound
+        sfx = FMODEvents.instance.stoneWalkSFX;
+        if (tile == null) return false;
+
+        // Built once on first use
+        if (lookup == null)
+        {
+            lookup = new Dictionary<TileBase, ParticleSystem>();
+            foreach (SurfaceEntry entry in surfaces)
+                if (!sfx.IsNull)
+                    
+                //foreach (TileBase t in entry.tiles)
+                    //if (t != null) lookup[t] = entry.footstepSFX;
+        }
+        //return lookup.TryGetValue(tile, out sfx);
+        return sfx;
+        //return lookup.TryGetValue(tile, out vfx) && vfx != null;
+    }
+    */
 
     // Rebuild after editing the asset in the inspector
     private void OnValidate() => lookup = null;

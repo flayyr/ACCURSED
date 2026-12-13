@@ -1,3 +1,5 @@
+using FMOD.Studio;
+using FMODUnity;
 using SaintsField.Playa;
 using System;
 using System.Collections.Generic;
@@ -32,6 +34,18 @@ public class CharacterAnimatorNew : MonoBehaviour
     [SerializeField] LayerMask surfaceLayers;
     [Tooltip("Dictionary holding the references to the particle system instances (prefab-instance) for quick finding")]
     [SerializeField] readonly Dictionary<ParticleSystem, ParticleSystem> footstepVFXPool = new Dictionary<ParticleSystem, ParticleSystem>();
+
+    //anderson added on stuff, marked for easy editing
+    /*
+    [Serializable]
+    public class AudioStuff
+    {
+        [SerializeField] private EventReference tallGrassWalkSFX;
+        [SerializeField] private EventReference waterWalkSFX;
+        [SerializeField] private EventReference foliageWalkSFX;
+    }
+    private EventInstance playerFootsteps;
+    */
 
     Animator anim;
     ActionSO currentAction;//set by CharacterManager when an action starts, used for VFX
@@ -151,6 +165,22 @@ public class CharacterAnimatorNew : MonoBehaviour
         // StopEmitting keeps the last step's particles alive (world space), Play restarts the burst
         vfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         vfx.Play(true);
+        //anderson added stuff
+        /*
+        if (vfx.isPlaying)
+        {
+            PLAYBACK_STATE playbackState;
+            playerFootsteps.getPlaybackState(out playbackState);
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerFootsteps.start();
+            }
+        }
+        else
+        {
+            playerFootsteps.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+        */
     }
 
     // OverlapPoint returns the lowest-z collider on surfaceLayers, so the top surface wins (prefab or tilemap)
