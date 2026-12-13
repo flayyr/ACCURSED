@@ -17,6 +17,7 @@ public class Textbox : MonoBehaviour
     [Header("This stores the text object to display unto")]
     [SerializeField]
     private TextMeshProUGUI textDisplay;
+    private Canvas canv;
     private AudioSource source;
 
     public int index = 0;
@@ -72,11 +73,13 @@ public class Textbox : MonoBehaviour
     private void Awake()
     {
         source = GetComponent<AudioSource>();
+        canv = GetComponent<Canvas>();
     }
 
     private void OnEnable()
     {
         stuff();
+        canv.scaleFactor = 0;
     }
 
     public void stuff()

@@ -266,7 +266,6 @@ public class DialogueSpawner : MonoBehaviour
     }
 
     //COMMENT OUT LATER THIS IS FOR TESTING PURPOSES
-    
     /*public void Update()
     {
         checkInput();

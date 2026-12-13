@@ -31,32 +31,40 @@ public class QuestVarHolder : MonoBehaviour
         //Dictionary<bool, QuestVarHolder> questbools = new Dictionary<bool, QuestVarHolder>();
         DontDestroyOnLoad(gameObject);
 
+        #region altar variables
 
-        questBools.Add("talkedToAnsele", false);
-        //questBools.Add("takeYourPlace", false);
-        //questBools.Add("dontTakeYourPlace", false);
+        questBools.Add("NPC_incel_talkedToAnsele", false);
 
-        questBools.Add("reckonerDefeat", false);
-        questBools.Add("ReckonerEcho", false);
-        questBools.Add("gotEye", false);
+        #endregion
 
-        questBools.Add("Graveyard", false);
-        questBools.Add("Rest1", false);
-        questBools.Add("Rest2", false);
+        #region vita variables
 
-        questBools.Add("PLACEHOLDER1", false);
-        questBools.Add("PLACEHOLDER2", false);
+        //general
+        questBools.Add("boss_COTSdefeat", false);
+        questBools.Add("boss_RECKONERdefeat", false);
 
-        questBools.Add("ContentWoman1", false);
-        questBools.Add("ContentWoman2", false);
-        questBools.Add("ContentWomanAltar", false);
+        //young beggar
+        questBools.Add("overworld_shroudedGateOpen", false);
 
-        questBools.Add("FractureKnight1", false);
-        questBools.Add("FractureKnight2", false);
+        //mother
+        questBools.Add("NPC_mother_graveyard", false);
+        questBools.Add("NPC_mother_reload", false);
+        questBools.Add("NPC_mother_suggestedAnotherSpot", false);
 
-        questBools.Add("RimelightMerchant1", false);
-        questBools.Add("CotsDead", false);
+        //fractured knight
+        //make this better later, no triggers for this for now
+        questBools.Add("NPC_fracture_1", false);
+        questBools.Add("NPC_fracture_2", false);
 
+        //rimelight merchant
+        questBools.Add("NPC_rimelight_takenEye", false);
+
+        //contented woman
+        questBools.Add("NPC_content_presentedEye", false);
+        questBools.Add("NPC_content_sightGone", false);
+        questBools.Add("NPC_content_move", false);
+
+        #endregion 
 
     }
 
@@ -67,25 +75,10 @@ public class QuestVarHolder : MonoBehaviour
 
     private void Update()
     {
-
-        //to be commented out later, currently for testing purposes.
         if (Input.GetKeyDown(KeyCode.U))
-        {
-            questBools["reckonerDefeat"] = true;
-        }
+            questBools["boss_RECKONERdefeat"] = true;
         if (Input.GetKeyDown(KeyCode.I))
-        {
-            questBools["Graveyard"] = true;
-        }
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            questBools["PLACEHOLDER1"] = true;
-        }
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            questBools["PLACEHOLDER2"] = true;
-            questBools["FractureKnight2"] = true;
-        }
+            questBools["boss_COTSdefeat"] = true;
 
     }
 
