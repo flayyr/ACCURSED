@@ -120,7 +120,8 @@ public class HurtBox : MonoBehaviour
                 hitBox.Hit(this, hitPoint, transform.root.gameObject);
 
                 //play hurt sfx
-                AudioManager.instance.PlayOneShot(hitSFX, cData.transform.position);
+                if(!hitSFX.IsNull)
+                    AudioManager.instance.PlayOneShot(hitSFX, cData.transform.position);
             }
         }
     }
