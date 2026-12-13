@@ -9,6 +9,7 @@ public class Footbridge : MonoBehaviour
     private void Start()
     {
         statue.OnStateChanged += CheckRepaired;
+        CheckRepaired();
     }
 
     private void OnDestroy()

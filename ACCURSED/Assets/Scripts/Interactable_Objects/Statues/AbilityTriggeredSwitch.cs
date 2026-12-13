@@ -11,6 +11,8 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
         PlayerHealNearby
     }
 
+    [SerializeField] private string customID;
+
     [Header("Starting State")]
     [SerializeField] private bool startActivated = false;
 
@@ -57,6 +59,8 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
     private Transform playerTransform;
 
     public bool IsActivated => isActivated;
+
+    string activeID => string.IsNullOrEmpty(customID) ? ID : customID;
 
     private void Awake()
     {
@@ -125,7 +129,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
     private void SetStartingState()
     {
         bool savedActivation = startActivated;
-        if(SavesManager.Instance.TryLoadData<bool>("AbilityStatue" + ID, out savedActivation)) {
+        if(SavesManager.Instance.TryLoadData<bool>("AbilityStatue" + activeID, out savedActivation)) {
             startActivated = savedActivation;
         }
 
@@ -252,7 +256,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
             PlayDeactivation();
 
         OnStateChanged?.Invoke();
-        SavesManager.Instance.AddData<bool>("AbilityStatue" + ID, activated);
+        SavesManager.Instance.AddData<bool>("AbilityStatue" + activeID, activated);
     }
 
     // =========================================================
