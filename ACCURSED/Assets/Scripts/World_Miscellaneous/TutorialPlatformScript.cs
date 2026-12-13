@@ -1,9 +1,13 @@
 using MoreMountains.Feedbacks;
+using System;
 using System.Collections;
 using UnityEngine;
 
+[DefaultExecutionOrder(10)]
 public class TutorialPlatformScript : MonoBehaviour
 {
+    public Action OnPlatformLowered;
+
     [SerializeField] float lowerYLevel;
     [SerializeField] Transform playerSnapPosition;
     [Space]
@@ -20,7 +24,7 @@ public class TutorialPlatformScript : MonoBehaviour
     [SerializeField] MMF_Player endFeedback;
     int numEnemies;
 
-    bool lowered = false;
+    public bool lowered = false;
 
     private void Awake()
     {
@@ -29,10 +33,8 @@ public class TutorialPlatformScript : MonoBehaviour
         {
             enemies[i].OnCharacterDead += DecrementEnemies;
         }
-    }
 
-    private void Start() {
-        if(SavesManager.Instance.TryLoadData("TutorialPlatformIsLowered", out lowered)) {
+        if (SavesManager.Instance.TryLoadData("TutorialPlatformIsLowered", out lowered)) {
             if (lowered) {
                 StartLowered();
             }
@@ -64,6 +66,7 @@ public class TutorialPlatformScript : MonoBehaviour
         }
 
         lowered = true;
+        OnPlatformLowered?.Invoke();
     }
 
     IEnumerator LowerPlatform()
@@ -115,6 +118,7 @@ public class TutorialPlatformScript : MonoBehaviour
 
         lowered = true;
         SavesManager.Instance.AddData("TutorialPlatformIsLowered", lowered);
+        OnPlatformLowered?.Invoke();
     }
 
     private void OnDisable()
