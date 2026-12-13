@@ -22,6 +22,9 @@
             "m_Id": "1c38a587472e42ea9a46452d6fd24fb8"
         },
         {
+            "m_Id": "e741f620f84e4cc8b1d434565e422440"
+        },
+        {
             "m_Id": "0b2ba35a7e484afcb856ddab158aeb16"
         },
         {
@@ -600,6 +603,9 @@
         },
         {
             "m_Id": "65921ac0aa284af2b58711308af5f405"
+        },
+        {
+            "m_Id": "ba6f1f3f8622454b9e779a97879675c0"
         }
     ],
     "m_GroupDatas": [
@@ -2063,6 +2069,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "ba6f1f3f8622454b9e779a97879675c0"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a4ddc140b11f43c78086ef1732c228e7"
+                },
+                "m_SlotId": 1
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "bc57f8d5644b4d7fae79411d70312e88"
                 },
                 "m_SlotId": 2
@@ -2310,20 +2330,6 @@
                     "m_Id": "a75f29ff1dde41c58c85f2ab37e145b9"
                 },
                 "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "e1df086060e74158a259986f041f77ae"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "a4ddc140b11f43c78086ef1732c228e7"
-                },
-                "m_SlotId": 1
             }
         },
         {
@@ -6135,6 +6141,19 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
+    "m_ObjectId": "354d038d16934712bacf6219ac61320c",
+    "m_Id": 0,
+    "m_DisplayName": "ShadowDataTexture",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_BareResource": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
     "m_ObjectId": "3566b521fdae4c76bd5d9d9864b09ed6",
     "m_Group": {
@@ -7694,7 +7713,7 @@
     "m_Title": "check if shadow receiver above caster",
     "m_Position": {
         "x": -86.0,
-        "y": 1668.9998779296875
+        "y": 1669.0
     }
 }
 
@@ -9878,7 +9897,7 @@
     "m_Title": "check if same position",
     "m_Position": {
         "x": -968.0,
-        "y": 1400.9998779296875
+        "y": 1401.0
     }
 }
 
@@ -12237,6 +12256,9 @@
             "m_Id": "bbbe5bae135146c2a70f902de300995d"
         },
         {
+            "m_Id": "e741f620f84e4cc8b1d434565e422440"
+        },
+        {
             "m_Id": "20043a2bcfdb42b7aecbc93b465544a4"
         },
         {
@@ -14124,7 +14146,7 @@
     "m_Title": "Wind",
     "m_Position": {
         "x": -4000.0,
-        "y": -785.9998779296875
+        "y": -786.0
     }
 }
 
@@ -14572,6 +14594,42 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "ba6f1f3f8622454b9e779a97879675c0",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -1513.0,
+            "y": 1003.0,
+            "width": 189.0,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "354d038d16934712bacf6219ac61320c"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "e741f620f84e4cc8b1d434565e422440"
+    }
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "baaac21a6a3e4fba8e985df8fe59bfd7",
     "m_Id": 1,
@@ -14835,7 +14893,7 @@
     "m_Title": "Add the fuck ass lights",
     "m_Position": {
         "x": -6446.0,
-        "y": -866.9998779296875
+        "y": -867.0
     }
 }
 
@@ -16584,9 +16642,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1512.999755859375,
-            "y": 1030.9998779296875,
-            "width": 218.9998779296875,
+            "x": -1609.0,
+            "y": 882.0000610351563,
+            "width": 219.0,
             "height": 34.0
         }
     },
@@ -17036,6 +17094,43 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Texture2DShaderProperty",
+    "m_ObjectId": "e741f620f84e4cc8b1d434565e422440",
+    "m_Guid": {
+        "m_GuidSerialized": "f5a27d4a-bb8e-4743-86e6-31a45d88ba8a"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "ShadowDataTexture",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "ShadowDataTexture",
+    "m_DefaultReferenceName": "_ShadowDataTexture",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": {
+        "m_SerializedTexture": "",
+        "m_Guid": ""
+    },
+    "isMainTexture": false,
+    "useTilingAndOffset": false,
+    "useTexelSize": true,
+    "isHDR": false,
+    "m_Modifiable": true,
+    "m_DefaultType": 0
 }
 
 {

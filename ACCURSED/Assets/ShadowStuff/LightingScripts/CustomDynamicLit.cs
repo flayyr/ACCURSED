@@ -133,6 +133,7 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
             ambientShadowRenderer.material.SetFloat("_ShadowLength", ambientShadowLength);
             ambientShadowRenderer.sprite = ambientShadowSprite != null ? ambientShadowSprite : spriteRenderer.sprite;
             ambientShadowRenderer.sortingLayerName = "AmbientShadow";
+            ambientShadowRenderer.gameObject.layer = LayerMask.NameToLayer("Shadow");
             ambientShadowRenderer.sortingOrder = spriteRenderer.sortingOrder;
 
             if (isAnimated)
