@@ -39,13 +39,13 @@ public class AudioManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //Debug.Log("Loaded scene: " + scene.name);
-        //Cleanup();
+        Cleanup();
 
         if (SceneManager.GetActiveScene().name == "StartMenu")
         {
             InitializeAmbience(FMODEvents.instance.startMenuMusic);
         }
-        if (SceneManager.GetActiveScene().name == "AltarInterior")
+        if (SceneManager.GetActiveScene().name == "AltarInterior" || SceneManager.GetActiveScene().name == "Altar")
         {
             InitializeAmbience(FMODEvents.instance.altarAmbience);
         }

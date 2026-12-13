@@ -154,6 +154,8 @@ public class DialogueSpawner : MonoBehaviour
             tIndex++;
         }
 
+        freezePlayer();
+
         if (textBoxPrefab.activeInHierarchy)
         {
             textBoxPrefab.SetActive(false);
@@ -164,6 +166,34 @@ public class DialogueSpawner : MonoBehaviour
             sideBarPrefab.SetActive(true); 
         }
     }
+
+    private void freezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = false;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+        }
+    }
+
+    /*
+    private void unfreezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = true;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        }
+    }
+    */
 
     public void spawnText()
     {
@@ -208,6 +238,9 @@ public class DialogueSpawner : MonoBehaviour
 
     public void activeAndClear()
     {
+
+        freezePlayer();
+
         //textBoxPrefab.GetComponent<Textbox>().npcText.Clear();
         textBoxPrefab.GetComponent<Textbox>().npcText = new List<NPCDialogue>(placeholder);
 
@@ -233,7 +266,6 @@ public class DialogueSpawner : MonoBehaviour
     }
 
     //COMMENT OUT LATER THIS IS FOR TESTING PURPOSES
-    
     /*public void Update()
     {
         checkInput();
