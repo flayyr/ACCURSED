@@ -69,6 +69,10 @@ public class StatueStateController : MonoBehaviourID
         ApplyState(currentState, true);
     }
 
+    private void OnEnable() {
+        ApplyState(currentState, true);
+    }
+
     private void Update()
     {
         // This also makes changing Current State in the Inspector during Play Mode work immediately.
