@@ -68,7 +68,9 @@ public class ActionSO : ScriptableObject
     [SerializeField] public GameObject attackHitFeedback;
 
     //private EventInstance playerWalk;
+    [Header("Sound Effects")]
     [SerializeField] private EventReference[] SFX;
+    [SerializeField] private EventReference attackConnectSFX;
 
     public virtual ActionSO GetChainedAction(ActionSO previousAction) {
         foreach(ActionKeyValuePair pair in chainedActions) {
@@ -127,5 +129,12 @@ public class ActionSO : ScriptableObject
     public virtual void PlaySFX(ref CharacterReference characterRef, int index) {
         AudioManager.instance.PlayOneShot(SFX[index], characterRef.cData.transform.position);
         Debug.Log("Playing " + SFX[index]);
+    }
+
+    public virtual void ConnectAttack(ref CharacterReference attackerRef, Vector3 hitLocation) {
+        if (!attackConnectSFX.IsNull) {
+            AudioManager.instance.PlayOneShot(attackConnectSFX, attackerRef.cData.transform.position);
+            Debug.Log("Playing " + attackConnectSFX);
+        }
     }
 }

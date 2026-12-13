@@ -90,6 +90,10 @@ public class HurtBox : MonoBehaviour
                 if(cManager != null)
                     cManager.ParrySuccess(parryPoint, hitBox.originObject);//spawns my parry action's hit vfx
 
+                if (cActionManager != null) {
+                    cActionManager.ConnectAttack(transform.position);
+                }
+
                 //Debug.Log("successful parry, accuracy: " + (1f - hitAlignment));
                 //Debug.Log("hitBoxDir: " + direction + " my dir: " + facingDirection + " accuracy: " + (1f - hitAlignment));
             } else if (!invincible) {
