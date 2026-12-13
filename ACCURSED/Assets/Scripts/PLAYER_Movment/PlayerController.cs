@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     #endregion
 
     [SerializeField]private PlayerControlState state = PlayerControlState.Normal;
+    private bool keyboardWalkHeld;
 
     public event Action InteractKeyPressed;
 
@@ -42,13 +43,20 @@ public class PlayerController : MonoBehaviour
     }
 
     #region Movement
+    private void Update()
+    {
+        if (playerManager != null)
+            playerManager.SetWalkInput(keyboardWalkHeld ||
+                (state == PlayerControlState.Normal && SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.Walk)));
+    }
+
     public void OnMove(InputValue value)
     {
         playerManager.MoveInput(state == PlayerControlState.Normal ? value.Get<Vector2>() : Vector2.zero);
     }
     public void OnWalk(InputValue value)
     {
-        playerManager.SetWalkInput(value.isPressed);
+        keyboardWalkHeld = value.isPressed;
     }
     public void OnSprint(InputValue value)
     {

@@ -29,7 +29,7 @@ public class EscMenuController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.Menu))
         {
             // if other menus are not open
             /*if (!inventoryUI.activeSelf && !statusUI.activeSelf)
