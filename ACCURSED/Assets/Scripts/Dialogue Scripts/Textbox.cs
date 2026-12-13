@@ -111,8 +111,23 @@ public class Textbox : MonoBehaviour
         nextSentence();
     }
 
+    private void unfreezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = true;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        }
+    }
+
+
     private void OnDisable()
     {
+        unfreezePlayer();
         index = 0;
         randomizer = 0;
         setSpecial();
