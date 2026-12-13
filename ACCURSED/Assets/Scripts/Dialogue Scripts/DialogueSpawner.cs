@@ -92,13 +92,15 @@ public class DialogueSpawner : MonoBehaviour
     {
         if (SavesManager.Instance.TryLoadData<int>(NPCID, out int temp))
         {
-            Debug.Log(temp);
+            //Debug.Log(temp);
             baseIndex = temp;
         }
+        /*
         else
         {
-            Debug.Log("not working");
+            Debug.Log("wasn't saved or 0");
         }
+        */
     }
 
     private void Start()
@@ -286,7 +288,7 @@ public class DialogueSpawner : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.F))
             {
-                Debug.Log("happening");
+                //Debug.Log("happening");
                 spawnText();
                 activeAndClear();
                 //baseIndex++;
