@@ -48,10 +48,12 @@ MonoBehaviour:
   direction: {x: 0, y: 0, z: 0}
   PostAnimDirection: {x: 0, y: 0, z: 0}
   playerStats: {fileID: 0}
+  pData: {fileID: 0}
   parryStunDuration: 1
   destroyOnHit: 1
   vfxSpawner: {fileID: 0}
   originObject: {fileID: 0}
+  startingAttack: {fileID: 0}
 --- !u!61 &6110074578203302330
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -86,7 +88,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.017662525, y: 0.9219959}
+  m_Offset: {x: 0.017662525, y: 0.014572144}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -96,7 +98,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.32881546, y: 2.1940017}
+  m_Size: {x: 0.32881546, y: 0.3791542}
   m_EdgeRadius: 0
 --- !u!1 &2004135811570035753
 GameObject:
@@ -235,6 +237,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 0}
@@ -321,6 +326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnedAttackInstance
   hitBoxes:
   - {fileID: 546858702875240161}
+  animator: {fileID: 0}
 --- !u!114 &4425459729475424444
 MonoBehaviour:
   m_ObjectHideFlags: 0

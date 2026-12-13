@@ -62,8 +62,7 @@ public class StatueStateController : MonoBehaviourID
     }
 
     private void Start() {
-        StatueVisionState savedState = currentState;
-        if (SavesManager.Instance.TryLoadData("IllusionStatue" + ID, out savedState)) {
+        if (SavesManager.Instance.TryLoadData("IllusionStatue" + ID, out StatueVisionState savedState)) {
             currentState = savedState;
         }
         ApplyState(currentState, true);

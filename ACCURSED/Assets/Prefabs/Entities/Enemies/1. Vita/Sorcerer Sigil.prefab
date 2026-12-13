@@ -48,10 +48,12 @@ MonoBehaviour:
   direction: {x: 0, y: 0, z: 0}
   PostAnimDirection: {x: 0, y: 0, z: 0}
   playerStats: {fileID: 0}
+  pData: {fileID: 0}
   parryStunDuration: 1
   destroyOnHit: 1
   vfxSpawner: {fileID: 0}
   originObject: {fileID: 0}
+  startingAttack: {fileID: 0}
 --- !u!61 &6110074578203302330
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -235,6 +237,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 0}
@@ -386,6 +391,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 0}
@@ -472,3 +480,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnedAttackInstance
   hitBoxes:
   - {fileID: 546858702875240161}
+  animator: {fileID: 7488545712870886377}
