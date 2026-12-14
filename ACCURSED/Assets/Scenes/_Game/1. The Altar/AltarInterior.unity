@@ -585,15 +585,16 @@ MonoBehaviour:
   - sideBarNPCName: "Ansel\xE8"
     sidebarOptions: 00000000
     sideBarButtonNames:
-    - 
-    - 
-    - 
-    - 
+    - Talk
+    - About Death
+    - About the Altar
+    - About the Soulwards
     sidebarDialogues:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
+    - {fileID: 11400000, guid: 4ed7818e07ba1e54ebb35fa03d28d797, type: 2}
+    - {fileID: 11400000, guid: f1790fc5a62453e49b580c44148a813a, type: 2}
+    - {fileID: 11400000, guid: 3988616bf6335d244a636d834aaac3bc, type: 2}
+    - {fileID: 11400000, guid: ce703b98762fe974e9da12398aac1291, type: 2}
+  NPCID: NPC_ANSELE
   varNames: []
   sideBarVarNames: []
   triggeredDialogues: []
@@ -1714,9 +1715,21 @@ PrefabInstance:
       propertyPath: m_ReferenceResolution.y
       value: 2160
       objectReference: {fileID: 0}
+    - target: {fileID: 3568273298748138821, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 917.83887
+      objectReference: {fileID: 0}
+    - target: {fileID: 3568273298748138821, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -83.75781
+      objectReference: {fileID: 0}
     - target: {fileID: 3799904097494558030, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3843465912221021059, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1.5771484
       objectReference: {fileID: 0}
     - target: {fileID: 3894143217781711657, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: m_IsActive
@@ -1790,6 +1803,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6756609320639832873, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1.5771484
+      objectReference: {fileID: 0}
     - target: {fileID: 7131237972327661706, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1801,17 +1818,9 @@ PrefabInstance:
     - {fileID: 2699978986109575138, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
     - {fileID: 1695053577257885085, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
     - {fileID: 3799904097494558030, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6728618957614240451, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
-      insertIndex: 0
-      addedObject: {fileID: 1297957247}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
---- !u!4 &809557512 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6728618957614240451, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
-  m_PrefabInstance: {fileID: 809557511}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &836538878 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5636715373075452237, guid: 28f46f6df67ea764abe99804c18caf8b, type: 3}
@@ -2572,7 +2581,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 809557512}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4541013391774761572, guid: bdc1df054914a0f43b3734861c392f32, type: 3}
       propertyPath: m_Name
@@ -2663,11 +2672,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bdc1df054914a0f43b3734861c392f32, type: 3}
---- !u!224 &1297957247 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8530442944823041390, guid: bdc1df054914a0f43b3734861c392f32, type: 3}
-  m_PrefabInstance: {fileID: 1297957246}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1297957248 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8702880292833664034, guid: bdc1df054914a0f43b3734861c392f32, type: 3}
@@ -4183,5 +4187,6 @@ SceneRoots:
   - {fileID: 219155187}
   - {fileID: 1030163644}
   - {fileID: 1558045422}
+  - {fileID: 1297957246}
   - {fileID: 809557511}
   - {fileID: 237789677}
