@@ -227,6 +227,7 @@ public class Textbox : MonoBehaviour
             if (!QuestVarHolder.instance.questBools[temp])
             {
                 QuestVarHolder.instance.questBools[temp] = true;
+                QuestVarHolder.instance.updateSaveState();
             }
         }
 

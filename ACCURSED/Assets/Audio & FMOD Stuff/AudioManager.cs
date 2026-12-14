@@ -45,7 +45,7 @@ public class AudioManager : MonoBehaviour
         {
             InitializeAmbience(FMODEvents.instance.startMenuMusic);
         }
-        if (SceneManager.GetActiveScene().name == "AltarInterior" || SceneManager.GetActiveScene().name == "Altar")
+        if (SceneManager.GetActiveScene().name == "AltarInterior")
         {
             InitializeAmbience(FMODEvents.instance.altarAmbience);
         }

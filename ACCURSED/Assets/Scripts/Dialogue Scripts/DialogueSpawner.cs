@@ -90,6 +90,7 @@ public class DialogueSpawner : MonoBehaviour
 
     private void Awake()
     {
+
         if (SavesManager.Instance.TryLoadData<int>(NPCID, out int temp))
         {
             //Debug.Log(temp);
@@ -156,6 +157,7 @@ public class DialogueSpawner : MonoBehaviour
                 //Debug.Log("yo");
                 //baseIndex = 0;
                 tempRefSideVars[tIndex] = QuestVarHolder.instance.questBools[varName];
+                QuestVarHolder.instance.updateSaveState();
             }
 
 
@@ -246,6 +248,7 @@ public class DialogueSpawner : MonoBehaviour
                     baseIndex = 0;
                     //Debug.Log("this is resetting");
                     tempRefVars[tIndex] = QuestVarHolder.instance.questBools[var];
+                    QuestVarHolder.instance.updateSaveState();
                 }
 
                 if (QuestVarHolder.instance.questBools[var])
