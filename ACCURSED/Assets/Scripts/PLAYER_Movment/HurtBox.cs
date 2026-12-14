@@ -1,10 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
-using MoreMountains.Feedbacks;
+using FMODUnity;
 using static UnityEngine.Rendering.DebugUI;
-using NUnit.Framework;
-using Unity.VisualScripting;
 
 public class HurtBox : MonoBehaviour
 {
@@ -19,6 +17,9 @@ public class HurtBox : MonoBehaviour
 
     [SerializeField] List<GameObject> personalHurtBoxes = new List<GameObject>();
     [SerializeField] List<GameObject> personalHitBoxes = new List<GameObject>();
+
+    [Header("Hit Effects")]
+    [SerializeField] EventReference hitSFX;
 
     CharacterStatistics cStatistics;
     CharacterManager cManager;
@@ -90,6 +91,10 @@ public class HurtBox : MonoBehaviour
                 if(cManager != null)
                     cManager.ParrySuccess(parryPoint, hitBox.originObject);//spawns my parry action's hit vfx
 
+                if (cActionManager != null) {
+                    cActionManager.ConnectAttack(transform.position);
+                }
+
                 //Debug.Log("successful parry, accuracy: " + (1f - hitAlignment));
                 //Debug.Log("hitBoxDir: " + direction + " my dir: " + facingDirection + " accuracy: " + (1f - hitAlignment));
             } else if (!invincible) {
@@ -113,6 +118,10 @@ public class HurtBox : MonoBehaviour
                     cData.UpdateHealth(-(attackData.attackDamage / defenseModifier));   
 
                 hitBox.Hit(this, hitPoint, transform.root.gameObject);
+
+                //play hurt sfx
+                if(!hitSFX.IsNull)
+                    AudioManager.instance.PlayOneShot(hitSFX, cData.transform.position);
             }
         }
     }

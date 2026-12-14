@@ -1,6 +1,8 @@
+using FMOD.Studio;
+using FMODUnity;
+using SaintsField.Playa;
 using System;
 using System.Collections.Generic;
-using SaintsField.Playa;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.U2D.Animation;
@@ -38,6 +40,16 @@ public class CharacterAnimator : MonoBehaviour
 
     Animator anim;
     ActionSO currentAction;//set by CharacterManager when an action starts, used for VFX
+
+    //anderson added stuff, marked for easy editing
+    [Serializable]
+    public class AudioStuff
+    {
+        [SerializeField] private EventReference tallGrassWalkSFX;
+        [SerializeField] private EventReference waterWalkSFX;
+        [SerializeField] private EventReference foliageWalkSFX;
+    }
+    private EventInstance playerFootsteps;
 
     void Start()
     {
@@ -222,6 +234,23 @@ public class CharacterAnimator : MonoBehaviour
         ParticleSystem vfx = GetPooledFootstepVFX(prefab);
         vfx.transform.position = transform.position;
         MatchCharacterSorting(vfx);
+
+        if (vfx.isPlaying) //&& surface.FootstepVFX != null)
+        {
+            //Debug.Log("happening");
+            PLAYBACK_STATE playbackState;
+            playerFootsteps.getPlaybackState(out playbackState);
+            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+            {
+                playerFootsteps.start();
+            }
+        }
+        /*
+        else
+        {
+            playerFootsteps.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+        */
 
         // StopEmitting keeps the last step's particles alive (world space), Play restarts the burst
         vfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);

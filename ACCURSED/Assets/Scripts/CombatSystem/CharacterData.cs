@@ -75,6 +75,9 @@ public class CharacterData : MonoBehaviour
     public virtual void CallActionEvent(int key) {
         currentAction?.actionSO.ActionEventCall(ref characterRef, key);
     }
+    public virtual void PlayActionSFX(int index) {
+        currentAction?.actionSO.PlaySFX(ref characterRef, index);
+    }
 
     #region direction
     public void SetMoveInputDirection(Vector2 moveDir) {

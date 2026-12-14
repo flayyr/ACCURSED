@@ -72,7 +72,7 @@ public class CharacterMovement : MonoBehaviour
 
     float speedMultiplier = 1;
 
-    private EventInstance playerFootsteps;
+    //private EventInstance playerFootsteps;
 
     void Start()
     {
@@ -168,6 +168,7 @@ public class CharacterMovement : MonoBehaviour
     {
         //requires checks for switching between various states of walking sfx
         //also, whoever made this will probably know a better way to check for player movement so plz fix
+        /*
         if (rb.linearVelocityX != 0 || rb.linearVelocityY != 0)
         {
             PLAYBACK_STATE playbackState;
@@ -181,5 +182,6 @@ public class CharacterMovement : MonoBehaviour
         {
             playerFootsteps.stop(STOP_MODE.ALLOWFADEOUT);
         }
+        */
     }
 }

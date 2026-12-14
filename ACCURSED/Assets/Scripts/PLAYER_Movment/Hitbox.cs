@@ -7,7 +7,7 @@ public class HitBox : MonoBehaviour
     [Header("Modifiers")]
     [SerializeField] private Vector3 direction;
     [SerializeField] public Vector3 PostAnimDirection;
-    [Space]
+    [Header("Player Reference")]
     [SerializeField] private PlayerStatistics playerStats;
     [SerializeField] private PlayerData pData;
     [Header("Parried")]
@@ -28,7 +28,7 @@ public class HitBox : MonoBehaviour
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
     AttackData attackData;
-    ActionSO action;
+    ActionSO action;//action is used for spawning VFX, but this will be removed after combat refactor
 
     private void Start()
     {
@@ -63,8 +63,9 @@ public class HitBox : MonoBehaviour
     }
 
     //called by HurtBox when this hitbox lands, hitPoint is where it hit, victim is the character that got hit
-    public void Hit(HurtBox hurtbox ,Vector3 hitPoint, GameObject victim)
+    public void Hit(HurtBox hurtbox ,Vector3 hitLocation, GameObject victim)
     {
+        //should probably put these in an inhereted child class for player hitbox instead
         if (playerStats != null)
         {
             playerStats.UpdateVitality(attackData.vitalityBuildUp);
@@ -75,9 +76,14 @@ public class HitBox : MonoBehaviour
             pData.UpdateRemembranceCharge(attackData.vitalityBuildUp);
         }
 
+        //replace this by calling for vfx spawning inside the action: actionSO.AttackConnect()
         if (vfxSpawner != null)
-            vfxSpawner.SpawnAttackHitVFX(action, hitPoint, victim);
+            vfxSpawner.SpawnAttackHitVFX(action, hitLocation, victim);
 
+        if (cActionManager != null)
+            cActionManager.ConnectAttack(hitLocation);
+
+        //for single instance attacks
         if (destroyOnHit) {
             Destroy(transform.root.gameObject);
         }
@@ -95,6 +101,7 @@ public class HitBox : MonoBehaviour
         }
     }
 
+    //Refactor notes: this needs to be deprecated
     //called by my own HurtBox when it successfully parries, hitPoint is where the parry vfx goes, attacker is the character that got parried
     public void ParrySuccess(Vector3 hitPoint, GameObject attacker)
     {
