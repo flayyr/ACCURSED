@@ -17,14 +17,14 @@ public class Projectile : MonoBehaviour
         timer = lifetime;
     }
 
-    public void Initialize(float speed, float lifetime, Vector2 direction, AttackData attackData, PlayerStatistics playerStats, MMF_Player hitFeedback)
+    public void Initialize(float speed, float lifetime, Vector2 direction, CharacterData cData, PlayerStatistics playerStats, MMF_Player hitFeedback)
     {
         this.moveSpeed = speed;
         this.lifetime = lifetime;
         this.direction = direction;
 
         if (hitBox) {
-            hitBox.SetAttackData(attackData);
+            hitBox.SetAttackData(cData);
             hitBox.SetPlayerStats(playerStats);
         }
     }

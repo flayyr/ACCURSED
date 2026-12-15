@@ -54,7 +54,7 @@ public class SpawnAttackSO : ActionSO
 
             attackInstance.transform.position += (Vector3)spawnOffset;
 
-            attackInstance.SetAttackData(attackData, ref characterRef.hurtBox, characterRef.vfxSpawner);
+            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner);
         }
     }
 }

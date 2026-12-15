@@ -25,19 +25,20 @@ public class HitBox : MonoBehaviour
     CharacterManager cManager;
 
     ActionManager cActionManager;
-    CharacterData cData;
+    [SerializeField]CharacterData cData;
 
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
     AttackData attackData;
-    ActionSO action;//action is used for spawning VFX, but this will be removed after combat refactor
+    ActionSO action;
 
     private void Start()
     {
         c_cc = GetComponent<CircleCollider2D>();
         cManager = GetComponentInParent<CharacterManager>();
         cActionManager = GetComponentInParent<ActionManager>();
-        cData = GetComponentInParent<CharacterData>();
+        if(cData==null)
+            cData = GetComponentInParent<CharacterData>();
         originObject = transform.root.gameObject;
 
         if (vfxSpawner == null && transform.parent != null)
@@ -133,11 +134,15 @@ public class HitBox : MonoBehaviour
             Gizmos.DrawWireSphere(transform.position, c_cc.radius);
     }
 
-    public void SetAttackData(AttackData attackData) { this.attackData = attackData; }
+    public void SetAttackData(CharacterData cData) { 
+        attackData = cData.currentAction.actionSO.attackData; 
+        this.cData = cData;
+    }
+
+
     public void SetAction(ActionSO action) { this.action = action; }
     public AttackData GetAttackData() { return attackData; }
-    public ActionSO GetAction() { return action; }
+    public ActionSO GetAction() { return cData.currentAction.actionSO; }
     public void SetPlayerStats(PlayerStatistics playerStats) { this.playerStats = playerStats; }
-    public void SetDirection(Vector2 direction) { this.direction = direction; }
     public void SetVFXSpawner(VFXSpawner vfxSpawner) { this.vfxSpawner = vfxSpawner; }
 }

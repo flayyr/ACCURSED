@@ -16,6 +16,7 @@ public struct PlayerReference
 
     public PlayerData playerData;
     public PlayerActionManager playerActionManager;
+    public PlayerActionKit playerActionKit;
 }
 
 public class PlayerManager : CharacterManager

@@ -96,7 +96,7 @@ public class ActionManager : MonoBehaviour
                 cData.SetFacingDirection(targetDirection);
             }
         }
-        cData.characterRef.hitBox.SetAttackData(attackData);
+        cData.characterRef.hitBox.SetAttackData(cData);
         attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
 
         SetUpWinding();
