@@ -63,6 +63,8 @@ public class HitBox : MonoBehaviour
         }
 
         switch(attackData.knockbackDirectionType) {
+            case KnockBackDirectionType.FromAttackerPosition:
+                return (targetTransform.position - cData.transform.position).normalized;
             case KnockBackDirectionType.FromAttackOrigin:
                 return (targetTransform.position - transform.position).normalized;
             case KnockBackDirectionType.InheritAttackerAimDirection:
