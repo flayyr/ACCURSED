@@ -194,12 +194,7 @@ public class DialogueSpawner : MonoBehaviour
     {
         if (PersistentPlayer.playerDataInstance != null)
         {
-            PersistentPlayer.playerDataInstance.controlEnabled = false;
-        }
-
-        if (PersistentPlayer.controllerInstance != null)
-        {
-            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+            PersistentPlayer.playerDataInstance.SetControlEnabled(false);
         }
     }
 
