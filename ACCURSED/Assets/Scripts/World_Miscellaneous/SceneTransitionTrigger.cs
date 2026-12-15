@@ -7,7 +7,8 @@ public class SceneTransitionTrigger : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision) {
         if(collision.gameObject.tag == "Player") {
-            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+            //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+            PersistentPlayer.playerDataInstance.SetControlEnabled(false);
             RoomTransitionManager.Instance.BeginTransition(SceneName, SetPlayerPosAfterTransition, SetPlayerStateAfterFade);
         }
     }
@@ -17,6 +18,7 @@ public class SceneTransitionTrigger : MonoBehaviour
     }
 
     private void SetPlayerStateAfterFade() {
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
     }
 }

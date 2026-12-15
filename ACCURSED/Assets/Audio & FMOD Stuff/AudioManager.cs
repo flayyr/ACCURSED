@@ -5,6 +5,7 @@ using FMOD.Studio;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(10)]
 public class AudioManager : MonoBehaviour
 {
     private List<EventInstance> eventInstances;
@@ -45,7 +46,7 @@ public class AudioManager : MonoBehaviour
         {
             InitializeAmbience(FMODEvents.instance.startMenuMusic);
         }
-        if (SceneManager.GetActiveScene().name == "AltarInterior" || SceneManager.GetActiveScene().name == "Altar")
+        if (SceneManager.GetActiveScene().name == "AltarInterior")
         {
             InitializeAmbience(FMODEvents.instance.altarAmbience);
         }

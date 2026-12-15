@@ -160,9 +160,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
         if (distToPlayer <= attackRange) {
             // In range: face the player, hold position, and start a combo if idle.
-            if (cData.isIdle) {
-                cData.SetMoveInputDirection(toPlayer);
-            }
+            cData.SetMoveInputDirection(toPlayer);
 
             enemyActionKit.TryQueueAction();
         } else {

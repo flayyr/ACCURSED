@@ -15,16 +15,14 @@ public class AspectSO : InteractableItemSO
     public override void Interact()
     {
         PersistentPlayer.Instance.gameObject.GetComponent<PlayerDeath>().SetRespawnAspect(this);
-        PersistentPlayer.Instance.gameObject.GetComponent<PlayerStatistics>().Reset();
+        PersistentPlayer.playerDataInstance.Reset();
         AspectController.Instance.OpenMenu(this);
-
-        if(EnemySpawnManager.Instance != null)
+        SavesManager.Instance.Save();
+        ResetObjectsManager.Instance.ResetAll();
+        if (EnemySpawnManager.Instance != null)
         {
             EnemySpawnManager.Instance.RespawnEnemies();
         }
-        ResetObjectsManager.Instance.ResetAll();
-
-        SavesManager.Instance.Save();
     }
 
     public bool isEmpty()

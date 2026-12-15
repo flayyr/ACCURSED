@@ -170,7 +170,7 @@ public class CharacterManager : MonoBehaviour
         currAction.loaded = true;
         currAction.loadTime = Time.time;
 
-        hitBox.SetAttackData(currAction.actionSO.attackData);//sets attack data into hitbox
+        //hitBox.SetAttackData(currAction.actionSO.attackData);//sets attack data into hitbox
         hitBox.SetAction(currAction.actionSO);//for attack hit vfx
         cAnim.SetCurrentAction(currAction.actionSO);//for wind/attack vfx
 

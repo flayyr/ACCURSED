@@ -96,7 +96,7 @@ public class ActionManager : MonoBehaviour
                 cData.SetFacingDirection(targetDirection);
             }
         }
-        cData.characterRef.hitBox.SetAttackData(attackData);
+        cData.characterRef.hitBox.SetAttackData(cData);
         attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
 
         SetUpWinding();
@@ -190,9 +190,12 @@ public class ActionManager : MonoBehaviour
         }
     }
 
-    protected void InterruptCurrentAction() {
+    public void InterruptCurrentAction() {
         actionQueuer.ClearActions();
         cData.characterRef.hitBox.gameObject.SetActive(false);
+
+        windTimer = 0;
+
         if (cData.currentAction != null) {
             cData.currentAction.interrupted = true;
             cData.currentAction = null;
@@ -221,15 +224,15 @@ public class ActionManager : MonoBehaviour
 
     #region Attack connection
 
-    public virtual void ConnectAttack(Vector3 hitLocation) {
-        cData.currentAction.actionSO.ConnectAttack(ref cData.characterRef, hitLocation);
+    public virtual void ConnectAttack(Vector3 hitLocation, params GameObject[] otherEntities) {
+        cData.currentAction.actionSO.ConnectAttack(ref cData.characterRef, hitLocation, otherEntities);
     }
 
     #endregion
 
     //need to rethink how knockback should work
     public void Launch(Vector2 moveInput, float launchForce, bool resetVel) {
-        //cMove.Knockback(moveInput, launchForce, resetVel);
+        cMove.Knockback(moveInput, launchForce, resetVel);
     }
 
     private void OnDrawGizmosSelected() {//visualization for autoAiming

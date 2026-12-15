@@ -21,9 +21,19 @@ public class SideBarButton : MonoBehaviour
         parent.GetComponent<SideBar>().tempDialogue = tempHolder;
         sideBar.GetComponent<SideBar>().buttonClicked = buttonNum;
 
+        unfreezePlayer();
+
         this.gameObject.SetActive(false);
 
         //sideBar.GetComponent<SideBar>().tempDialogue[sideBar.GetComponent<SideBar>().tempRefIndex] = tempHolder;
+    }
+
+    private void unfreezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.SetControlEnabled( true);
+        }
     }
 
     private void OnDisable()

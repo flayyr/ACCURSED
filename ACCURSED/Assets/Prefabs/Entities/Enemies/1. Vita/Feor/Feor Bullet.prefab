@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1243413171697474227
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5177519098490322476, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_Name
+      value: Feor Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110074578203302330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_Size.y
+      value: 0.49189138
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110074578203302330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.07094073
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.255091
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -8.173196
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7558340175190893330, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4425459729475424444, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5177519098490322476, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2677458170920392136}
+  m_SourcePrefab: {fileID: 100100000, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+--- !u!114 &1645969623488953426 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 546858702875240161, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+  m_PrefabInstance: {fileID: 1243413171697474227}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b09277ad3808fc40b0a2b417df062b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitBox
+--- !u!1 &6240655930573268127 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5177519098490322476, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+  m_PrefabInstance: {fileID: 1243413171697474227}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2677458170920392136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6240655930573268127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8adcef16907c9f46b20d74c7175f4b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  hitBox: {fileID: 1645969623488953426}

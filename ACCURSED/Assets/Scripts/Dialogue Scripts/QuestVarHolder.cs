@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using static UnityEngine.Rendering.DebugUI;
 
 
 public class QuestVarHolder : MonoBehaviour
@@ -15,6 +19,8 @@ public class QuestVarHolder : MonoBehaviour
 
     //public bool[] trueOrFalseBools;
 
+    private bool defined;
+
     public Dictionary<string, bool> questBools = new Dictionary<string, bool>();
 
     private void Awake()
@@ -27,6 +33,11 @@ public class QuestVarHolder : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        /*
+        if (SavesManager.Instance.TryLoadData<bool>("dictionary values added", out bool temp))
+            defined = temp;
+        */
 
         //Dictionary<bool, QuestVarHolder> questbools = new Dictionary<bool, QuestVarHolder>();
         DontDestroyOnLoad(gameObject);
@@ -41,6 +52,7 @@ public class QuestVarHolder : MonoBehaviour
 
         //general
         questBools.Add("boss_COTSdefeat", false);
+
         questBools.Add("boss_RECKONERdefeat", false);
 
         //young beggar
@@ -48,12 +60,15 @@ public class QuestVarHolder : MonoBehaviour
 
         //mother
         questBools.Add("NPC_mother_graveyard", false);
+
         questBools.Add("NPC_mother_reload", false);
+
         questBools.Add("NPC_mother_suggestedAnotherSpot", false);
 
         //fractured knight
         //make this better later, no triggers for this for now
         questBools.Add("NPC_fracture_1", false);
+
         questBools.Add("NPC_fracture_2", false);
 
         //rimelight merchant
@@ -61,25 +76,109 @@ public class QuestVarHolder : MonoBehaviour
 
         //contented woman
         questBools.Add("NPC_content_presentedEye", false);
+
         questBools.Add("NPC_content_sightGone", false);
+
         questBools.Add("NPC_content_move", false);
+        #endregion
 
-        #endregion 
-
+        assignValues();
+        updateDictionary();
     }
 
     private void Start()
     {
-        //questBools.Add("tempQuest", false);
+        //assignValues();
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        //assignValues();
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        //assignValuesPostUpdate();
+        //assignValues();
+        //assignValuesPostUpdate();
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+
+    }
+
+    //assign the initial values to save state values
+    public void assignValues()
+    {
+        foreach (var (key, value) in questBools.ToList())
+        {
+            if (!SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
+            {
+                //Debug.Log("running!");
+                SavesManager.Instance.AddData<bool>(key, value);
+            }
+        }
+
+    }
+
+    //goes back through the SAVE STATE variables and corrects them to be same as DICTIONARY values
+    public void updateSaveState()
+    {
+        foreach (var (key, value) in questBools.ToList())
+        {
+            if (SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
+            {
+                //Debug.Log("running!");
+                SavesManager.Instance.AddData<bool>(key, value);
+            }
+        }
+    }
+
+    //goes back through the DICTIONARY variables and corrects them to be same as SAVE STATE values
+    public void updateDictionary()
+    {
+        foreach (var (key, value) in questBools.ToList())
+        {
+            if (SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
+            {
+                //Debug.Log(temp);
+                questBools[key] = temp;
+                //Debug.Log("variable name: " + key + " true or false: " + temp);
+                //questBools[key] = temp;
+            }
+        }
+    }
+
+    //for future use
+    public void flushValues()
+    {
+        foreach (var (key, value) in questBools.ToList())
+        {
+            questBools[key] = false;
+        }
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.U))
-            questBools["boss_RECKONERdefeat"] = true;
-        if (Input.GetKeyDown(KeyCode.I))
-            questBools["boss_COTSdefeat"] = true;
 
+        if (Input.GetKeyDown(KeyCode.U))
+        {
+            questBools["NPC_incel_talkedToAnsele"] = true;
+            //assignValuesPostUpdate();
+            updateSaveState();
+        }
+        if (Input.GetKeyDown(KeyCode.I))
+            Debug.Log(questBools["NPC_incel_talkedToAnsele"]);
+        //questBools["boss_COTSdefeat"] = true;
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            updateSaveState();
+        }
+
+        
     }
 
 }
