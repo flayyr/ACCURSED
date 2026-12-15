@@ -78,7 +78,6 @@ public class CharacterMovementNew : MonoBehaviour
     public void Knockback(Vector2 direction, float pushPower, bool resetVelocity) {
         if (resetVelocity)
             rb.linearVelocity = Vector2.zero;
-        Debug.Log(pushPower);
         //rb.AddForce(direction * pushPower, ForceMode2D.Impulse);
         rb.linearVelocity = direction * pushPower;
     }

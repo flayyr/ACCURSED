@@ -224,8 +224,8 @@ public class ActionManager : MonoBehaviour
 
     #region Attack connection
 
-    public virtual void ConnectAttack(Vector3 hitLocation) {
-        cData.currentAction.actionSO.ConnectAttack(ref cData.characterRef, hitLocation);
+    public virtual void ConnectAttack(Vector3 hitLocation, params GameObject[] otherEntities) {
+        cData.currentAction.actionSO.ConnectAttack(ref cData.characterRef, hitLocation, otherEntities);
     }
 
     #endregion

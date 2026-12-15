@@ -94,12 +94,8 @@ public class HitBox : MonoBehaviour
             pData.UpdateRemembranceCharge(attackData.vitalityBuildUp);
         }
 
-        //replace this by calling for vfx spawning inside the action: actionSO.AttackConnect()
-        if (vfxSpawner != null)
-            vfxSpawner.SpawnAttackHitVFX(action, hitLocation, victim);
-
         if (cActionManager != null)
-            cActionManager.ConnectAttack(hitLocation);
+            cActionManager.ConnectAttack(hitLocation, victim);
 
         //for single instance attacks
         if (destroyOnHit) {

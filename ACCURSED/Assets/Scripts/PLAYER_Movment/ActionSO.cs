@@ -11,7 +11,7 @@ public class AttackData
 {
     public float attackDamage = 1;
     public float knockbackPower;
-    public KnockBackDirectionType knockbackDirectionType;
+    public KnockBackDirectionType knockbackDirectionType = KnockBackDirectionType.InheritAttackerAimDirection;
     public float stunDuration;
     public float staggerAmount;
     public float vitalityBuildUp = 1;
@@ -134,10 +134,13 @@ public class ActionSO : ScriptableObject
         Debug.Log("Playing " + SFX[index]);
     }
 
-    public virtual void ConnectAttack(ref CharacterReference attackerRef, Vector3 hitLocation) {
+    public virtual void ConnectAttack(ref CharacterReference attackerRef, Vector3 hitLocation, params GameObject[] otherEntities) {
         if (!attackConnectSFX.IsNull) {
             AudioManager.instance.PlayOneShot(attackConnectSFX, attackerRef.cData.transform.position);
             Debug.Log("Playing " + attackConnectSFX);
+        }
+        if (attackHitFeedback != null) {
+            attackerRef.vfxSpawner.SpawnAttackHitVFX(this, hitLocation, otherEntities);
         }
     }
 }
