@@ -26,13 +26,13 @@ public class PlayerDeath : CharacterDeath
     public override void Die()
     {
         base.Die();
-        PlayerController playerController = GetComponent<PlayerController>();
-        if (playerController != null) {
-            playerController.SetState(PlayerControlState.Disabled);
-        }
+        DEPRECATED_PlayerController playerController = GetComponent<DEPRECATED_PlayerController>();
+        //if (playerController != null) {
+        //    playerController.SetState(PlayerControlState.Disabled);
+        //}
 
         if(pData != null)
-            pData.controlEnabled = false;
+            pData.SetControlEnabled(false);
 
         hurtBoxCollider.enabled = false;
         OnDeath?.Invoke();
@@ -57,8 +57,8 @@ public class PlayerDeath : CharacterDeath
     private void ResetPlayerStates() {
         OnReviveAnimFinished?.Invoke();
         hurtBoxCollider.enabled = true;
-        if(GetComponent<PlayerController>() != null)
-            GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
+        //if(GetComponent<PlayerController>() != null)
+        //    GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
         if(GetComponent<PlayerStatistics>() != null)
             GetComponent<PlayerStatistics>().Reset();
 

@@ -3,17 +3,21 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(PlayerManager), typeof(PlayerInput), typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class DisableWhenInMenus : MonoBehaviour
 {
     [SerializeField] private List<string> disabledScenes = new List<string>();
 
-    private PlayerManager playerManager;
-    private PlayerInput playerInput;
+    //private PlayerManager playerManager;
+    //private PlayerInput playerInput;
+
+    private PlayerData pData;
+    private PlayerActionManager pActionManager;
+
     private Rigidbody2D body;
     private readonly List<Renderer> renderers = new List<Renderer>();
     private readonly Dictionary<Renderer, bool> rendererWasHidden = new Dictionary<Renderer, bool>();
-    private bool managerWasEnabled;
+    //private bool managerWasEnabled;
     private bool inputWasEnabled;
     private bool bodyWasSimulated;
     private bool initialized;
@@ -21,8 +25,12 @@ public class DisableWhenInMenus : MonoBehaviour
 
     private void Awake()
     {
-        playerManager = GetComponent<PlayerManager>();
-        playerInput = GetComponent<PlayerInput>();
+        //playerManager = GetComponent<PlayerManager>();
+        //playerInput = GetComponent<PlayerInput>();
+
+        pData = GetComponent<PlayerData>();
+        pActionManager = GetComponent<PlayerActionManager>();
+
         body = GetComponent<Rigidbody2D>();
     }
 
@@ -70,18 +78,12 @@ public class DisableWhenInMenus : MonoBehaviour
         if (playerDisabled)
             return;
 
-        playerDisabled = true;
-        managerWasEnabled = playerManager.enabled;
-        inputWasEnabled = playerInput.enabled;
         bodyWasSimulated = body.simulated;
-        playerInput.enabled = false;
-        playerManager.MoveInput(Vector2.zero);
-        if (managerWasEnabled)
-        {
-            // PlayerManager does not unsubscribe this handler in its OnDisable.
-            SceneManager.sceneLoaded -= playerManager.ResetSpriteOpacity;
-            playerManager.enabled = false;
-        }
+        inputWasEnabled = pData.controlEnabled;
+        playerDisabled = true;
+
+        pActionManager.InterruptCurrentAction();
+        pData.SetControlEnabled(false);
 
         body.linearVelocity = Vector2.zero;
         body.angularVelocity = 0f;
@@ -116,7 +118,6 @@ public class DisableWhenInMenus : MonoBehaviour
         renderers.Clear();
 
         body.simulated = bodyWasSimulated;
-        playerManager.enabled = managerWasEnabled;
-        playerInput.enabled = inputWasEnabled;
+        pData.SetControlEnabled(inputWasEnabled);
     }
 }

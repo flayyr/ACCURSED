@@ -28,8 +28,8 @@ public class FlavorTextPopupManager : MonoBehaviour
     private void Start()
     {
         //for some reason onEnable gets called before persistent player instance is set sometimes, assigning again in start to avoid that.
-        if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
-            pController.InteractKeyPressed += CheckPromptTrigger;
+        //if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
+        //    pController.InteractKeyPressed += CheckPromptTrigger;
         if(PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew pControllerNew))
             pControllerNew.InteractKeyPressed += CheckPromptTrigger;
     }
@@ -37,8 +37,8 @@ public class FlavorTextPopupManager : MonoBehaviour
     {
         if (!PersistentPlayer.Instance)
             return;
-        if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
-            pController.InteractKeyPressed -= CheckPromptTrigger;
+        //if (PersistentPlayer.Instance.TryGetComponent(out PlayerController pController))
+        //    pController.InteractKeyPressed -= CheckPromptTrigger;
         if (PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew pControllerNew))
             pControllerNew.InteractKeyPressed -= CheckPromptTrigger;
     }

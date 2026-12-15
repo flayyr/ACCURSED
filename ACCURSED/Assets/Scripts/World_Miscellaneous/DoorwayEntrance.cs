@@ -8,10 +8,10 @@ public class DoorwayEntrance : InteractableObjectManager
     [SerializeField] float detectionDist;
     [SerializeField] string sceneName;
     [SerializeField] Vector2 playerAfterTransitionPos;
-    PlayerManager playerManager;
+    PlayerActionManager playerManager;
 
     private void Start() {
-        playerManager = PersistentPlayer.managerInstance;
+        playerManager = PersistentPlayer.playerDataInstance.playerRef.playerActionManager;
 
         OnPromptTriggered += TransitionToScene;
     }

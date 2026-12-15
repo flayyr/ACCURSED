@@ -53,13 +53,13 @@ public class ToolTipManager : MonoBehaviour
     private void Start()
     {
         //for some reason onEnable gets called before persistent player instance is set sometimes, assigning again in start to avoid that.
-        if (PersistentPlayer.Instance.GetComponent<PlayerController>() != null)
-            PersistentPlayer.Instance.GetComponent<PlayerController>().InteractKeyPressed += CheckPromptTrigger;
+        if (PersistentPlayer.Instance.GetComponent<PlayerControllerNew>() != null)
+            PersistentPlayer.Instance.GetComponent<PlayerControllerNew>().InteractKeyPressed += CheckPromptTrigger;
     }
     private void OnDisable()
     {
-        if(PersistentPlayer.Instance != null && PersistentPlayer.Instance.GetComponent<PlayerController>() != null)
-        PersistentPlayer.Instance.GetComponent<PlayerController>().InteractKeyPressed -= CheckPromptTrigger;
+        if(PersistentPlayer.Instance != null && PersistentPlayer.Instance.GetComponent<PlayerControllerNew>() != null)
+            PersistentPlayer.Instance.GetComponent<PlayerControllerNew>().InteractKeyPressed -= CheckPromptTrigger;
     }
 
     public void PromptAppear()

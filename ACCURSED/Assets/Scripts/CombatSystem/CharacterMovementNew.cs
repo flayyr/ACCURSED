@@ -27,7 +27,7 @@ public class CharacterMovementNew : MonoBehaviour
         cData = GetComponent<CharacterData>();
     }
 
-    private void FixedUpdate() {
+    private void Update() {
         if (cData.isIdle) {
             SetMoveSpeed(cData.movementState);
             BaseMove(cData.moveInputDirection);
@@ -44,7 +44,7 @@ public class CharacterMovementNew : MonoBehaviour
     public void BaseMove(Vector2 moveInput) {
         Vector2 targetVelocity = moveInput.normalized * movementSpeed * speedMultiplier;
 
-        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, moveAcceleration * Time.fixedDeltaTime);
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, moveAcceleration * Time.deltaTime);
     }
 
     public void SetMoveSpeed(BaseMoveState moveState) {
@@ -64,7 +64,7 @@ public class CharacterMovementNew : MonoBehaviour
     //moves the character based on the horizontal displacement curve of the current action.
     private void HandleHorizontalDisplacement(float startTime, AnimationCurve displacementCurve) {
         float timeSincePlayed = Time.time - startTime;
-        float moveAmt = displacementCurve.Evaluate(timeSincePlayed + Time.fixedDeltaTime) - displacementCurve.Evaluate(timeSincePlayed);
+        float moveAmt = displacementCurve.Evaluate(timeSincePlayed + Time.deltaTime) - displacementCurve.Evaluate(timeSincePlayed);
 
         Vector3 moveDist = cData.currDirection * moveAmt;
 

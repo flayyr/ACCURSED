@@ -190,7 +190,7 @@ public class ActionManager : MonoBehaviour
         }
     }
 
-    protected void InterruptCurrentAction() {
+    public void InterruptCurrentAction() {
         actionQueuer.ClearActions();
         cData.characterRef.hitBox.gameObject.SetActive(false);
 

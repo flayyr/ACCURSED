@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 [Serializable]
 public struct PlayerReference
 {
-    public ParticleSystem particleSystem;
-    public SpriteRenderer spriteRenderer;
+    //public ParticleSystem particleSystem;
+    //public SpriteRenderer spriteRenderer;
     public HurtBox hurtBox;
     public HitBox hitBox;
     public PlayerStatistics playerStats;

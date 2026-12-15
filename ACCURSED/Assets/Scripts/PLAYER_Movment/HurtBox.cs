@@ -145,8 +145,6 @@ public class HurtBox : MonoBehaviour
             return;
         }
 
-        Debug.Log("parrying for " + parryTime + " seconds");
-
         parryCoroutine = StartCoroutine(ParryTimer(parryTime));
     }
 
