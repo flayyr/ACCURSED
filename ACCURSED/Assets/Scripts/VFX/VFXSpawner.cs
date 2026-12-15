@@ -20,8 +20,9 @@ public class VFXSpawner : MonoBehaviour
     //called by HitBox when it lands on a HurtBox (or parries), hitPoint is where it hit
     //otherEntities are the other characters involved, the vfx sorts in front of whichever one is most in front (including me)
     public void SpawnAttackHitVFX(ActionSO action, Vector3 hitPoint, params GameObject[] otherEntities) {
-        if (action != null)
+        if (action != null) {
             SpawnVFX(action.attackHitFeedback, hitPoint, otherEntities);
+        }
     }
 
     void SpawnVFX(GameObject vfxPrefab, Vector3 position, params GameObject[] otherEntities) {

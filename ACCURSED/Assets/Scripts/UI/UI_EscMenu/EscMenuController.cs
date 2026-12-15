@@ -66,7 +66,8 @@ public class EscMenuController : MonoBehaviour
         menuAppear = StartCoroutine(MenuOpenRoutine());
 
         //GamePauseController.Instance.PauseGame();
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(false);
     }
 
     public void CloseMenu()
@@ -77,7 +78,8 @@ public class EscMenuController : MonoBehaviour
 
 
         //GamePauseController.Instance.ResumeGame();
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
     }
 
     private IEnumerator MenuOpenRoutine()

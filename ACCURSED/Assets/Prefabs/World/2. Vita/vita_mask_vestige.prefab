@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: 6006038420644657046}
   - component: {fileID: 1498192838400954356}
   - component: {fileID: 7496298355709318675}
-  m_Layer: 8
+  - component: {fileID: -7748328452019117059}
+  m_Layer: 16
   m_Name: vita_mask_vestige
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112,6 +113,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
   isAnimated: 0
   normalMap: {fileID: -2197359250157334493, guid: 64fb19783aa572947b90c9b3d4f499f4, type: 3}
   refTransform: {fileID: 3930134990459812113}
@@ -168,6 +172,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c37e78723ab33f4e941302a4184e97b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityTriggeredSwitch
+  _id:
+    Value: 
+  customID: 
   startActivated: 0
   triggerCondition: 0
   toggleOnTrigger: 0
@@ -252,8 +259,42 @@ MonoBehaviour:
   durationUntilDodgeCancellable: 0.5
   personalHurtBoxes: []
   personalHitBoxes: []
+  hitSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   invincible: 0
   abilityStatue: {fileID: 6006038420644657046}
+--- !u!50 &-7748328452019117059
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2193317838383195861}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &5902500370090307849
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,6 +538,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 0}

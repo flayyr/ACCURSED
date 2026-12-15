@@ -9,13 +9,15 @@ public class PlayerDeath : CharacterDeath
 
     [SerializeField] AspectSO respawnAspect;
     [SerializeField] float deathWaitBeforeFadeTime;
-    [SerializeField] Collider2D hurtBoxCollider;
+    [SerializeField] Collider2D[] colliders;
     [SerializeField] AnimationClip reviveClip;
 
     PlayerData pData;
+    CharacterAnimatorNew cAnimator;
 
     private void Awake() {
         pData = GetComponent<PlayerData>();
+        cAnimator = GetComponent<CharacterAnimatorNew>();
     }
 
     public void SetRespawnAspect(AspectSO aspect)
@@ -26,16 +28,21 @@ public class PlayerDeath : CharacterDeath
     public override void Die()
     {
         base.Die();
-        PlayerController playerController = GetComponent<PlayerController>();
-        if (playerController != null) {
-            playerController.SetState(PlayerControlState.Disabled);
-        }
+        //DEPRECATED_PlayerController playerController = GetComponent<DEPRECATED_PlayerController>();
+        //if (playerController != null) {
+        //    playerController.SetState(PlayerControlState.Disabled);
+        //}
 
-        if(pData != null)
-            pData.controlEnabled = false;
+        pData.SetCurrDirection(Vector2.down);
+        pData.SetControlEnabled(false);
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
 
-        hurtBoxCollider.enabled = false;
+        foreach (Collider2D collider in colliders)
+            collider.enabled = false;
+
+
         OnDeath?.Invoke();
+        cAnimator.SetDead(true);
         Invoke("StartRespawnTransition", deathWaitBeforeFadeTime);
     }
 
@@ -51,18 +58,22 @@ public class PlayerDeath : CharacterDeath
     private void StartReviveAnimation()
     {
         OnReviveAnimStarted?.Invoke();
+        cAnimator.SetDead(false);
+        pData.Reset();
         Invoke("ResetPlayerStates", reviveClip.length);
     }
 
     private void ResetPlayerStates() {
         OnReviveAnimFinished?.Invoke();
-        hurtBoxCollider.enabled = true;
-        if(GetComponent<PlayerController>() != null)
-            GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
-        if(GetComponent<PlayerStatistics>() != null)
-            GetComponent<PlayerStatistics>().Reset();
+        foreach (Collider2D collider in colliders)
+            collider.enabled = true;
+        //if(GetComponent<PlayerController>() != null)
+        //    GetComponent<PlayerController>().SetState(PlayerControlState.Normal);
+        //if (GetComponent<PlayerStatistics>() != null)
+        //    GetComponent<PlayerStatistics>().Reset();
 
-        if (pData != null)
-            pData.Reset();
+        pData.SetControlEnabled(true);
+
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 }

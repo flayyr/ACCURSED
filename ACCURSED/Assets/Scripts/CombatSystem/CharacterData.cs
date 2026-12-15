@@ -21,7 +21,7 @@ public class CharacterData : MonoBehaviour
 
     #region directions
     //current direction, cannot be zero
-    public Vector2 currDirection { get; set; } = Vector2.down;
+    public Vector2 currDirection { get; private set; } = Vector2.down;
 
     //currently inputted direction, can be zero
     public Vector2 moveInputDirection {  get; private set; }
@@ -112,6 +112,9 @@ public class CharacterData : MonoBehaviour
     public void UpdateCurrDirection() {
         currDirection = prevMoveInputDirection;
     }
+    public void SetCurrDirection(Vector2 target) {
+        currDirection = target.normalized;
+    }
     #endregion
 
     #region HP
@@ -149,9 +152,11 @@ public class CharacterData : MonoBehaviour
 
     List<BuffInstance> buffInstances = new List<BuffInstance>();
 
-    public void AddBuff(BuffData buffData) {
-        AddBuff(new BuffInstance(buffData, Time.time));
-        ResolveBuff(buffData, true);
+    public void AddBuff(BuffData[] buffDataList) {
+        foreach (BuffData buffData in buffDataList) {
+            AddBuff(new BuffInstance(buffData, Time.time));
+            ResolveBuff(buffData, true);
+        }
     }
 
     protected virtual void ResolveBuff(BuffData buffData, bool isApplying) {

@@ -1,4 +1,5 @@
 using System;
+using System.Security.Claims;
 using UnityEngine;
 
 public class PlayerData : CharacterData
@@ -7,7 +8,7 @@ public class PlayerData : CharacterData
     public event Action OnVitalityUpdate;
     public event Action OnRemembranceChargeUpdate;
 
-    public bool controlEnabled { get; set; } = true;
+    public bool controlEnabled { get; private set; } = true;
 
     [Header("Player Data")]
     [SerializeField] public PlayerReference playerRef;
@@ -51,6 +52,13 @@ public class PlayerData : CharacterData
         base.CallActionEvent(key);
         currentAction.actionSO.ActionEventCall(ref playerRef, key);
     }
+
+    public void SetControlEnabled(bool enabled) {
+        SetMoveInputDirection(Vector2.zero);
+        controlEnabled = enabled;
+    }
+
+
 
     public bool UseHealCharge() {
         if (CanHeal()) {
@@ -118,7 +126,7 @@ public class PlayerData : CharacterData
         OnVitalityUpdate?.Invoke();
         OnRemembranceChargeUpdate?.Invoke();
 
-        controlEnabled = true;
+        actionState = ActionState.Idle;
     }
 
     public void SetMaxRemembranceCharge(float maxRemembranceCharge) {

@@ -118,18 +118,13 @@ public class Textbox : MonoBehaviour
     {
         if (PersistentPlayer.playerDataInstance != null)
         {
-            PersistentPlayer.playerDataInstance.controlEnabled = true;
-        }
-
-        if (PersistentPlayer.controllerInstance != null)
-        {
-            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+            PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         }
     }
 
-
     private void OnDisable()
     {
+        npcText.Clear();
         unfreezePlayer();
         index = 0;
         randomizer = 0;
@@ -194,6 +189,7 @@ public class Textbox : MonoBehaviour
         }
         else if (npcText[baseIndexRef].sideBarOrNot && index == npcText[baseIndexRef].summonSidebar)
         {
+            //Debug.Log("textbox working fine");
             refSpawner.GetComponent<DialogueSpawner>().baseIndex++;
             refSpawner.GetComponent<DialogueSpawner>().spawnSideBar();
         }
@@ -224,9 +220,10 @@ public class Textbox : MonoBehaviour
         if (npcText[baseIndexRef].varName != "")
         {
             var temp = npcText[baseIndexRef].varName;
-            if (!QuestVarHolder.instance.questBools[temp])
+            //if (!QuestVarHolder.instance.questBools[temp])
             {
                 QuestVarHolder.instance.questBools[temp] = true;
+                Debug.Log(QuestVarHolder.instance.questBools[temp]);
                 QuestVarHolder.instance.updateSaveState();
             }
         }

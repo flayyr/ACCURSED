@@ -87,6 +87,7 @@ public class DialogueSpawner : MonoBehaviour
     //[Header("ignore this")]
     //[SerializeField]
     [HideInInspector] public List<NPCDialogue> tempDialogueHolder;
+    [HideInInspector] public List<NPCDialogue> sidebarPlaceholder;
 
     private void Awake()
     {
@@ -185,21 +186,19 @@ public class DialogueSpawner : MonoBehaviour
 
         if (!sideBarPrefab.activeInHierarchy)
         {
-            freezePlayer();
+            //Debug.Log("spawner working fine");
             sideBarPrefab.SetActive(true); 
         }
+
+        freezePlayer();
+
     }
 
     private void freezePlayer()
     {
         if (PersistentPlayer.playerDataInstance != null)
         {
-            PersistentPlayer.playerDataInstance.controlEnabled = false;
-        }
-
-        if (PersistentPlayer.controllerInstance != null)
-        {
-            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+            PersistentPlayer.playerDataInstance.SetControlEnabled(false);
         }
     }
 

@@ -17,14 +17,15 @@ public class Projectile : MonoBehaviour
         timer = lifetime;
     }
 
-    public void Initialize(float speed, float lifetime, Vector2 direction, AttackData attackData, PlayerStatistics playerStats, MMF_Player hitFeedback)
+    public void Initialize(float speed, float lifetime, Vector2 direction, CharacterData cData, ActionSO overrideAction)
     {
-        moveSpeed = speed;
+        this.moveSpeed = speed;
         this.lifetime = lifetime;
         this.direction = direction;
 
-        hitBox.SetAttackData(attackData);
-        hitBox.SetPlayerStats(playerStats);
+        if (hitBox) {
+            hitBox.SetAttackData(cData, overrideAction);
+        }
     }
 
     private void Update()
@@ -35,7 +36,7 @@ public class Projectile : MonoBehaviour
         }
         timer-=Time.deltaTime;
 
-        transform.rotation = Quaternion.Euler(0,0, Mathf.Atan2(direction.y,direction.x) * Mathf.Rad2Deg);
+        //transform.rotation = Quaternion.Euler(0,0, Mathf.Atan2(direction.y,direction.x) * Mathf.Rad2Deg);
         transform.position += (Vector3)direction.normalized * moveSpeed * Time.deltaTime;
     }
 }

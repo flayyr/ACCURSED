@@ -30,8 +30,9 @@ public class HurtBox : MonoBehaviour
 
     [SerializeField] bool invincible = false;
     bool parrying = false;
-    Vector2 facingDirection;
     Coroutine parryCoroutine;
+
+    Coroutine invincibilityCoroutine;
 
     float defenseModifier = 1;
 
@@ -77,7 +78,7 @@ public class HurtBox : MonoBehaviour
         Vector2 direction = hitBox.FindGlobalDirection(transform).normalized;
 
         if (hitBox.originObject != transform.root.gameObject) {
-            float hitAlignment = Vector2.Dot(facingDirection, direction) * .5f + .5f;//between 0 and 1, 0 is full accurate
+            float hitAlignment = Vector2.Dot(cData.facingDirection, direction) * .5f + .5f;//between 0 and 1, 0 is full accurate
             AttackData attackData = hitBox.GetAttackData();
 
             //point on my collider closest to the hitbox, used as the hit/parry vfx position
@@ -100,15 +101,11 @@ public class HurtBox : MonoBehaviour
             } else if (!invincible) {
                 InvincibleForSeconds(afterHurtInvincibleDuration);
                 // Use Hitbox info to affect me
-                if (cManager != null) {
-                    cManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
-                    cManager.Stagger(attackData.staggerAmount);
-                    cManager.Launch(direction, attackData.knockbackPower, true);
-                }
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
                         eActionManager.Stagger(attackData.staggerAmount);
+
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 
@@ -127,16 +124,14 @@ public class HurtBox : MonoBehaviour
     }
 
     protected virtual void ReceiveBuff(HitBox hitBox) {
-        BuffData buffData = hitBox.GetBuffs(this);
-        if (buffData != null) {
-            if(cManager != null)
-                cManager.AddBuff(buffData);
+        BuffData[] buffDataList = hitBox.GetBuffs(this);
+        if (buffDataList != null) {
             if(cData != null)
-                cData.AddBuff(buffData);
+                cData.AddBuff(buffDataList);
         }
     }
 
-    public void Parry(float parryTime, Vector2 direction)
+    public void Parry(float parryTime)
     {
         if (parryCoroutine != null)
             StopCoroutine(parryCoroutine);
@@ -145,9 +140,7 @@ public class HurtBox : MonoBehaviour
             return;
         }
 
-        parryCoroutine = StartCoroutine(ParryTime(parryTime));
-
-        SetFacingDirection(direction);
+        parryCoroutine = StartCoroutine(ParryTimer(parryTime));
     }
 
     public void AddPersonalHitBox(GameObject hitbox) {
@@ -155,13 +148,12 @@ public class HurtBox : MonoBehaviour
         personalHitBoxes.Add(hitbox);
     }
 
-    public void SetFacingDirection(Vector2 direction) {
-        facingDirection = direction.normalized;
-    }
-
     public void InvincibleForSeconds(float seconds)
     {
-        StartCoroutine(InvisibilityTime(seconds));
+        if (invincibilityCoroutine != null) {
+            StopCoroutine(invincibilityCoroutine);
+        }
+        invincibilityCoroutine = StartCoroutine(InvisibilityTime(seconds));
     }
 
     IEnumerator InvisibilityTime(float duration)
@@ -171,7 +163,7 @@ public class HurtBox : MonoBehaviour
         invincible = false;
     }
 
-    IEnumerator ParryTime(float duration)
+    IEnumerator ParryTimer(float duration)
     {
         parrying = true;
         yield return new WaitForSeconds(duration);

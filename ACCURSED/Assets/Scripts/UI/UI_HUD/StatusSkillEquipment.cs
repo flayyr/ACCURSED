@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(PlayerAbilities), typeof(PlayerInventory))]
+[RequireComponent(typeof(PlayerInventory))]
 public class StatusSkillEquipment : MonoBehaviour
 {
     [Header("Permanent starting unlocks (grant once per Player instance)")]
@@ -20,7 +20,7 @@ public class StatusSkillEquipment : MonoBehaviour
     public VestigeSO EquippedVestige => vestigeItem != null ? vestigeItem.Ability as VestigeSO : null;
 
     private PlayerInventory inventory;
-    private PlayerAbilities abilities;
+    private PlayerActionKit abilities;
     private bool grantedStartingSkills;
     private bool granting;
     private SkillItemSO lastRemembrance, lastFable, lastVestige;
@@ -29,7 +29,7 @@ public class StatusSkillEquipment : MonoBehaviour
     private void Awake()
     {
         inventory = GetComponent<PlayerInventory>();
-        abilities = GetComponent<PlayerAbilities>();
+        abilities = GetComponent<PlayerActionKit>();
     }
 
     private void OnEnable()

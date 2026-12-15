@@ -609,6 +609,7 @@ MonoBehaviour:
   tempRefVars: 
   tempRefSideVars: 
   tempDialogueHolder: []
+  sidebarPlaceholder: []
 --- !u!1 &219155186
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,6 +697,10 @@ PrefabInstance:
     - target: {fileID: 5149484057824081471, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5539548039264058925, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
+      propertyPath: _id.Value
+      value: d189ba77-3f62-4497-972c-e1cf1528d62b
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2478,6 +2483,18 @@ PrefabInstance:
     - target: {fileID: 2486953466436815607, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
       propertyPath: m_Name
       value: SavesManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: PreloadSamples
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: Banks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: 'Banks.Array.data[1]'
+      value: Master.strings
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

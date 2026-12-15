@@ -53,8 +53,9 @@ public class AspectController : MonoBehaviour
         isOpen = true;
 
         menuAppear = StartCoroutine(MenuOpenRoutine());
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
-        PersistentPlayer.managerInstance.OnStartRest();
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(false);
+        PersistentPlayer.playerDataInstance.playerRef.playerActionManager.OnStartRest();
     }
 
     public void CloseMenu()
@@ -63,8 +64,9 @@ public class AspectController : MonoBehaviour
         isOpen = false;
 
         menuAppear = StartCoroutine(MenuCloseRoutine());
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
-        PersistentPlayer.managerInstance.OnStopRest();
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
+        PersistentPlayer.playerDataInstance.playerRef.playerActionManager.OnStopRest();
     }
     private IEnumerator MenuOpenRoutine()
     {

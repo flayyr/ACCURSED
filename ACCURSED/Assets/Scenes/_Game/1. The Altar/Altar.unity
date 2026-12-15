@@ -843876,69 +843876,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5256189653929620955, guid: 0fa908aa35371a84dbf985b81c2d3e25, type: 3}
   m_PrefabInstance: {fileID: 1653988930}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1654158735
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1654158737}
-  - component: {fileID: 1654158736}
-  m_Layer: 0
-  m_Name: Audio_Ambience
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1654158736
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654158735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 1063619681
-      Data2: 1302742172
-      Data3: -1385009280
-      Data4: -614508667
-    Path: event:/TEST_Ambience
-  Event: 
-  EventPlayTrigger: 1
-  EventStopTrigger: 2
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
---- !u!4 &1654158737
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654158735}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1655138981
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -876192,7 +876129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3968804553735139384, guid: e4db5bce34ecbf942a7b5925b647f52b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 95.12227
+      value: 95.12251
       objectReference: {fileID: 0}
     - target: {fileID: 4304853422388347417, guid: e4db5bce34ecbf942a7b5925b647f52b, type: 3}
       propertyPath: m_SizeDelta.y
@@ -899998,7 +899935,6 @@ SceneRoots:
   - {fileID: 72976881}
   - {fileID: 1400190466}
   - {fileID: 4328024974359700987}
-  - {fileID: 1654158737}
   - {fileID: 359817175}
   - {fileID: 807310615}
   - {fileID: 1643145921}

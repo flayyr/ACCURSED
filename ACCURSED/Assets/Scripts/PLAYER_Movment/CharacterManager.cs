@@ -16,6 +16,7 @@ public struct CharacterReference
     public CharacterMovement cMovement;
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
+    public ActionManager cActionManager;
 }
 public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
 public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3 }
@@ -170,7 +171,7 @@ public class CharacterManager : MonoBehaviour
         currAction.loaded = true;
         currAction.loadTime = Time.time;
 
-        hitBox.SetAttackData(currAction.actionSO.attackData);//sets attack data into hitbox
+        //hitBox.SetAttackData(currAction.actionSO.attackData);//sets attack data into hitbox
         hitBox.SetAction(currAction.actionSO);//for attack hit vfx
         cAnim.SetCurrentAction(currAction.actionSO);//for wind/attack vfx
 
@@ -232,7 +233,8 @@ public class CharacterManager : MonoBehaviour
 
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
-        stunCancelTimer = timeBeforeCancellable;
+
+        stunCancelTimer = stunTimer<timeBeforeCancellable? stunTimer : timeBeforeCancellable;
 
         if (stunCancelTimer <= 0)
         {

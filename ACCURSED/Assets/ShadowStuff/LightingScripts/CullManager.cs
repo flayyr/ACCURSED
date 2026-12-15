@@ -47,6 +47,9 @@ public class CullManager : MonoBehaviour
             }
         }
 
+        if(cam==null)
+            cam = Camera.main;
+
         prevCamCoord = PositionToChunkCoord(cam.transform.position);
         for (int i = -1; i <= 1; i++)
         {

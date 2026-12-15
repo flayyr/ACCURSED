@@ -53,11 +53,9 @@ public class TutorialPlatformScript : MonoBehaviour
     }
 
     void StartLowered() {
-        PlayerController playerController = PersistentPlayer.Instance.GetComponent<PlayerController>();
-
         Vector3 moveAmount = new Vector3(0f, lowerYLevel - transform.localPosition.y, 0f);
         transform.position += moveAmount;
-        playerController.transform.position += moveAmount;
+        PersistentPlayer.playerDataInstance.transform.position += moveAmount;
         aspect.Move(moveAmount);
         platformCollider.enabled = false;
 
@@ -71,7 +69,7 @@ public class TutorialPlatformScript : MonoBehaviour
 
     IEnumerator LowerPlatform()
     {
-        PlayerController playerController = PersistentPlayer.Instance.GetComponent<PlayerController>();
+        PlayerData pData = PersistentPlayer.playerDataInstance;
         //fade to black
         ScreenFadeOverlay screenFade = Instantiate(screenFadePrefab);
         yield return screenFade.FadeToBlack(fadeDuration);
@@ -81,7 +79,7 @@ public class TutorialPlatformScript : MonoBehaviour
         CameraFollowWithMapEdges.Instance.SetCameraSize(cameraSize);
         CullManager.instance.SetCullDist(3);
 
-        playerController.SetState(PlayerControlState.Disabled);
+        pData.SetControlEnabled(false);
 
 
         yield return new WaitForSeconds(fadeDuration);
@@ -94,7 +92,7 @@ public class TutorialPlatformScript : MonoBehaviour
         {
             Vector3 moveAmount = -Vector3.up * loweringSpeed * Time.deltaTime;
             transform.position += moveAmount;
-            playerController.transform.position += moveAmount;
+            pData.transform.position += moveAmount;
             aspect.Move(moveAmount);
             yield return new WaitForEndOfFrame();
         }
@@ -111,7 +109,8 @@ public class TutorialPlatformScript : MonoBehaviour
         yield return new WaitForSeconds(fadeDuration);
         yield return screenFade.FadeFromBlack(fadeDuration);
 
-        playerController.SetState(PlayerControlState.Normal);
+        //pData.SetState(PlayerControlState.Normal);
+        pData.SetControlEnabled(true);
         platformCollider.enabled = false;
 
         Destroy(screenFade.gameObject);

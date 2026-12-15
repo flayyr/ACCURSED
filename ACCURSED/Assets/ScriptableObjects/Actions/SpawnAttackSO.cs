@@ -4,11 +4,13 @@ using UnityEngine;
 public class SpawnAttackSO : ActionSO
 {
     [Header("Attack Spawning")]
-    [SerializeField] bool spawnAfterWind = true;
-    [SerializeField] SpawnedAttackInstance attackPrefab;
-    [SerializeField] Vector2 spawnOffset;
-    [SerializeField] SpawnLocation spawnLocationType;
-    [SerializeField] bool UpdateAnimationDirection = false;
+    [SerializeField] protected bool spawnAfterWind = true;
+    [SerializeField] protected SpawnedAttackInstance attackPrefab;
+    [SerializeField] protected Vector2 spawnOffset;
+    [SerializeField] protected SpawnLocation spawnLocationType;
+    [SerializeField] protected bool UpdateAnimationDirection = false;
+    [SerializeField] protected float animationDuration = 0f;
+    [SerializeField] protected ActionSO overrideAction;
 
     public enum SpawnLocation { SpriteRenderer, HitBox, PlayerPos}
 
@@ -30,7 +32,7 @@ public class SpawnAttackSO : ActionSO
         }
     }
 
-    private void SpawnAttack(ref CharacterReference characterRef)
+    protected virtual void SpawnAttack(ref CharacterReference characterRef)
     {
         if (attackPrefab != null)
         {
@@ -54,7 +56,7 @@ public class SpawnAttackSO : ActionSO
 
             attackInstance.transform.position += (Vector3)spawnOffset;
 
-            attackInstance.SetAttackData(attackData, ref characterRef.hurtBox, characterRef.vfxSpawner);
+            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
         }
     }
 }
