@@ -15,6 +15,6 @@ public class ParryAction : ActionSO
         if(playerRef.playerData != null) {
             direction = playerRef.playerData.facingDirection;
         }
-        playerRef.hurtBox.Parry(parryDuration, direction);
+        playerRef.hurtBox.Parry(parryDuration);
     }
 }

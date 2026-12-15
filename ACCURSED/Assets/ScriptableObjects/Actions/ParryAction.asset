@@ -16,7 +16,7 @@ MonoBehaviour:
   windAnimationState: ParryWind
   useWind: 1
   windDuration: 0.1
-  allowDirectionUpdate: 0
+  allowDirectionUpdate: 1
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -43,12 +43,16 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 1
-    stepAmount: 0
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
     parryLeniency: 0.5
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
     buffData:
       type: 0
       target: 0
@@ -58,4 +62,12 @@ MonoBehaviour:
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 3176097607384497786, guid: 3adff515a18c81349b5f916151222fca, type: 3}
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   parryDuration: 0.5

@@ -47,8 +47,6 @@ public class MirrorKnightController : EnemyController
             if (cManager.GetCombatState() is ActionState.Idle) {
                 cManager.MoveInput(toPlayer);
                 wasIdle = true;
-
-                hurtBox.SetFacingDirection(cManager.GetFacingDirection());
             }
 
             enemyAttacker.CueAttack(canChangeDirMidCombo || !wasIdle);//does not continue combo if we were idle, unless we can changeDirMidCombo
@@ -106,11 +104,11 @@ public class MirrorKnightController : EnemyController
         shieldState = newState;
         switch (shieldState) {
             case ShieldState.Up:
-                hurtBox.Parry(float.MaxValue, cManager.GetFacingDirection());
+                hurtBox.Parry(float.MaxValue);
                 currShieldAction = null;
                 break;
             case ShieldState.Down:
-                hurtBox.Parry(-1, cManager.GetFacingDirection());
+                hurtBox.Parry(-1);
                 currShieldAction = null;
                 break;
             case ShieldState.Raising:
