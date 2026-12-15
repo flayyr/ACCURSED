@@ -25,7 +25,6 @@ public class Projectile : MonoBehaviour
 
         if (hitBox) {
             hitBox.SetAttackData(cData);
-            hitBox.SetPlayerStats(playerStats);
         }
     }
 

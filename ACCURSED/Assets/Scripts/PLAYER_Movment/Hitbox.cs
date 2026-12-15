@@ -8,7 +8,6 @@ public class HitBox : MonoBehaviour
     [SerializeField] private Vector3 direction;
     [SerializeField] public Vector3 PostAnimDirection;
     [Header("Player Reference")]
-    [SerializeField] private PlayerStatistics playerStats;
     [SerializeField] private PlayerData pData;
     [Header("Parried")]
     [SerializeField] private float parryStunDuration = 1f;
@@ -25,7 +24,7 @@ public class HitBox : MonoBehaviour
     CharacterManager cManager;
 
     ActionManager cActionManager;
-    [SerializeField]CharacterData cData;
+    CharacterData cData;
 
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
@@ -86,12 +85,7 @@ public class HitBox : MonoBehaviour
     //called by HurtBox when this hitbox lands, hitPoint is where it hit, victim is the character that got hit
     public void Hit(HurtBox hurtbox ,Vector3 hitLocation, GameObject victim)
     {
-        //should probably put these in an inhereted child class for player hitbox instead
-        if (playerStats != null)
-        {
-            playerStats.UpdateVitality(attackData.vitalityBuildUp);
-            playerStats.UpdateRemembranceCharge(attackData.vitalityBuildUp);
-        }
+        //should probably put these in an inherited child class for player hitbox instead
         if (pData != null) {
             pData.UpdateVitality(attackData.vitalityBuildUp);
             pData.UpdateRemembranceCharge(attackData.vitalityBuildUp);
@@ -137,12 +131,14 @@ public class HitBox : MonoBehaviour
     public void SetAttackData(CharacterData cData) { 
         attackData = cData.currentAction.actionSO.attackData; 
         this.cData = cData;
+        if(cData.GetType() == typeof(PlayerData)) {
+            pData = (PlayerData)cData;
+        }
     }
 
 
     public void SetAction(ActionSO action) { this.action = action; }
     public AttackData GetAttackData() { return attackData; }
     public ActionSO GetAction() { return cData.currentAction.actionSO; }
-    public void SetPlayerStats(PlayerStatistics playerStats) { this.playerStats = playerStats; }
     public void SetVFXSpawner(VFXSpawner vfxSpawner) { this.vfxSpawner = vfxSpawner; }
 }
