@@ -26,7 +26,7 @@ public class PlayerDeath : CharacterDeath
     public override void Die()
     {
         base.Die();
-        DEPRECATED_PlayerController playerController = GetComponent<DEPRECATED_PlayerController>();
+        //DEPRECATED_PlayerController playerController = GetComponent<DEPRECATED_PlayerController>();
         //if (playerController != null) {
         //    playerController.SetState(PlayerControlState.Disabled);
         //}

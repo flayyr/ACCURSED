@@ -58,7 +58,6 @@ public class HurtBox : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         HitBox hitBox = null;
-        Debug.Log(gameObject.name +" "+collision.gameObject.name);
         if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer && !personalHitBoxes.Contains(collision.gameObject))
         {
             hitBox = collision.gameObject.GetComponent<HitBox>();

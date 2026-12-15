@@ -17,14 +17,12 @@ public class AspectSO : InteractableItemSO
         PersistentPlayer.Instance.gameObject.GetComponent<PlayerDeath>().SetRespawnAspect(this);
         PersistentPlayer.playerDataInstance.Reset();
         AspectController.Instance.OpenMenu(this);
-
-        if(EnemySpawnManager.Instance != null)
+        SavesManager.Instance.Save();
+        ResetObjectsManager.Instance.ResetAll();
+        if (EnemySpawnManager.Instance != null)
         {
             EnemySpawnManager.Instance.RespawnEnemies();
         }
-        ResetObjectsManager.Instance.ResetAll();
-
-        SavesManager.Instance.Save();
     }
 
     public bool isEmpty()

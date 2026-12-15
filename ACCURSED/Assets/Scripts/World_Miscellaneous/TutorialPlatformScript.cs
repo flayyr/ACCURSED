@@ -53,11 +53,9 @@ public class TutorialPlatformScript : MonoBehaviour
     }
 
     void StartLowered() {
-        DEPRECATED_PlayerController playerController = PersistentPlayer.Instance.GetComponent<DEPRECATED_PlayerController>();
-
         Vector3 moveAmount = new Vector3(0f, lowerYLevel - transform.localPosition.y, 0f);
         transform.position += moveAmount;
-        playerController.transform.position += moveAmount;
+        PersistentPlayer.playerDataInstance.transform.position += moveAmount;
         aspect.Move(moveAmount);
         platformCollider.enabled = false;
 
