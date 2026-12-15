@@ -24,6 +24,8 @@ public class DialogueSpawner : MonoBehaviour
     [Header("insert DEFAULT/FIRST sidebar here \n only fill out with initial side bar information")]
     [SerializeField] protected List<sideBarCustomization> sideBarFirst = new List<sideBarCustomization>();
 
+    [SerializeField]
+    private string NPCID;
 
     [Serializable]
    public class triggeredDialogue
@@ -86,8 +88,29 @@ public class DialogueSpawner : MonoBehaviour
     //[SerializeField]
     [HideInInspector] public List<NPCDialogue> tempDialogueHolder;
 
+    private void Awake()
+    {
+
+        if (SavesManager.Instance.TryLoadData<int>(NPCID, out int temp))
+        {
+            //Debug.Log(temp);
+            baseIndex = temp;
+        }
+        /*
+        else
+        {
+            Debug.Log("wasn't saved or 0");
+        }
+        */
+    }
+
     private void Start()
     {
+
+        //SavesManager.Instance.
+
+        //Debug.Log(SavesManager.Instance.TryLoadData<int>(NPCID, out baseIndex));
+        //baseIndex = 
 
         placeholder = baseText;
 
@@ -134,6 +157,7 @@ public class DialogueSpawner : MonoBehaviour
                 //Debug.Log("yo");
                 //baseIndex = 0;
                 tempRefSideVars[tIndex] = QuestVarHolder.instance.questBools[varName];
+                QuestVarHolder.instance.updateSaveState();
             }
 
 
@@ -161,8 +185,47 @@ public class DialogueSpawner : MonoBehaviour
 
         if (!sideBarPrefab.activeInHierarchy)
         {
+            freezePlayer();
             sideBarPrefab.SetActive(true); 
         }
+    }
+
+    private void freezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = false;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
+        }
+    }
+
+    /*
+    private void unfreezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = true;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        }
+    }
+    */
+
+    private void OnDestroy()
+    {
+        //Debug.Log("saving");
+        if (baseIndex != 0)
+        {
+            SavesManager.Instance.AddData<int>(NPCID, baseIndex);
+        }
+        //Debug.Log(SavesManager.Instance.TryLoadData<int>(NPCID, out int temp));
     }
 
     public void spawnText()
@@ -185,6 +248,7 @@ public class DialogueSpawner : MonoBehaviour
                     baseIndex = 0;
                     //Debug.Log("this is resetting");
                     tempRefVars[tIndex] = QuestVarHolder.instance.questBools[var];
+                    QuestVarHolder.instance.updateSaveState();
                 }
 
                 if (QuestVarHolder.instance.questBools[var])
@@ -208,6 +272,9 @@ public class DialogueSpawner : MonoBehaviour
 
     public void activeAndClear()
     {
+
+        freezePlayer();
+
         //textBoxPrefab.GetComponent<Textbox>().npcText.Clear();
         textBoxPrefab.GetComponent<Textbox>().npcText = new List<NPCDialogue>(placeholder);
 
@@ -224,7 +291,7 @@ public class DialogueSpawner : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.F))
             {
-                Debug.Log("happening");
+                //Debug.Log("happening");
                 spawnText();
                 activeAndClear();
                 //baseIndex++;
@@ -233,7 +300,6 @@ public class DialogueSpawner : MonoBehaviour
     }
 
     //COMMENT OUT LATER THIS IS FOR TESTING PURPOSES
-    
     /*public void Update()
     {
         checkInput();

@@ -40,7 +40,7 @@ public class AudioManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //Debug.Log("Loaded scene: " + scene.name);
-        //Cleanup();
+        Cleanup();
 
         if (SceneManager.GetActiveScene().name == "StartMenu")
         {

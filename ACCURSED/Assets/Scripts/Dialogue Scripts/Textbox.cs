@@ -17,6 +17,7 @@ public class Textbox : MonoBehaviour
     [Header("This stores the text object to display unto")]
     [SerializeField]
     private TextMeshProUGUI textDisplay;
+    //private Canvas canv;
     private AudioSource source;
 
     public int index = 0;
@@ -72,11 +73,13 @@ public class Textbox : MonoBehaviour
     private void Awake()
     {
         source = GetComponent<AudioSource>();
+        //canv = GetComponent<Canvas>();
     }
 
     private void OnEnable()
     {
         stuff();
+        //canv.scaleFactor = 0;
     }
 
     public void stuff()
@@ -111,8 +114,23 @@ public class Textbox : MonoBehaviour
         nextSentence();
     }
 
+    private void unfreezePlayer()
+    {
+        if (PersistentPlayer.playerDataInstance != null)
+        {
+            PersistentPlayer.playerDataInstance.controlEnabled = true;
+        }
+
+        if (PersistentPlayer.controllerInstance != null)
+        {
+            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        }
+    }
+
+
     private void OnDisable()
     {
+        unfreezePlayer();
         index = 0;
         randomizer = 0;
         setSpecial();
@@ -209,6 +227,7 @@ public class Textbox : MonoBehaviour
             if (!QuestVarHolder.instance.questBools[temp])
             {
                 QuestVarHolder.instance.questBools[temp] = true;
+                QuestVarHolder.instance.updateSaveState();
             }
         }
 

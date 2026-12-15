@@ -273,15 +273,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
   movementState: 0
-  timeTillSpecialIdle: 2
-  idles:
-  - IdleNorm
-  - IdleSpecial1
-  - IdleSpecial2
-  movements:
-  - Walk
-  - Run
-  - Sprint
   dashPower: 50
   dashLength: 0.3
   dashCoolDown: 0.5
@@ -376,6 +367,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ee3e8d1e8a21f484c8a6d10cb59b97c0, type: 2}
   - {fileID: 11400000, guid: c0aab51347814824495f5b9f008a258f, type: 2}
   sideBarFirst: []
+  NPCID: NPC_VITA_MOTHER
   varNames:
   - reckonerDefeat
   - Graveyard
@@ -585,6 +577,13 @@ MonoBehaviour:
   durationUntilDodgeCancellable: 0.5
   personalHurtBoxes: []
   personalHitBoxes: []
+  hitSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   invincible: 0
 --- !u!1 &8298776655525595925
 GameObject:
