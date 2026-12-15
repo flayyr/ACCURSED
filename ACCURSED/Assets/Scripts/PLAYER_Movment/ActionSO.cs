@@ -4,11 +4,14 @@ using UnityEngine;
 using FMOD.Studio;
 using FMODUnity;
 
+public enum KnockBackDirectionType { FromAttackOrigin, InheritAttackerAimDirection, InheritAttackerFacingDirection }
+
 [Serializable]
 public class AttackData
 {
     public float attackDamage = 1;
     public float knockbackPower;
+    public KnockBackDirectionType knockbackDirectionType;
     public float stunDuration;
     public float staggerAmount;
     public float vitalityBuildUp = 1;

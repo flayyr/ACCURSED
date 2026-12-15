@@ -109,6 +109,7 @@ public class HurtBox : MonoBehaviour
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
                         eActionManager.Stagger(attackData.staggerAmount);
+
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 

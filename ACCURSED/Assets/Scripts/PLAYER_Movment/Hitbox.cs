@@ -23,7 +23,9 @@ public class HitBox : MonoBehaviour
 
     CircleCollider2D c_cc;
     CharacterManager cManager;
+
     ActionManager cActionManager;
+    CharacterData cData;
 
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
@@ -35,6 +37,7 @@ public class HitBox : MonoBehaviour
         c_cc = GetComponent<CircleCollider2D>();
         cManager = GetComponentInParent<CharacterManager>();
         cActionManager = GetComponentInParent<ActionManager>();
+        cData = GetComponentInParent<CharacterData>();
         originObject = transform.root.gameObject;
 
         if (vfxSpawner == null && transform.parent != null)
@@ -48,12 +51,27 @@ public class HitBox : MonoBehaviour
 
     public Vector3 FindGlobalDirection(Transform targetTransform)
     {
-        if (direction == Vector3.zero)
-        {
-            return (targetTransform.position - transform.position).normalized;
+        //if (direction == Vector3.zero)
+        //{
+        //    return (targetTransform.position - transform.position).normalized;
+        //}
+        //PostAnimDirection = transform.TransformDirection(direction);
+        //return PostAnimDirection.normalized;
+
+        if (cData == null) {
+            return Vector3.zero;
         }
-        PostAnimDirection = transform.TransformDirection(direction);
-        return PostAnimDirection.normalized;
+
+        switch(attackData.knockbackDirectionType) {
+            case KnockBackDirectionType.FromAttackOrigin:
+                return (targetTransform.position - transform.position).normalized;
+            case KnockBackDirectionType.InheritAttackerAimDirection:
+                return cData.currDirection.normalized;
+            case KnockBackDirectionType.InheritAttackerFacingDirection:
+                return cData.facingDirection.normalized;
+            default:
+                return Vector3.zero;
+        }
     }
 
     public BuffData GetBuffs(HurtBox hurtbox) {

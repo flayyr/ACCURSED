@@ -275,6 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ca736b2eb2635d4796a5b95331c8e68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovementNew
+  moveAcceleration: 100
   baseMovementSpeed: 9
   fasterMovementSpeed: 12
   slowerMovementSpeed: 3
@@ -396,7 +397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _id:
-    Value: 
+    Value: 6ae3ea05-f368-4f21-b42d-df93bfb70d0f
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   hurtBoxCollider: {fileID: 3939127416685831217}
@@ -1181,6 +1182,13 @@ MonoBehaviour:
   durationUntilDodgeCancellable: 0.5
   personalHurtBoxes: []
   personalHitBoxes: []
+  hitSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   invincible: 0
 --- !u!1 &6521768690059941383
 GameObject:

@@ -193,6 +193,9 @@ public class ActionManager : MonoBehaviour
     protected void InterruptCurrentAction() {
         actionQueuer.ClearActions();
         cData.characterRef.hitBox.gameObject.SetActive(false);
+
+        windTimer = 0;
+
         if (cData.currentAction != null) {
             cData.currentAction.interrupted = true;
             cData.currentAction = null;
@@ -229,7 +232,7 @@ public class ActionManager : MonoBehaviour
 
     //need to rethink how knockback should work
     public void Launch(Vector2 moveInput, float launchForce, bool resetVel) {
-        //cMove.Knockback(moveInput, launchForce, resetVel);
+        cMove.Knockback(moveInput, launchForce, resetVel);
     }
 
     private void OnDrawGizmosSelected() {//visualization for autoAiming

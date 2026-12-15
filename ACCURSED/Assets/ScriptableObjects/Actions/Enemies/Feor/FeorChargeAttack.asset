@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3ecaac078accb409e2c78c64d54d3a, type: 3}
+  m_Name: FeorChargeAttack
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
+  actionName: 
+  windAnimationState: FeorChargeStart
+  useWind: 1
+  windDuration: 2
+  allowDirectionUpdate: 1
+  HorizontalDisplacement:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.6952632
+      value: 0.06878662
+      inSlope: 0.05046293
+      outSlope: 0.05046293
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.10831554
+    - serializedVersion: 3
+      time: 1.9887425
+      value: 18.270468
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  attackData:
+    attackDamage: 1
+    knockbackPower: 0
+    stunDuration: 0
+    staggerAmount: 0
+    vitalityBuildUp: 1
+    parryLeniency: 0.5
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffData:
+      type: 0
+      target: 0
+      amount: 0
+      duration: 0
+  chainedActions: []
+  windFeedback: {fileID: 0}
+  attackFeedback: {fileID: 0}
+  attackHitFeedback: {fileID: 0}
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  spawnAfterWind: 0
+  attackPrefab: {fileID: 0}
+  spawnOffset: {x: 0, y: 0}
+  spawnLocationType: 0
+  UpdateAnimationDirection: 0
