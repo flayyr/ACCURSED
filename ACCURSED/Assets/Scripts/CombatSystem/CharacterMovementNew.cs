@@ -3,6 +3,7 @@ using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class CharacterMovementNew : MonoBehaviour
 {
+    [SerializeField] private float moveAcceleration = 100;
     [SerializeField] private float baseMovementSpeed;
     [SerializeField] private float fasterMovementSpeed;
     [SerializeField] private float slowerMovementSpeed;
@@ -41,7 +42,9 @@ public class CharacterMovementNew : MonoBehaviour
 
     #region Basic Movement
     public void BaseMove(Vector2 moveInput) {
-        rb.linearVelocity = moveInput.normalized * movementSpeed * speedMultiplier;
+        Vector2 targetVelocity = moveInput.normalized * movementSpeed * speedMultiplier;
+
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, moveAcceleration * Time.deltaTime);
     }
 
     public void SetMoveSpeed(BaseMoveState moveState) {
@@ -71,6 +74,13 @@ public class CharacterMovementNew : MonoBehaviour
         }
     }
     #endregion
+
+    public void Knockback(Vector2 direction, float pushPower, bool resetVelocity) {
+        if (resetVelocity)
+            rb.linearVelocity = Vector2.zero;
+        //rb.AddForce(direction * pushPower, ForceMode2D.Impulse);
+        rb.linearVelocity = direction * pushPower;
+    }
 
     public void SetSpeedMultiplier(float multiplier) { speedMultiplier = multiplier; }
 }

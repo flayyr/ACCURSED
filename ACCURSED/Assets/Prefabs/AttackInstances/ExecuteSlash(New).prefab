@@ -53,7 +53,8 @@ MonoBehaviour:
   destroyOnHit: 0
   vfxSpawner: {fileID: 0}
   originObject: {fileID: 0}
-  startingAttack: {fileID: 11400000, guid: 07216a182842f8347b98f69422053c9d, type: 2}
+  cData: {fileID: 0}
+  startingAttack: {fileID: 11400000, guid: a0909b132e9042a4a8e2a00335d8171d, type: 2}
 --- !u!61 &3408231499213248223
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -113,6 +114,7 @@ GameObject:
   - component: {fileID: 5503362426465041459}
   - component: {fileID: -8176650396148897872}
   - component: {fileID: 9169527648726313364}
+  - component: {fileID: 2900465472312584427}
   m_Layer: 0
   m_Name: ExecuteSlash(New)
   m_TagString: Untagged
@@ -249,3 +251,30 @@ MonoBehaviour:
   hitBoxes:
   - {fileID: 2498605119166807705}
   animator: {fileID: 5503362426465041459}
+--- !u!50 &2900465472312584427
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6461826627765858636}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

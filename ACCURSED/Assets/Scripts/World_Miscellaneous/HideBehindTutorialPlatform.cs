@@ -37,7 +37,7 @@ public class HideBehindTutorialPlatform : MonoBehaviour
     }
 
     private void Unhide() {
-        Debug.Log("unhiding "+originalBaseTransform);
+        //Debug.Log("unhiding "+originalBaseTransform);
         depthSort.baseTransform = originalBaseTransform;
         depthSort.UpdateSortOrder();
 

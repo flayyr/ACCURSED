@@ -8,7 +8,6 @@ public class HitBox : MonoBehaviour
     [SerializeField] private Vector3 direction;
     [SerializeField] public Vector3 PostAnimDirection;
     [Header("Player Reference")]
-    [SerializeField] private PlayerStatistics playerStats;
     [SerializeField] private PlayerData pData;
     [Header("Parried")]
     [SerializeField] private float parryStunDuration = 1f;
@@ -23,18 +22,22 @@ public class HitBox : MonoBehaviour
 
     CircleCollider2D c_cc;
     CharacterManager cManager;
+
     ActionManager cActionManager;
+    CharacterData cData;
 
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
     AttackData attackData;
-    ActionSO action;//action is used for spawning VFX, but this will be removed after combat refactor
+    ActionSO action;
 
     private void Start()
     {
         c_cc = GetComponent<CircleCollider2D>();
         cManager = GetComponentInParent<CharacterManager>();
         cActionManager = GetComponentInParent<ActionManager>();
+        if(cData==null)
+            cData = GetComponentInParent<CharacterData>();
         originObject = transform.root.gameObject;
 
         if (vfxSpawner == null && transform.parent != null)
@@ -48,12 +51,29 @@ public class HitBox : MonoBehaviour
 
     public Vector3 FindGlobalDirection(Transform targetTransform)
     {
-        if (direction == Vector3.zero)
-        {
-            return (targetTransform.position - transform.position).normalized;
+        //if (direction == Vector3.zero)
+        //{
+        //    return (targetTransform.position - transform.position).normalized;
+        //}
+        //PostAnimDirection = transform.TransformDirection(direction);
+        //return PostAnimDirection.normalized;
+
+        if (cData == null) {
+            return Vector3.zero;
         }
-        PostAnimDirection = transform.TransformDirection(direction);
-        return PostAnimDirection.normalized;
+
+        switch(attackData.knockbackDirectionType) {
+            case KnockBackDirectionType.FromAttackerPosition:
+                return (targetTransform.position - cData.transform.position).normalized;
+            case KnockBackDirectionType.FromAttackOrigin:
+                return (targetTransform.position - transform.position).normalized;
+            case KnockBackDirectionType.InheritAttackerAimDirection:
+                return cData.currDirection.normalized;
+            case KnockBackDirectionType.InheritAttackerFacingDirection:
+                return cData.facingDirection.normalized;
+            default:
+                return Vector3.zero;
+        }
     }
 
     public BuffData GetBuffs(HurtBox hurtbox) {
@@ -65,23 +85,14 @@ public class HitBox : MonoBehaviour
     //called by HurtBox when this hitbox lands, hitPoint is where it hit, victim is the character that got hit
     public void Hit(HurtBox hurtbox ,Vector3 hitLocation, GameObject victim)
     {
-        //should probably put these in an inhereted child class for player hitbox instead
-        if (playerStats != null)
-        {
-            playerStats.UpdateVitality(attackData.vitalityBuildUp);
-            playerStats.UpdateRemembranceCharge(attackData.vitalityBuildUp);
-        }
+        //should probably put these in an inherited child class for player hitbox instead
         if (pData != null) {
             pData.UpdateVitality(attackData.vitalityBuildUp);
             pData.UpdateRemembranceCharge(attackData.vitalityBuildUp);
         }
 
-        //replace this by calling for vfx spawning inside the action: actionSO.AttackConnect()
-        if (vfxSpawner != null)
-            vfxSpawner.SpawnAttackHitVFX(action, hitLocation, victim);
-
         if (cActionManager != null)
-            cActionManager.ConnectAttack(hitLocation);
+            cActionManager.ConnectAttack(hitLocation, victim);
 
         //for single instance attacks
         if (destroyOnHit) {
@@ -117,11 +128,17 @@ public class HitBox : MonoBehaviour
             Gizmos.DrawWireSphere(transform.position, c_cc.radius);
     }
 
-    public void SetAttackData(AttackData attackData) { this.attackData = attackData; }
+    public void SetAttackData(CharacterData cData) { 
+        attackData = cData.currentAction.actionSO.attackData; 
+        this.cData = cData;
+        if(cData.GetType() == typeof(PlayerData)) {
+            pData = (PlayerData)cData;
+        }
+    }
+
+
     public void SetAction(ActionSO action) { this.action = action; }
     public AttackData GetAttackData() { return attackData; }
-    public ActionSO GetAction() { return action; }
-    public void SetPlayerStats(PlayerStatistics playerStats) { this.playerStats = playerStats; }
-    public void SetDirection(Vector2 direction) { this.direction = direction; }
+    public ActionSO GetAction() { return cData.currentAction.actionSO; }
     public void SetVFXSpawner(VFXSpawner vfxSpawner) { this.vfxSpawner = vfxSpawner; }
 }

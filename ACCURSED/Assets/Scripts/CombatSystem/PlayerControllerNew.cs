@@ -53,7 +53,7 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     //aim currDirection to align with mouseDirection
     public void UpdateAimingDirection() {
         if (pData.isIdle) {
-            pData.currDirection = (mousePosition - (Vector2)transform.position).normalized;
+            pData.SetCurrDirection( (mousePosition - (Vector2)transform.position).normalized);
             pData.UpdateFacingDirection();
         }
     }

@@ -169,31 +169,13 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
         if (triggerCondition != TriggerCondition.PlayerHealNearby)
             return;
 
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        playerTransform = PersistentPlayer.playerDataInstance.transform;
 
-        if (player == null)
-        {
-            Debug.LogWarning($"{name}: Couldn't find Player.");
-            return;
-        }
-
-        playerTransform = player.transform;
-        playerAbilities = player.GetComponent<PlayerAbilities>();
-
-        if (playerAbilities == null)
-        {
-            Debug.LogWarning($"{name}: Player doesn't have PlayerAbilities.");
-            return;
-        }
-
-        playerAbilities.OnHealUsed += OnPlayerHeal;
+        PersistentPlayer.playerDataInstance.playerRef.playerActionKit.OnHealUsed += OnPlayerHeal;
     }
 
     private void OnPlayerHeal()
     {
-        if (playerTransform == null)
-            return;
-
         float distance = Vector2.Distance(
             transform.position,
             playerTransform.position

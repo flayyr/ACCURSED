@@ -37,12 +37,13 @@ public class TravelAspect_Buttons : MonoBehaviour
     void SetPlayerAfterTransition()
     {
         PersistentPlayer.Instance.transform.position = asp.position;
-        PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         PersistentPlayer.Instance.gameObject.GetComponent<PlayerDeath>().SetRespawnAspect(asp);
     }
 
     void StopPlayerFromResting() {
-        PersistentPlayer.managerInstance.OnStopRest();
+        PersistentPlayer.playerDataInstance.playerRef.playerActionManager.OnStopRest();
     }
 
     //private IEnumerator TransitionBlack()

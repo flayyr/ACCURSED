@@ -4,11 +4,11 @@ public class SpawnedAttackInstance : MonoBehaviour
 {
     [SerializeField] HitBox[] hitBoxes;
     [SerializeField] Animator animator;
-    public void SetAttackData(AttackData data, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner)
+    public void SetAttackData(CharacterData cData, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner)
     {
         foreach (HitBox hitBox in hitBoxes)
         {
-            hitBox.SetAttackData(data);
+            hitBox.SetAttackData(cData);
             hitBox.SetVFXSpawner(vfxSpawner);
             parentHurtbox.AddPersonalHitBox(hitBox.gameObject);
         }

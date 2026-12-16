@@ -30,7 +30,6 @@ public class HurtBox : MonoBehaviour
 
     [SerializeField] bool invincible = false;
     bool parrying = false;
-    Vector2 facingDirection;
     Coroutine parryCoroutine;
 
     float defenseModifier = 1;
@@ -77,7 +76,7 @@ public class HurtBox : MonoBehaviour
         Vector2 direction = hitBox.FindGlobalDirection(transform).normalized;
 
         if (hitBox.originObject != transform.root.gameObject) {
-            float hitAlignment = Vector2.Dot(facingDirection, direction) * .5f + .5f;//between 0 and 1, 0 is full accurate
+            float hitAlignment = Vector2.Dot(cData.facingDirection, direction) * .5f + .5f;//between 0 and 1, 0 is full accurate
             AttackData attackData = hitBox.GetAttackData();
 
             //point on my collider closest to the hitbox, used as the hit/parry vfx position
@@ -109,6 +108,7 @@ public class HurtBox : MonoBehaviour
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
                         eActionManager.Stagger(attackData.staggerAmount);
+
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 
@@ -136,7 +136,7 @@ public class HurtBox : MonoBehaviour
         }
     }
 
-    public void Parry(float parryTime, Vector2 direction)
+    public void Parry(float parryTime)
     {
         if (parryCoroutine != null)
             StopCoroutine(parryCoroutine);
@@ -145,18 +145,12 @@ public class HurtBox : MonoBehaviour
             return;
         }
 
-        parryCoroutine = StartCoroutine(ParryTime(parryTime));
-
-        SetFacingDirection(direction);
+        parryCoroutine = StartCoroutine(ParryTimer(parryTime));
     }
 
     public void AddPersonalHitBox(GameObject hitbox) {
         personalHitBoxes.RemoveAll(item => item == null);
         personalHitBoxes.Add(hitbox);
-    }
-
-    public void SetFacingDirection(Vector2 direction) {
-        facingDirection = direction.normalized;
     }
 
     public void InvincibleForSeconds(float seconds)
@@ -171,7 +165,7 @@ public class HurtBox : MonoBehaviour
         invincible = false;
     }
 
-    IEnumerator ParryTime(float duration)
+    IEnumerator ParryTimer(float duration)
     {
         parrying = true;
         yield return new WaitForSeconds(duration);

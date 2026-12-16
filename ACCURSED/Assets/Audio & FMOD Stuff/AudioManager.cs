@@ -5,6 +5,7 @@ using FMOD.Studio;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(10)]
 public class AudioManager : MonoBehaviour
 {
     private List<EventInstance> eventInstances;

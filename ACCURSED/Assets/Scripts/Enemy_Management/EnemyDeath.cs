@@ -23,6 +23,18 @@ public class EnemyDeath : CharacterDeath
         }
     }
 
+    //private void OnEnable() {
+    //    if (canRespawn) {
+    //        EnemySpawnManager.Instance.OnRespawnEnemies += Respawn;
+    //    }
+    //}
+
+    private void OnDestroy() {
+        if (canRespawn) {
+            EnemySpawnManager.Instance.OnRespawnEnemies -= Respawn;
+        }
+    }
+
     public override void Die()
     {
         dead = true;

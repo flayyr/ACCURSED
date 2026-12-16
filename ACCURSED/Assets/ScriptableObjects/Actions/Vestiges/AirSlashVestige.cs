@@ -18,6 +18,6 @@ public class AirSlashVestige : VestigeSO
         Vector2 direction = playerRef.playerManager.GetMouseDirection();
 
         Projectile projectileInstance = Instantiate(projectileObj, position, Quaternion.identity);
-        projectileInstance.Initialize(moveSpeed, lifetime, direction, attackData, playerRef.playerStats, playerRef.hitFeedback);
+        projectileInstance.Initialize(moveSpeed, lifetime, direction, playerRef.playerData, playerRef.playerStats, playerRef.hitFeedback);
     }
 }

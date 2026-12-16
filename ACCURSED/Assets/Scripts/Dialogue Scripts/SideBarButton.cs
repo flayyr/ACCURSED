@@ -32,12 +32,7 @@ public class SideBarButton : MonoBehaviour
     {
         if (PersistentPlayer.playerDataInstance != null)
         {
-            PersistentPlayer.playerDataInstance.controlEnabled = true;
-        }
-
-        if (PersistentPlayer.controllerInstance != null)
-        {
-            PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
+            PersistentPlayer.playerDataInstance.SetControlEnabled( true);
         }
     }
 

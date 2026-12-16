@@ -12,7 +12,7 @@ public class NormalItemPickup : ItemPickup
 
     private bool addedNewObjectThisUpdate = false;
 
-    private PlayerController playerController;
+    private PlayerControllerNew playerController;
     private bool subscribedToPlayer;
 
     private void Start()
@@ -43,7 +43,7 @@ public class NormalItemPickup : ItemPickup
         if (PersistentPlayer.Instance == null)
             return;
 
-        playerController = PersistentPlayer.Instance.GetComponent<PlayerController>();
+        playerController = PersistentPlayer.Instance.GetComponent<PlayerControllerNew>();
 
         if (playerController == null)
             return;
