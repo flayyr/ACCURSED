@@ -1,3 +1,4 @@
+using SaintsField;
 using UnityEngine;
 
 public class SideBarButton : MonoBehaviour
@@ -13,13 +14,24 @@ public class SideBarButton : MonoBehaviour
     [SerializeField]
     private GameObject sideBar;
 
+    private void Start()
+    {
+        if(parent == null)
+        {
+            this.gameObject.SetActive(false);
+        }
+    }
+
     public void onClick()
     {
         //Debug.Log(sideBar.GetComponent<SideBar>().tempDialogue[sideBar.GetComponent<SideBar>().tempRefIndex]);
         //Debug.Log(sideBar.GetComponent<SideBar>().buttonClicked);
 
-        parent.GetComponent<SideBar>().tempDialogue = tempHolder;
+        if(buttonNum != -2)
+            parent.GetComponent<SideBar>().tempDialogue = tempHolder;
         sideBar.GetComponent<SideBar>().buttonClicked = buttonNum;
+
+        //sideBar.GetComponent<SideBar>().tempDialogue[sideBar.GetComponent<SideBar>().tempRefIndex] = tempHolder;
 
         unfreezePlayer();
 
@@ -32,13 +44,15 @@ public class SideBarButton : MonoBehaviour
     {
         if (PersistentPlayer.playerDataInstance != null)
         {
-            PersistentPlayer.playerDataInstance.SetControlEnabled( true);
+            PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         }
     }
 
     private void OnDisable()
     {
-        parent.GetComponent<SideBar>().tempDialogue = tempHolder;
+        if (buttonNum != -2)
+            parent.GetComponent<SideBar>().tempDialogue = tempHolder;
+        tempHolder = null;
     }
 
 }
