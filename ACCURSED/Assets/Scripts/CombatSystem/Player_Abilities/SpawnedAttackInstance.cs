@@ -4,13 +4,32 @@ public class SpawnedAttackInstance : MonoBehaviour
 {
     [SerializeField] HitBox[] hitBoxes;
     [SerializeField] Animator animator;
-    public void SetAttackData(CharacterData cData, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner)
+
+    float animationTimer = 0;
+
+    public void SetAttackData(CharacterData cData, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner, float duration, ActionSO overrideAction)
     {
         foreach (HitBox hitBox in hitBoxes)
         {
-            hitBox.SetAttackData(cData);
+            hitBox.SetAttackData(cData, overrideAction);
             hitBox.SetVFXSpawner(vfxSpawner);
             parentHurtbox.AddPersonalHitBox(hitBox.gameObject);
+        }
+
+        if(animator != null) {
+            if (duration <= 0) 
+                animator.SetBool("Finished", true);
+            else
+                animationTimer = duration;
+        }
+    }
+
+    private void Update() {
+        if(animationTimer>0) {
+            animationTimer -= Time.deltaTime;
+            if (animationTimer <= 0) {
+                animator.SetBool("Finished", true);
+            }
         }
     }
 

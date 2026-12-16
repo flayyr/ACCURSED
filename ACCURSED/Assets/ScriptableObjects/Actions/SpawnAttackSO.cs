@@ -9,6 +9,8 @@ public class SpawnAttackSO : ActionSO
     [SerializeField] protected Vector2 spawnOffset;
     [SerializeField] protected SpawnLocation spawnLocationType;
     [SerializeField] protected bool UpdateAnimationDirection = false;
+    [SerializeField] protected float animationDuration = 0f;
+    [SerializeField] protected ActionSO overrideAction;
 
     public enum SpawnLocation { SpriteRenderer, HitBox, PlayerPos}
 
@@ -54,7 +56,7 @@ public class SpawnAttackSO : ActionSO
 
             attackInstance.transform.position += (Vector3)spawnOffset;
 
-            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner);
+            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
         }
     }
 }

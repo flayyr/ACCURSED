@@ -230,7 +230,6 @@ public class ActionManager : MonoBehaviour
 
     #endregion
 
-    //need to rethink how knockback should work
     public void Launch(Vector2 moveInput, float launchForce, bool resetVel) {
         cMove.Knockback(moveInput, launchForce, resetVel);
     }

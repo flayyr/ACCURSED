@@ -152,9 +152,11 @@ public class CharacterData : MonoBehaviour
 
     List<BuffInstance> buffInstances = new List<BuffInstance>();
 
-    public void AddBuff(BuffData buffData) {
-        AddBuff(new BuffInstance(buffData, Time.time));
-        ResolveBuff(buffData, true);
+    public void AddBuff(BuffData[] buffDataList) {
+        foreach (BuffData buffData in buffDataList) {
+            AddBuff(new BuffInstance(buffData, Time.time));
+            ResolveBuff(buffData, true);
+        }
     }
 
     protected virtual void ResolveBuff(BuffData buffData, bool isApplying) {
