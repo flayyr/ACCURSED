@@ -23,7 +23,7 @@ public class AttackData
     public float attackWidth = 1;
 
     [Header("Buffs")]
-    public BuffData buffData;
+    public BuffData[] buffDataList;
 }
 
 [Serializable]

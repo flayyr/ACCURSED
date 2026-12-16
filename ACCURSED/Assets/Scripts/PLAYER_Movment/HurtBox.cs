@@ -127,12 +127,10 @@ public class HurtBox : MonoBehaviour
     }
 
     protected virtual void ReceiveBuff(HitBox hitBox) {
-        BuffData buffData = hitBox.GetBuffs(this);
-        if (buffData != null) {
-            if(cManager != null)
-                cManager.AddBuff(buffData);
+        BuffData[] buffDataList = hitBox.GetBuffs(this);
+        if (buffDataList != null) {
             if(cData != null)
-                cData.AddBuff(buffData);
+                cData.AddBuff(buffDataList);
         }
     }
 
