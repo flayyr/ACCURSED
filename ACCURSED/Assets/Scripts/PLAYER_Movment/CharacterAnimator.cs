@@ -42,6 +42,7 @@ public class CharacterAnimator : MonoBehaviour
     ActionSO currentAction;//set by CharacterManager when an action starts, used for VFX
 
     //anderson added stuff, marked for easy editing
+    /*
     [Serializable]
     public class AudioStuff
     {
@@ -49,6 +50,7 @@ public class CharacterAnimator : MonoBehaviour
         [SerializeField] private EventReference waterWalkSFX;
         [SerializeField] private EventReference foliageWalkSFX;
     }
+    */
     private EventInstance playerFootsteps;
 
     void Start()

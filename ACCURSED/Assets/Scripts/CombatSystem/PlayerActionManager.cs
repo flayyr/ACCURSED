@@ -5,14 +5,23 @@ using UnityEngine.SceneManagement;
 public class PlayerActionManager : ActionManager
 {
     [SerializeField] SpriteRenderer spriteRenderer;
+    [SerializeField] float timeBetweenIntensiveActions = 2f;
 
     PlayerData pData;
+
+    float intensiveActionTimer = 0f;
 
     protected override void Awake() {
         base.Awake();
         pData = GetComponent<PlayerData>();
 
         SceneManager.sceneLoaded += ResetSpriteOpacity;
+    }
+
+    protected override void Update() {
+        base.Update();
+        if (intensiveActionTimer > 0f)
+            intensiveActionTimer -= Time.deltaTime;
     }
 
     protected override void EndWind() {
@@ -26,6 +35,27 @@ public class PlayerActionManager : ActionManager
         }
         base.EndWind();
         cData.currentAction.actionSO.PlayerActionTrigger(ref pData.playerRef);
+    }
+
+    protected override void GetNextAction(ActionSO previousAction)
+    {
+        if (!cData.isIdle)
+            return;
+
+        do
+        {
+            cData.currentAction = actionQueuer.GetNextAction();
+        } while (cData.currentAction != null && cData.currentAction.actionSO.isIntensive && intensiveActionTimer > 0f);
+
+        if(cData.currentAction != null && cData.currentAction.actionSO.isIntensive)
+            intensiveActionTimer = timeBetweenIntensiveActions;
+
+        if (cData.currentAction != null)
+        {
+            if (previousAction != null)
+                cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
+            PerformAction();
+        }
     }
 
     public void SetSpriteOpacity(float opacity) {
