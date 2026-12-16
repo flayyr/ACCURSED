@@ -203,15 +203,19 @@ public class ActionManager : MonoBehaviour
     }
 
     protected virtual void UpdateStunTimer() {
-        if (stunCancelTimer > 0 && cData.actionState == ActionState.Stunned) {
-            stunCancelTimer -= Time.deltaTime;
-            if (stunCancelTimer <= 0) {
+        if (stunCancelTimer > 0) {
+            if (cData.actionState == ActionState.Stunned) {
+                stunCancelTimer -= Time.deltaTime;
+                if (stunCancelTimer <= 0) {
+                    stunCancelTimer = 0;
+                    cData.actionState = ActionState.StunnedCancellable;
+                }
+            } else {
                 stunCancelTimer = 0;
-                cData.actionState = ActionState.StunnedCancellable;
             }
         }
 
-        if (stunTimer > 0) {
+        if (stunTimer > 0 || (cData.actionState is ActionState.Stunned or ActionState.StunnedCancellable)) {
             stunTimer -= Time.deltaTime;
             if (stunTimer <= 0) {
                 stunTimer = 0;
