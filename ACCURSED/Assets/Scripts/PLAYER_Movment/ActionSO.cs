@@ -13,7 +13,7 @@ public class AttackData
     public float knockbackPower;
     public KnockBackDirectionType knockbackDirectionType = KnockBackDirectionType.FromAttackerPosition;
     public float stunDuration;
-    public float staggerAmount;
+    public float staggerAmount = 10;
     public float vitalityBuildUp = 1;
     public bool continuousAttack = false;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
