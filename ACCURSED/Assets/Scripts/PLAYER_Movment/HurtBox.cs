@@ -101,11 +101,6 @@ public class HurtBox : MonoBehaviour
             } else if (!invincible) {
                 InvincibleForSeconds(afterHurtInvincibleDuration);
                 // Use Hitbox info to affect me
-                if (cManager != null) {
-                    cManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
-                    cManager.Stagger(attackData.staggerAmount);
-                    cManager.Launch(direction, attackData.knockbackPower, true);
-                }
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
