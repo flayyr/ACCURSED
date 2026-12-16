@@ -233,7 +233,8 @@ public class CharacterManager : MonoBehaviour
 
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
-        stunCancelTimer = timeBeforeCancellable;
+
+        stunCancelTimer = stunTimer<timeBeforeCancellable? stunTimer : timeBeforeCancellable;
 
         if (stunCancelTimer <= 0)
         {

@@ -252,33 +252,133 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyActionKit
   actionRequests:
-  - action: {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
+  - action: {fileID: 11400000, guid: 745410957bd2c9e4da5746e3d208548a, type: 2}
     priority: 0
     requirements:
     - requirementType: 0
       comparison: 4
-      value: 4
+      value: 10
       actionValue: {fileID: 0}
     - requirementType: 3
       comparison: 2
       value: 3
       actionValue: {fileID: 0}
     lastPlayedTime: 0
-  - action: {fileID: 11400000, guid: a3a549e0b60829a4bbc7791b6429129d, type: 2}
-    priority: 1
+  - action: {fileID: 11400000, guid: 72f8d705adb97eb4994670d7b198c715, type: 2}
+    priority: 0
     requirements:
     - requirementType: 0
       comparison: 4
-      value: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 4
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 11400000, guid: 745410957bd2c9e4da5746e3d208548a, type: 2}
+    - requirementType: 3
+      comparison: 2
+      value: 3
+      actionValue: {fileID: 0}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: ccd20587d493d2042b32e02a719cc5a4, type: 2}
+    priority: 0
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 4
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 11400000, guid: 72f8d705adb97eb4994670d7b198c715, type: 2}
+    - requirementType: 3
+      comparison: 2
+      value: 3
+      actionValue: {fileID: 0}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: 6a09a1760064c304fbc9ed08b5f99e39, type: 2}
+    priority: 10
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
       actionValue: {fileID: 0}
     - requirementType: 3
       comparison: 2
-      value: 2
+      value: 5
+      actionValue: {fileID: 0}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    priority: 9
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 3
+      comparison: 2
+      value: 30
+      actionValue: {fileID: 0}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    priority: 20
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 3
+      comparison: 2
+      value: 30
       actionValue: {fileID: 0}
     - requirementType: 4
       comparison: 0
-      value: 0
-      actionValue: {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
+      value: 10
+      actionValue: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    priority: 20
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 3
+      comparison: 2
+      value: 30
+      actionValue: {fileID: 0}
+    - requirementType: 4
+      comparison: 0
+      value: 10
+      actionValue: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    priority: 20
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 10
+      actionValue: {fileID: 0}
+    - requirementType: 3
+      comparison: 2
+      value: 30
+      actionValue: {fileID: 0}
+    - requirementType: 4
+      comparison: 0
+      value: 10
+      actionValue: {fileID: 11400000, guid: 8f60b7bcc7615a144b076fb158bb8694, type: 2}
+    lastPlayedTime: 0
+  - action: {fileID: 11400000, guid: b742c98e7a2f3264487885adae58cdaa, type: 2}
+    priority: 30
+    requirements:
+    - requirementType: 0
+      comparison: 4
+      value: 6
+      actionValue: {fileID: 0}
+    - requirementType: 3
+      comparison: 2
+      value: 7
+      actionValue: {fileID: 0}
     lastPlayedTime: 0
 --- !u!114 &6068122820802876361
 MonoBehaviour:

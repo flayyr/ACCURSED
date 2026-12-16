@@ -183,7 +183,7 @@ public class ActionManager : MonoBehaviour
         //sets up the stun timers. stunCancel is used for dashing which lets player cancel out of a stun
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
-        stunCancelTimer = timeBeforeCancellable;
+        stunCancelTimer = Mathf.Min( stunDuration, timeBeforeCancellable);
 
         if (stunCancelTimer <= 0) {
             cData.actionState = ActionState.StunnedCancellable;
@@ -203,7 +203,7 @@ public class ActionManager : MonoBehaviour
     }
 
     protected virtual void UpdateStunTimer() {
-        if (stunCancelTimer > 0) {
+        if (stunCancelTimer > 0 && cData.actionState == ActionState.Stunned) {
             stunCancelTimer -= Time.deltaTime;
             if (stunCancelTimer <= 0) {
                 stunCancelTimer = 0;

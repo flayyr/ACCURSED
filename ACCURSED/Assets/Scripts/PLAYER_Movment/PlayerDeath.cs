@@ -74,6 +74,6 @@ public class PlayerDeath : CharacterDeath
 
         pData.SetControlEnabled(true);
 
-        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.None;
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 }
