@@ -3,7 +3,9 @@ using UnityEngine;
 public class SpawnedAttackInstance : MonoBehaviour
 {
     [SerializeField] HitBox[] hitBoxes;
+    [Header("Animation")]
     [SerializeField] Animator animator;
+    [SerializeField] int randomAnimationCount = 1;
 
     float animationTimer = 0;
 
@@ -21,6 +23,11 @@ public class SpawnedAttackInstance : MonoBehaviour
                 animator.SetBool("Finished", true);
             else
                 animationTimer = duration;
+
+            if (randomAnimationCount > 1) {
+                int randomIndex = Random.Range(0, randomAnimationCount);
+                animator.SetInteger("RandomIndex", randomIndex);
+            }
         }
     }
 
