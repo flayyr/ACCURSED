@@ -48,6 +48,7 @@ public class ActionSO : ScriptableObject
 {
     [SerializeField] public string actionName;
     [SerializeField] public string windAnimationState;//will need to rename this at some point, not done rn cus i dont want to reinput all the animation names just yet
+    [SerializeField] public bool isIntensive;
 
     [Header("Winding")]
     [SerializeField] public bool useWind;
