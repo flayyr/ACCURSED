@@ -22,7 +22,8 @@ public enum SettingsKeybindAction
     Interact,
     Menu,
     HUD,
-    Test // Such as this one!
+    Test, // Such as this one!
+    Movement
 }
 
 // This is if more keys are needed for the same action (such as ctl + LMB for Heavy Attack)

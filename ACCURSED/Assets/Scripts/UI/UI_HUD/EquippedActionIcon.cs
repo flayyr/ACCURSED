@@ -39,7 +39,7 @@ public class EquippedActionIcon : MonoBehaviour
             if (Input.GetKeyDown(cycleItemKey))
                 itemManager.CycleSelectedItem();
 
-            if (Input.GetKeyDown(useItemKey))
+            if (Input.GetKeyDown(useItemKey) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.UseItem))
                 itemManager.UseSelectedItem();
         }
     }
