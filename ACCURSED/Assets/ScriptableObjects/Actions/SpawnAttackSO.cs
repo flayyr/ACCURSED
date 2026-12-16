@@ -41,10 +41,10 @@ public class SpawnAttackSO : ActionSO
             switch (spawnLocationType)
             {
                 case SpawnLocation.SpriteRenderer:
-                    attackInstance.transform.position = characterRef.hitBox.transform.position;
+                    attackInstance.transform.position = characterRef.spriteRenderer.transform.position;
                     break;
                 case SpawnLocation.HitBox:
-                    attackInstance.transform.position = characterRef.spriteRenderer.transform.position;
+                    attackInstance.transform.position = characterRef.hitBox.transform.position;
                     break;
                 case SpawnLocation.PlayerPos:
                     attackInstance.transform.position = PersistentPlayer.Instance.transform.position;
