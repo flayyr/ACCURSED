@@ -35,6 +35,7 @@ public class EnemyActionManager : ActionManager
             InterruptCurrentAction();
 
             staggerTimer =enemyData.staggerDuration;
+            stunTimer = Mathf.Max(staggerTimer, stunTimer);
         }
     }
 }

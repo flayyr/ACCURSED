@@ -58,6 +58,8 @@ public class ActionQueuer : MonoBehaviour
             lastQueuedInstance.queueTime = Time.time;
             lastQueuedInstance.onFinish = onFinishFunc;
             lastQueuedInstance.onStart = onStartFunc;
+
+            OnActionQueued?.Invoke();
             return lastQueuedInstance;
         }
 
