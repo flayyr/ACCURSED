@@ -37,6 +37,8 @@ public class StartMenuManager : MonoBehaviour
     [SerializeField] private SettingsPrefabSpawner settingsSpawner;
     [SerializeField] private SettingsMenuNavigator settingsNavigator;
 
+    //[SerializeField] private SavesPrefabSpawner settingsSpawner;
+
     [Tooltip("Optional. Assign the first settings button/slider you want selected when the panel opens.")]
     public GameObject firstSettingsSelectedObject;
 
@@ -206,7 +208,8 @@ public class StartMenuManager : MonoBehaviour
 
             case StartMenuButton.ButtonType.Saves:
                 transitioning = true;
-                RoomTransitionManager.Instance.BeginTransition(saveName);
+                //RoomTransitionManager.Instance.BeginTransition(saveName);
+                //savesSpawner.OpenSettings();
                 break;
 
             case StartMenuButton.ButtonType.Settings:

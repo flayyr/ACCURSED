@@ -12,6 +12,7 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     public event Action InteractKeyPressed;
 
     Vector2 mousePosition;
+    bool keyboardWalkHeld;
 
     void Start() {
         RefrenceRetreival();
@@ -23,14 +24,16 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     }
 
     #region Movement
+    private void Update() {
+        if (pData != null && pData.controlEnabled)
+            pData.walkInput = keyboardWalkHeld || SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.Walk);
+    }
+
     public void OnMove(InputValue value) {
         pData.SetMoveInputDirection(pData.controlEnabled ? value.Get<Vector2>().normalized : Vector2.zero);
     }
     public void OnWalk(InputValue value) {
-        if (!pData.controlEnabled) return;
-
-        pData.walkInput = value.isPressed;
-        //playerManager.SetWalkInput(value.isPressed);
+        keyboardWalkHeld = value.isPressed;
     }
     public void OnSprint(InputValue value) {
         if (!pData.controlEnabled) return;
