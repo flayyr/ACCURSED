@@ -1134,12 +1134,19 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: 56e8a91d407e5964bbad23404926fe78, type: 3}
   - {fileID: 7108339969198208228, guid: e4b3be61f971cce42b4826f306677096, type: 3}
   vfxSpawner: {fileID: 7721115622144080065}
-  footstepVFXParent: {fileID: 0}
-  tileSurfaceDataBase: {fileID: 0}
-  defaultFootstepVFX: {fileID: 0}
+  footstepVFXParent: {fileID: 8182010627921431190}
+  tileSurfaceDataBase: {fileID: 11400000, guid: 414d50d81fc157741af491ff3249c37c, type: 2}
+  defaultFootstepVFX: {fileID: 2201612442613349527}
   surfaceLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
+  defaultFootstepSFX:
+    Guid:
+      Data1: -903588230
+      Data2: 1200763817
+      Data3: -963305572
+      Data4: -2120877292
+    Path: event:/Footsteps/Footsteps_wood
 --- !u!114 &5380446676196363662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6587,6 +6594,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
+--- !u!198 &2201612442613349527 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6169872488342088419, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
+  m_PrefabInstance: {fileID: 5409518648037054068}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6816037669370800815 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
