@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestRemembrance
   actionName: 
   windAnimationState: Execute
+  isIntensive: 0
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 0
@@ -27,9 +28,10 @@ MonoBehaviour:
     attackDamage: 300
     knockbackPower: 50
     knockbackDirectionType: 3
-    stunDuration: 3
-    staggerAmount: 0
+    stunDuration: 1.5
+    staggerAmount: 60
     vitalityBuildUp: 5
+    continuousAttack: 0
     parryLeniency: 0
     useAutoAim: 1
     stepAmount: 0
@@ -57,4 +59,4 @@ MonoBehaviour:
   overrideAction: {fileID: 0}
   abilityIcon: {fileID: 21300000, guid: f6c45bc645028634d8fe67f82251cd26, type: 3}
   invincibleDuration: 2
-  requiredCharge: 8
+  requiredCharge: 28
