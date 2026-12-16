@@ -15,6 +15,7 @@ public class AttackData
     public float stunDuration;
     public float staggerAmount;
     public float vitalityBuildUp = 1;
+    public bool continuousAttack = false;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
     [Header("Auto Aim")]
     public bool useAutoAim = true;
@@ -39,7 +40,7 @@ public class BuffData {
     public float amount;
     public float duration;
 }
-public enum BuffType { None, DefenseUp, StairsSlow, RimeflowerFreeze }
+public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze }
 public enum BuffTarget { Enemy, Player }
 
 [CreateAssetMenu(fileName = "ActionSO", menuName = "Actions/ActionSO")]

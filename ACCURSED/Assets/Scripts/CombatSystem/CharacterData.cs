@@ -161,10 +161,10 @@ public class CharacterData : MonoBehaviour
 
     protected virtual void ResolveBuff(BuffData buffData, bool isApplying) {
         switch (buffData.type) {
-            case BuffType.DefenseUp:
+            case BuffType.DefenseMultiplier:
                 characterRef.hurtBox.SetDefenseModifier(isApplying ? buffData.amount : 1);
                 break;
-            case BuffType.StairsSlow:
+            case BuffType.SpeedMultiplier:
                 characterRef.cMovementNew.SetSpeedMultiplier(isApplying ? buffData.amount : 1);
                 break;
             default:
