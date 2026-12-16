@@ -16,6 +16,7 @@ public struct CharacterReference
     public CharacterMovement cMovement;
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
+    public ActionManager cActionManager;
 }
 public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
 public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3 }
