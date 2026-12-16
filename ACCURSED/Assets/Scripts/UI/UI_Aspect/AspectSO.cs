@@ -16,6 +16,8 @@ public class AspectSO : InteractableItemSO
     {
         PersistentPlayer.Instance.gameObject.GetComponent<PlayerDeath>().SetRespawnAspect(this);
         PersistentPlayer.playerDataInstance.Reset();
+        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
+
         AspectController.Instance.OpenMenu(this);
         SavesManager.Instance.Save();
         ResetObjectsManager.Instance.ResetAll();
