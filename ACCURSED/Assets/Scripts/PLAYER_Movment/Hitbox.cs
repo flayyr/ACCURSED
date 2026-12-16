@@ -93,10 +93,13 @@ public class HitBox : MonoBehaviour
         if (pData != null) {
             pData.UpdateVitality(action.attackData.vitalityBuildUp);
             pData.UpdateRemembranceCharge(action.attackData.vitalityBuildUp);
+            //no idea why cActionManager isnt being set in SetAttackData, but this fixes it for now
+            cActionManager = pData.characterRef.cActionManager;
         }
 
-        if (cActionManager != null)
+        if (cActionManager != null) {
             cActionManager.ConnectAttack(hitLocation, victim);
+        }
 
         //for single instance attacks
         if (destroyOnHit) {
@@ -135,7 +138,8 @@ public class HitBox : MonoBehaviour
     public void SetAttackData(CharacterData cData, ActionSO overrideAction = null) { 
         action = overrideAction!=null? overrideAction : cData.currentAction.actionSO; 
         this.cData = cData;
-        if(cData.GetType() == typeof(PlayerData)) {
+        cActionManager = cData.characterRef.cActionManager;
+        if (cData.GetType() == typeof(PlayerData)) {
             pData = (PlayerData)cData;
         }
     }

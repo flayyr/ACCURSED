@@ -32,6 +32,8 @@ public class HurtBox : MonoBehaviour
     bool parrying = false;
     Coroutine parryCoroutine;
 
+    Coroutine invincibilityCoroutine;
+
     float defenseModifier = 1;
 
     void Start()
@@ -153,7 +155,10 @@ public class HurtBox : MonoBehaviour
 
     public void InvincibleForSeconds(float seconds)
     {
-        StartCoroutine(InvisibilityTime(seconds));
+        if (invincibilityCoroutine != null) {
+            StopCoroutine(invincibilityCoroutine);
+        }
+        invincibilityCoroutine = StartCoroutine(InvisibilityTime(seconds));
     }
 
     IEnumerator InvisibilityTime(float duration)

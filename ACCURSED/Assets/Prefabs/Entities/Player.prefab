@@ -252,7 +252,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   direction: {x: 1.69, y: -1.18, z: 0}
   PostAnimDirection: {x: 0, y: 0, z: 0}
-  playerStats: {fileID: 0}
   pData: {fileID: 5233884255321455180}
   parryStunDuration: 1
   destroyOnHit: 0
@@ -974,7 +973,8 @@ MonoBehaviour:
     Value: 
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
-  hurtBoxCollider: {fileID: 3973871376956798881}
+  colliders:
+  - {fileID: 3973871376956798881}
   reviveClip: {fileID: 7400000, guid: 212000f11171cc644bdee6d439c4f065, type: 2}
 --- !u!58 &4056418394226062369
 CircleCollider2D:
@@ -1225,6 +1225,7 @@ MonoBehaviour:
     cMovement: {fileID: 0}
     cMovementNew: {fileID: 5380446676196363662}
     cDeath: {fileID: 5539548039264058925}
+    cActionManager: {fileID: 5855842049535170656}
   maxHP: 2
   actionState: 0
   playerRef:
