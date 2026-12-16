@@ -50,9 +50,9 @@ internal class PriorityQueue<T> : IEnumerable<T> where T : ActionInstance {
             if (x == null) return -1;
             if (y == null) return 1;
 
-            int cmp = x.priority.CompareTo(y.priority);
+            int cmp = y.priority.CompareTo(x.priority);//higher prio first
             if (cmp == 0)
-                cmp = x.queueTime.CompareTo(y.queueTime);
+                cmp = x.queueTime.CompareTo(y.queueTime);//lower queue time first if prio is same
             if (cmp == 0)
                 cmp = x.GetHashCode().CompareTo(y.GetHashCode());
             return cmp;
