@@ -26,19 +26,17 @@ MonoBehaviour:
   attackData:
     attackDamage: 1
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
     useAutoAim: 0
     stepAmount: 0
-    attackLength: 3
+    attackLength: 7
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
@@ -56,6 +54,8 @@ MonoBehaviour:
   spawnOffset: {x: 0, y: 0}
   spawnLocationType: 1
   UpdateAnimationDirection: 0
-  nProjectiles: 5
-  projectileSpeed: 4
-  projectileLifeTime: 7
+  animationDuration: 0
+  overrideAction: {fileID: 0}
+  nProjectiles: 0
+  projectileSpeed: 6
+  projectileLifeTime: 30
