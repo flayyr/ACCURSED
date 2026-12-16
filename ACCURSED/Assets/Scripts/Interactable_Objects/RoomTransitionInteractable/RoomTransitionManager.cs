@@ -109,6 +109,9 @@ public class RoomTransitionManager : MonoBehaviour
 
     private IEnumerator TransitionRoutine(string sceneName, string spawnID, Transform playerToMove, Action afterSceneLoaded, Action afterFade = null, bool isDeath = true)
     {
+
+        AudioManager.instance.Cleanup();
+
         isTransitioning = true;
 
         activeFadeOverlay = Instantiate(fadeOverlayPrefab);
@@ -203,9 +206,13 @@ public class RoomTransitionManager : MonoBehaviour
             }
         }
 
+        //AudioManager.instance.Cleanup();
+
         Destroy(activeFadeOverlay.gameObject);
         activeFadeOverlay = null;
         isTransitioning = false;
+
+        AudioManager.instance.sceneMusic();
     }
 
     private Transform PreparePlayerForSceneLoad(Transform playerToMove)

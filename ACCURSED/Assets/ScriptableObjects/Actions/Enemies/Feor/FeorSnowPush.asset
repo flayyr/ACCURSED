@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FeorSnowPush
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: 
-  windAnimationState: FeorChargeStart
+  windAnimationState: FeorSnowPushStart
   useWind: 1
   windDuration: 2
   allowDirectionUpdate: 1
@@ -29,32 +29,14 @@ MonoBehaviour:
       weightedMode: 0
       inWeight: 0
       outWeight: 0
-    - serializedVersion: 3
-      time: 0.6952632
-      value: 0.06878662
-      inSlope: 0.05046293
-      outSlope: 0.05046293
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.10831554
-    - serializedVersion: 3
-      time: 1.9887425
-      value: 18.270468
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
     attackDamage: 1
-    knockbackPower: 0
-    knockbackDirectionType: 0
-    stunDuration: 0
+    knockbackPower: 50
+    knockbackDirectionType: 1
+    stunDuration: 1
     staggerAmount: 0
     vitalityBuildUp: 1
     parryLeniency: 0.5

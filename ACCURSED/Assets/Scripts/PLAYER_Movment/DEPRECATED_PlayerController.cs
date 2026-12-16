@@ -5,10 +5,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
-public enum PlayerControlState
-{
-    Normal, Disabled
-}
+//public enum PlayerControlState
+//{
+//    Normal, Disabled
+//}
 
 public class DEPRECATED_PlayerController : MonoBehaviour
 {

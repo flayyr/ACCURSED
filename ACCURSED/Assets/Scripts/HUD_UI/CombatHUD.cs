@@ -124,7 +124,7 @@ public class CombatHUD : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Tab) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.HUD))
         {
             Show();
         }

@@ -18,6 +18,8 @@ public enum SettingsControllerControl
 
 public class SettingsControllerBindingManager : MonoBehaviour
 {
+    private const string DefaultPlayerPrefsPrefix = "SettingsControllerBinding_";
+
     [Serializable]
     private class BindingIcon
     {
@@ -27,9 +29,10 @@ public class SettingsControllerBindingManager : MonoBehaviour
 
     [Header("Saving")]
     [SerializeField] private bool saveWithPlayerPrefs = true;
-    [SerializeField] private string playerPrefsPrefix = "SettingsControllerBinding_";
+    [SerializeField] private string playerPrefsPrefix = DefaultPlayerPrefsPrefix;
 
     [Header("Binding Icons")]
+    [Tooltip("Assign a sprite to each controller control. Rows follow their current binding; missing sprites use Default Icon.")]
     [SerializeField] private List<BindingIcon> icons = new List<BindingIcon>();
     [SerializeField] private Sprite defaultIcon;
 
@@ -41,9 +44,19 @@ public class SettingsControllerBindingManager : MonoBehaviour
 
     private readonly Dictionary<SettingsKeybindAction, SettingsControllerControl> bindings =
         new Dictionary<SettingsKeybindAction, SettingsControllerControl>();
+    private static readonly Dictionary<SettingsKeybindAction, SettingsControllerControl> runtimeBindings =
+        new Dictionary<SettingsKeybindAction, SettingsControllerControl>();
+    private static bool runtimeInitialized;
     private bool initialized;
 
     public event Action BindingsChanged;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRuntimeBindings()
+    {
+        runtimeBindings.Clear();
+        runtimeInitialized = false;
+    }
 
     private void Awake()
     {
@@ -85,6 +98,7 @@ public class SettingsControllerBindingManager : MonoBehaviour
         }
 
         bindings[action] = control;
+        CopyRuntimeBindings();
         SaveBinding(action);
         if (saveWithPlayerPrefs)
             PlayerPrefs.Save();
@@ -100,6 +114,7 @@ public class SettingsControllerBindingManager : MonoBehaviour
             SaveBinding(action);
         }
 
+        CopyRuntimeBindings();
         if (saveWithPlayerPrefs)
             PlayerPrefs.Save();
         BindingsChanged?.Invoke();
@@ -113,6 +128,33 @@ public class SettingsControllerBindingManager : MonoBehaviour
                 return icon.sprite;
         }
         return control == SettingsControllerControl.None ? null : defaultIcon;
+    }
+
+    public static ButtonControl GetRuntimeControl(SettingsKeybindAction action)
+    {
+        if (!runtimeInitialized)
+        {
+            foreach (SettingsKeybindAction entry in Enum.GetValues(typeof(SettingsKeybindAction)))
+                runtimeBindings[entry] = LoadSavedBinding(entry, DefaultPlayerPrefsPrefix);
+            runtimeInitialized = true;
+        }
+
+        if (!runtimeBindings.TryGetValue(action, out SettingsControllerControl control))
+            throw new ArgumentOutOfRangeException(nameof(action), action, "Unknown controller binding action.");
+
+        return GetControl(Gamepad.current, control);
+    }
+
+    public static bool WasPressed(SettingsKeybindAction action)
+    {
+        ButtonControl control = GetRuntimeControl(action);
+        return control != null && control.wasPressedThisFrame;
+    }
+
+    public static bool IsHeld(SettingsKeybindAction action)
+    {
+        ButtonControl control = GetRuntimeControl(action);
+        return control != null && control.isPressed;
     }
 
     public void ConfigureIconLayout(Image icon)
@@ -129,12 +171,12 @@ public class SettingsControllerBindingManager : MonoBehaviour
         switch (control)
         {
             case SettingsControllerControl.None: return "Unbound";
-            case SettingsControllerControl.ButtonSouth: return "South Button";
-            case SettingsControllerControl.ButtonEast: return "East Button";
-            case SettingsControllerControl.ButtonWest: return "West Button";
-            case SettingsControllerControl.ButtonNorth: return "North Button";
-            case SettingsControllerControl.LeftShoulder: return "Left Shoulder";
-            case SettingsControllerControl.RightShoulder: return "Right Shoulder";
+            case SettingsControllerControl.ButtonSouth: return "A";
+            case SettingsControllerControl.ButtonEast: return "B";
+            case SettingsControllerControl.ButtonWest: return "X";
+            case SettingsControllerControl.ButtonNorth: return "Y";
+            case SettingsControllerControl.LeftShoulder: return "Left Bumper";
+            case SettingsControllerControl.RightShoulder: return "Right Bumper";
             case SettingsControllerControl.LeftTrigger: return "Left Trigger";
             case SettingsControllerControl.RightTrigger: return "Right Trigger";
             case SettingsControllerControl.LeftStickPress: return "Left Stick Press";
@@ -145,14 +187,14 @@ public class SettingsControllerBindingManager : MonoBehaviour
             case SettingsControllerControl.DpadDown: return "D-pad Down";
             case SettingsControllerControl.DpadLeft: return "D-pad Left";
             case SettingsControllerControl.DpadRight: return "D-pad Right";
-            case SettingsControllerControl.LeftStickUp: return "Left Stick Up";
-            case SettingsControllerControl.LeftStickDown: return "Left Stick Down";
-            case SettingsControllerControl.LeftStickLeft: return "Left Stick Left";
-            case SettingsControllerControl.LeftStickRight: return "Left Stick Right";
-            case SettingsControllerControl.RightStickUp: return "Right Stick Up";
-            case SettingsControllerControl.RightStickDown: return "Right Stick Down";
-            case SettingsControllerControl.RightStickLeft: return "Right Stick Left";
-            case SettingsControllerControl.RightStickRight: return "Right Stick Right";
+            case SettingsControllerControl.LeftStickUp: return "Left Stick";
+            case SettingsControllerControl.LeftStickDown: return "Left Stick";
+            case SettingsControllerControl.LeftStickLeft: return "Left Stick";
+            case SettingsControllerControl.LeftStickRight: return "Left Stick";
+            case SettingsControllerControl.RightStickUp: return "Right Stick";
+            case SettingsControllerControl.RightStickDown: return "Right Stick";
+            case SettingsControllerControl.RightStickLeft: return "Right Stick";
+            case SettingsControllerControl.RightStickRight: return "Right Stick";
             default: throw new ArgumentOutOfRangeException(nameof(control), control, "Unknown controller control.");
         }
     }
@@ -200,19 +242,33 @@ public class SettingsControllerBindingManager : MonoBehaviour
 
         foreach (SettingsKeybindAction action in Enum.GetValues(typeof(SettingsKeybindAction)))
         {
-            SettingsControllerControl control = GetDefaultBinding(action);
-            string key = playerPrefsPrefix + action;
-            if (saveWithPlayerPrefs && PlayerPrefs.HasKey(key))
-            {
-                int saved = PlayerPrefs.GetInt(key);
-                if (Enum.IsDefined(typeof(SettingsControllerControl), saved))
-                    control = (SettingsControllerControl)saved;
-                else
-                    Debug.LogWarning(name + ": Invalid saved controller binding for " + action + ".", this);
-            }
-            bindings[action] = control;
+            bindings[action] = saveWithPlayerPrefs
+                ? LoadSavedBinding(action, playerPrefsPrefix)
+                : GetDefaultBinding(action);
         }
         initialized = true;
+        CopyRuntimeBindings();
+    }
+
+    private void CopyRuntimeBindings()
+    {
+        foreach (KeyValuePair<SettingsKeybindAction, SettingsControllerControl> binding in bindings)
+            runtimeBindings[binding.Key] = binding.Value;
+        runtimeInitialized = true;
+    }
+
+    private static SettingsControllerControl LoadSavedBinding(SettingsKeybindAction action, string prefix)
+    {
+        string key = prefix + action;
+        if (!PlayerPrefs.HasKey(key))
+            return GetDefaultBinding(action);
+
+        int saved = PlayerPrefs.GetInt(key);
+        if (Enum.IsDefined(typeof(SettingsControllerControl), saved))
+            return (SettingsControllerControl)saved;
+
+        Debug.LogWarning("Invalid saved controller binding for " + action + ".");
+        return GetDefaultBinding(action);
     }
 
     private void SaveBinding(SettingsKeybindAction action)
@@ -231,12 +287,16 @@ public class SettingsControllerBindingManager : MonoBehaviour
             case SettingsKeybindAction.MoveRight: return SettingsControllerControl.LeftStickRight;
             case SettingsKeybindAction.Dodge: return SettingsControllerControl.ButtonEast;
             case SettingsKeybindAction.Sprint: return SettingsControllerControl.LeftStickPress;
+            case SettingsKeybindAction.Walk: return SettingsControllerControl.DpadDown;
             case SettingsKeybindAction.Attack: return SettingsControllerControl.RightShoulder;
             case SettingsKeybindAction.Parry: return SettingsControllerControl.LeftShoulder;
-            case SettingsKeybindAction.Heal: return SettingsControllerControl.ButtonSouth;
+            case SettingsKeybindAction.Heal: return SettingsControllerControl.ButtonNorth;
+            case SettingsKeybindAction.UseItem: return SettingsControllerControl.ButtonWest;
             case SettingsKeybindAction.Remembrance: return SettingsControllerControl.RightTrigger;
             case SettingsKeybindAction.Vestige: return SettingsControllerControl.LeftTrigger;
-            case SettingsKeybindAction.Interact: return SettingsControllerControl.ButtonNorth;
+            case SettingsKeybindAction.Interact: return SettingsControllerControl.ButtonSouth;
+            case SettingsKeybindAction.Menu: return SettingsControllerControl.Start;
+            case SettingsKeybindAction.HUD: return SettingsControllerControl.DpadUp;
             default: return SettingsControllerControl.None;
         }
     }

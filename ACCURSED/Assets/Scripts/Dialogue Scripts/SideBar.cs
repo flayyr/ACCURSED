@@ -102,42 +102,58 @@ public class SideBar : MonoBehaviour
             }
             if (!dialogueOrShop[buttonClicked])
             {
-
-                //var source = refParent.GetComponent<DialogueSpawner>();
-                var source = refTextbox.GetComponent<Textbox>();
-                var sourceSpawner = refParent.GetComponent<DialogueSpawner>();
-
-                sourceSpawner.baseIndex = 0;
-                source.npcText.Clear();
-                //source.placeholder.Add(tempDialogue);
-
-                sourceSpawner.placeholder = new List<NPCDialogue>
-                {
-                    tempDialogue
-                };
-                /*
-                source.npcText = new List<NPCDialogue>
-                {
-                    tempDialogue
-                };
-                */
-
-                //source.GetComponent<Textbox>().stuff();
-
-                sourceSpawner.activeAndClear();
-                source.GetComponent<Textbox>().stuff();
-
-
-                this.gameObject.SetActive(false);
+                stuff();
             }
         }
 
         else if (buttonClicked == -2)
         {
+
             var source = refParent.GetComponent<DialogueSpawner>();
+            //source.placeholder = null;
+            if (PersistentPlayer.playerDataInstance != null)
+            {
+                PersistentPlayer.playerDataInstance.SetControlEnabled(true);
+            }
             //source.baseIndex++;
+
+            //source.placeholder = source.sidebarPlaceholder;
+            //source.sidebarPlaceholder.Clear();
+
             this.gameObject.SetActive(false);
         }
+    }
+
+    private void stuff()
+    {
+        //var source = refParent.GetComponent<DialogueSpawner>();
+        var source = refTextbox.GetComponent<Textbox>();
+        var sourceSpawner = refParent.GetComponent<DialogueSpawner>();
+
+        sourceSpawner.sidebarPlaceholder = sourceSpawner.placeholder;
+
+        sourceSpawner.baseIndex = 0;
+        source.npcText.Clear();
+        //source.placeholder.Add(tempDialogue);
+
+        sourceSpawner.placeholder = new List<NPCDialogue>
+            {
+                tempDialogue
+            };
+        /*
+        source.npcText = new List<NPCDialogue>
+        {
+            tempDialogue
+        };
+        */
+
+        //source.GetComponent<Textbox>().stuff();
+
+        sourceSpawner.activeAndClear();
+        source.GetComponent<Textbox>().stuff();
+
+
+        this.gameObject.SetActive(false);
     }
 
     private void OnDisable()
@@ -173,6 +189,8 @@ public class SideBar : MonoBehaviour
             //source.spawnText();
 
             temptempDialogue.Clear();
+
+            source.placeholder = source.sidebarPlaceholder;
 
             foreach (string option in buttonName)
             {
