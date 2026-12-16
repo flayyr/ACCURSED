@@ -120,6 +120,10 @@ public class SettingsControllerBindingRow : SettingsMenuSelectable
         if (bindingText != null)
             bindingText.text = listening ? "..." : SettingsControllerBindingManager.GetDisplayName(control);
         if (bindingIcon != null)
+        {
             manager.ConfigureIconLayout(bindingIcon);
+            bindingIcon.sprite = listening ? null : manager.GetIcon(control);
+            bindingIcon.enabled = bindingIcon.sprite != null;
+        }
     }
 }

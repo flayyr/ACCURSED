@@ -15,12 +15,12 @@ GameObject:
   - component: {fileID: 2307303166309493958}
   - component: {fileID: 8092288681416459019}
   - component: {fileID: 6535484220340442889}
-  - component: {fileID: 30401290943720589}
   - component: {fileID: 7797530002693693161}
   - component: {fileID: 1189218277467973793}
   - component: {fileID: 2533781288435608434}
   - component: {fileID: 6068122820802876361}
   - component: {fileID: 5639728848930292416}
+  - component: {fileID: 30468286803923876}
   m_Layer: 19
   m_Name: RefactoredEnemyBase
   m_TagString: Enemy
@@ -180,22 +180,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &30401290943720589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 570480073606449248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50d91821001ab9c408f662e36e6f69ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ActionManager
-  attackRotator: {fileID: 7715220257884344908}
-  targetHurtboxLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!114 &7797530002693693161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -448,7 +432,7 @@ MonoBehaviour:
     cMovement: {fileID: 0}
     cMovementNew: {fileID: 1189218277467973793}
     cDeath: {fileID: 8092288681416459019}
-    cActionManager: {fileID: 30401290943720589}
+    cActionManager: {fileID: 0}
   maxHP: 2000
   actionState: 0
   staggerBaseMax: 20
@@ -456,6 +440,23 @@ MonoBehaviour:
   staggerRecovery: 3
   staggerRecoveryDelay: 1
   staggerDecay: 2
+  staggerDuration: 0.5
+--- !u!114 &30468286803923876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570480073606449248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44a446b4f0cf1cf4190492cc95f1a53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyActionManager
+  attackRotator: {fileID: 7715220257884344908}
+  targetHurtboxLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &594256019564726694
 GameObject:
   m_ObjectHideFlags: 0

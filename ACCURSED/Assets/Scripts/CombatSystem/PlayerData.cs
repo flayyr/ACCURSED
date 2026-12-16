@@ -126,6 +126,8 @@ public class PlayerData : CharacterData
         OnVitalityUpdate?.Invoke();
         OnRemembranceChargeUpdate?.Invoke();
 
+        currentVitalityFreeze = 0;
+
         actionState = ActionState.Idle;
     }
 

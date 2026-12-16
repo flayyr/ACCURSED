@@ -26,26 +26,19 @@ public class CharacterAnimatorNew : MonoBehaviour
     [LayoutStart(".Foot Steps", ELayout.FoldoutBox)]
     [Tooltip("All footstep particles created are pooled under this")]
     [SerializeField] Transform footstepVFXParent;
-    [Tooltip("Maps tiles to footstep VFX")]
+    [Tooltip("Maps tiles to footstep VFX and SFX")]
     [SerializeField] TileSurfaceDataBaseSO tileSurfaceDataBase;
     [Tooltip("Played when no prefab surface or mapped tile is under the feet")]
     [SerializeField] ParticleSystem defaultFootstepVFX;
-    [Tooltip("Layers holding ground colliders (SurfaceData prefabs + walkable tilemaps). Must not include the player's own colliders")]
+    [Tooltip("Layers holding ground colliders (SurfaceData prefabs + walkable tilemaps). Colliders that aren't a surface are ignored")]
     [SerializeField] LayerMask surfaceLayers;
     [Tooltip("Dictionary holding the references to the particle system instances (prefab-instance) for quick finding")]
     [SerializeField] readonly Dictionary<ParticleSystem, ParticleSystem> footstepVFXPool = new Dictionary<ParticleSystem, ParticleSystem>();
 
-    //anderson added on stuff, marked for easy editing
-    /*
-    [Serializable]
-    public class AudioStuff
-    {
-        [SerializeField] private EventReference tallGrassWalkSFX;
-        [SerializeField] private EventReference waterWalkSFX;
-        [SerializeField] private EventReference foliageWalkSFX;
-    }
-    private EventInstance playerFootsteps;
-    */
+    [Tooltip("FMOD event played when the ground under the feet has no footstep SFX of its own. Must be a one-shot event (no loop region)")]
+    [SerializeField] EventReference defaultFootstepSFX;
+    // Footstep events already stepped on. Their audio is kept in memory until this character is destroyed
+    private readonly Dictionary<FMOD.GUID, EventDescription> loadedFootstepSFX = new Dictionary<FMOD.GUID, EventDescription>();
 
     Animator anim;
     ActionSO currentAction;//set by CharacterManager when an action starts, used for VFX
@@ -160,55 +153,99 @@ public class CharacterAnimatorNew : MonoBehaviour
 
     #endregion
 
-    #region Foot Step VFX
+    #region Foot Steps
     /// <summary>
     /// Called from animator
-    /// plays a shot of the footstep particles (changes depending on the ground we are on)
+    /// plays a shot of the footstep particles and sound (changes depending on the ground we are on)
     /// </summary>
     public void Footstep() {
-        ParticleSystem prefab = FindFootstepVFX(transform.position); // pivot is at the feet
-        if (prefab == null) return;
+        FindFootstepEffects(transform.position, out ParticleSystem vfxPrefab, out EventReference sfx); // pivot is at the feet
 
+        if (vfxPrefab != null) PlayFootstepVFX(vfxPrefab);
+        if (!sfx.IsNull) PlayFootstepSFX(sfx);
+    }
+
+    // Prefab surfaces are checked first, then tiles, then the defaults.
+    // VFX and SFX are filled in separately, so a surface missing one of them takes it from the ground below.
+    private void FindFootstepEffects(Vector2 footPos, out ParticleSystem vfx, out EventReference sfx) {
+        vfx = null;
+        sfx = default;
+
+        // Sorted lowest z first, so the top surface wins. Goes through every hit because
+        // the character's own colliders can be at the feet too
+        Collider2D[] hits = Physics2D.OverlapPointAll(footPos, surfaceLayers);
+
+        foreach (Collider2D hit in hits) {
+            SurfaceData surface = hit.GetComponentInParent<SurfaceData>();
+            if (surface == null) continue;
+
+            if (vfx == null) vfx = surface.FootstepVFX;
+            if (sfx.IsNull) sfx = surface.FootstepSFX;
+        }
+
+        if (tileSurfaceDataBase != null) {
+            foreach (Collider2D hit in hits) {
+                if (!hit.TryGetComponent(out Tilemap tilemap)) continue;
+
+                Vector3Int cell = tilemap.WorldToCell(footPos);
+                cell.z = 0; // ignore the tilemap's z offset
+                if (!tileSurfaceDataBase.TryGetSurface(tilemap.GetTile(cell), out TileSurfaceDataBaseSO.SurfaceEntry tileSurface)) continue;
+
+                if (vfx == null) vfx = tileSurface.footstepVFX;
+                if (sfx.IsNull) sfx = tileSurface.footstepSFX;
+            }
+        }
+
+        if (vfx == null) vfx = defaultFootstepVFX;
+        if (sfx.IsNull) sfx = defaultFootstepSFX;
+    }
+
+    private void PlayFootstepVFX(ParticleSystem prefab) {
         ParticleSystem vfx = GetPooledFootstepVFX(prefab);
         vfx.transform.position = transform.position;
 
         // StopEmitting keeps the last step's particles alive (world space), Play restarts the burst
         vfx.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         vfx.Play(true);
-        //anderson added stuff
-        /*
-        if (vfx.isPlaying)
-        {
-            PLAYBACK_STATE playbackState;
-            playerFootsteps.getPlaybackState(out playbackState);
-            if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
-            {
-                playerFootsteps.start();
-            }
-        }
-        else
-        {
-            playerFootsteps.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-        */
     }
 
-    // OverlapPoint returns the lowest-z collider on surfaceLayers, so the top surface wins (prefab or tilemap)
-    private ParticleSystem FindFootstepVFX(Vector2 footPos) {
-        Collider2D ground = Physics2D.OverlapPoint(footPos, surfaceLayers);
-        if (ground == null) return defaultFootstepVFX;
+    // FMOD terms: an EventReference is the ID picked in the inspector, an EventDescription is the loaded event
+    // (like a prefab), and an EventInstance is one playing copy of it (like an instantiated prefab).
+    private void PlayFootstepSFX(EventReference sfx) {
+        if (!loadedFootstepSFX.TryGetValue(sfx.Guid, out EventDescription description)) {
+            try {
+                description = RuntimeManager.GetEventDescription(sfx);
+            } catch (EventNotFoundException) {
+                Debug.LogWarning($"Footstep event {sfx} was not found. Is its bank built and loaded?", this);
+                return;
+            }
 
-        SurfaceData surface = ground.GetComponentInParent<SurfaceData>();
-        if (surface != null && surface.FootstepVFX != null) return surface.FootstepVFX;
+            // First step on this surface: keep the audio in memory. Otherwise FMOD unloads it
+            // each time the last instance ends, and has to load it from disk again on the next step
+            description.loadSampleData();
+            loadedFootstepSFX[sfx.Guid] = description;
 
-        if (tileSurfaceDataBase != null && ground.TryGetComponent(out Tilemap tilemap)) {
-            Vector3Int cell = tilemap.WorldToCell(footPos);
-            cell.z = 0; // ignore the tilemap's z offset
-            if (tileSurfaceDataBase.TryGetFootstepVFX(tilemap.GetTile(cell), out ParticleSystem tileVFX))
-                return tileVFX;
+            if (!IsOneShot(description))
+                Debug.LogWarning($"Footstep event {sfx} loops, so it won't be played. Delete its loop region in FMOD Studio and rebuild the banks", this);
         }
 
-        return defaultFootstepVFX;
+        // A looping event would never end, and every step would add another one on top
+        if (!IsOneShot(description)) return;
+
+        // Creates an instance, starts it, and releases it. FMOD frees a released instance only once it finishes playing
+        RuntimeManager.PlayOneShot(sfx, transform.position);
+    }
+
+    private static bool IsOneShot(EventDescription description) {
+        description.isOneshot(out bool oneShot);
+        return oneShot;
+    }
+
+    // Balances the loadSampleData calls. FMOD counts them, so other characters using the same sounds are unaffected
+    private void OnDestroy() {
+        foreach (EventDescription description in loadedFootstepSFX.Values)
+            if (description.isValid()) description.unloadSampleData();
+        loadedFootstepSFX.Clear();
     }
 
     // One instance per VFX prefab, created the first time that surface is stepped on, then reused
