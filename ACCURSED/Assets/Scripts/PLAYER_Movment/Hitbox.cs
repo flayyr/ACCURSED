@@ -135,10 +135,8 @@ public class HitBox : MonoBehaviour
             Gizmos.DrawWireSphere(transform.position, c_cc.radius);
     }
 
-    public void SetAttackData(CharacterData cData, ActionSO overrideAction = null) {
-        if (cData.currentAction == null)
-            Debug.Break();
-        action = overrideAction!=null? overrideAction : cData.currentAction.actionSO;
+    public void SetAttackData(CharacterData cData, ActionSO attackAction, ActionSO overrideAction = null) {
+        action = overrideAction!=null? overrideAction : attackAction;
         this.cData = cData;
         cActionManager = cData.characterRef.cActionManager;
         if (cData.GetType() == typeof(PlayerData)) {
