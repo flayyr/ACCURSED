@@ -25,8 +25,17 @@ public class AudioManager : MonoBehaviour
 
         eventInstances = new List<EventInstance>();
         eventEmitters = new List<StudioEventEmitter>();
+
+        sceneMusic();
+
     }
 
+    private void Start()
+    {
+
+    }
+
+    
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -40,6 +49,8 @@ public class AudioManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //Debug.Log("Loaded scene: " + scene.name);
+        /*
+        UnityEngine.Debug.Log("running");
         Cleanup();
 
         if (SceneManager.GetActiveScene().name == "StartMenu")
@@ -54,11 +65,27 @@ public class AudioManager : MonoBehaviour
         {
             InitializeAmbience(FMODEvents.instance.vitaAmbience);
         }
+        */
+
+        Cleanup();
+        sceneMusic();
     }
+    
 
-    private void Start()
+    public void sceneMusic()
     {
-
+        if (SceneManager.GetActiveScene().name == "StartMenu")
+        {
+            InitializeAmbience(FMODEvents.instance.startMenuMusic);
+        }
+        if (SceneManager.GetActiveScene().name == "AltarInterior")
+        {
+            InitializeAmbience(FMODEvents.instance.altarAmbience);
+        }
+        if (SceneManager.GetActiveScene().name == "Vita" || SceneManager.GetActiveScene().name == "VitaCliff" || SceneManager.GetActiveScene().name == "VitaSouth")
+        {
+            InitializeAmbience(FMODEvents.instance.vitaAmbience);
+        }
     }
 
     private void InitializeAmbience(EventReference ambienceEventReference)
@@ -79,18 +106,33 @@ public class AudioManager : MonoBehaviour
         return eventinstance;
     }
 
-    private void Cleanup()
+    public void Cleanup()
     {
+        //UnityEngine.Debug.Log("cleaning");
         foreach(EventInstance eventInstance in eventInstances)
         {
             eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            //eventInstance.release();
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+
+        UnityEngine.Debug.Log("dead");
+        /*
+        foreach (EventInstance eventInstance in eventInstances)
+        {
+            //eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             eventInstance.release();
         }
+        */
     }
 
     private void OnDestroy()
     {
-        Cleanup();
+        //Cleanup();
+        //UnityEngine.Debug.Log("dead");
     }
 
 }

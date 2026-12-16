@@ -10,54 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d0af707d8eb21b4db8b0bb335318f77, type: 3}
-  m_Name: FeorCharge
+  m_Name: IceTrailDebuff
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: 
-  windAnimationState: FeorChargeStart
-  useWind: 1
-  windDuration: 2
-  allowDirectionUpdate: 1
+  windAnimationState: 
+  useWind: 0
+  windDuration: 0
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.6952632
-      value: 0.06878662
-      inSlope: 0.05046293
-      outSlope: 0.05046293
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.10831554
-    - serializedVersion: 3
-      time: 1.9887425
-      value: 18.270468
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
+    m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
-    attackDamage: 1
+    attackDamage: 0
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
     parryLeniency: 0.5
-    useAutoAim: 0
+    useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
@@ -66,6 +40,15 @@ MonoBehaviour:
       target: 0
       amount: 0
       duration: 0
+    buffDataList:
+    - type: 2
+      target: 1
+      amount: 0.5
+      duration: 2
+    - type: 3
+      target: 1
+      amount: 10
+      duration: -1
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

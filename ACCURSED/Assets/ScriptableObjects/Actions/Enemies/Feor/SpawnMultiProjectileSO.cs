@@ -55,13 +55,13 @@ public class SpawnMultiProjectileSO : SpawnAttackSO
 
         attackInstance.transform.position += (Vector3)spawnOffset;
 
-        attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner);
+        attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
 
 
 
         Projectile projectile = attackInstance.GetComponent<Projectile>();
         if (projectile != null) {
-            projectile.Initialize(projectileSpeed, projectileLifeTime, direction, characterRef.cData, null, null);
+            projectile.Initialize(projectileSpeed, projectileLifeTime, direction, characterRef.cData, overrideAction);
         }
     }
 }

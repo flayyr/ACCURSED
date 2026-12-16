@@ -1,5 +1,4 @@
-using MoreMountains.Feedbacks;
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class HitBox : MonoBehaviour
@@ -8,7 +7,6 @@ public class HitBox : MonoBehaviour
     [SerializeField] private Vector3 direction;
     [SerializeField] public Vector3 PostAnimDirection;
     [Header("Player Reference")]
-    [SerializeField] private PlayerStatistics playerStats;
     [SerializeField] private PlayerData pData;
     [Header("Parried")]
     [SerializeField] private float parryStunDuration = 1f;
@@ -25,11 +23,11 @@ public class HitBox : MonoBehaviour
     CharacterManager cManager;
 
     ActionManager cActionManager;
-    [SerializeField]CharacterData cData;
+    CharacterData cData;
 
     [Header("Start Attack")]
     [SerializeField] ActionSO startingAttack;
-    AttackData attackData;
+    //AttackData attackData;
     ActionSO action;
 
     private void Start()
@@ -46,7 +44,7 @@ public class HitBox : MonoBehaviour
 
         if(startingAttack != null) {
             action = startingAttack;
-            attackData = startingAttack.attackData;
+            //attackData = startingAttack.attackData;
         }
     }
 
@@ -63,7 +61,7 @@ public class HitBox : MonoBehaviour
             return Vector3.zero;
         }
 
-        switch(attackData.knockbackDirectionType) {
+        switch(action.attackData.knockbackDirectionType) {
             case KnockBackDirectionType.FromAttackerPosition:
                 return (targetTransform.position - cData.transform.position).normalized;
             case KnockBackDirectionType.FromAttackOrigin:
@@ -77,28 +75,31 @@ public class HitBox : MonoBehaviour
         }
     }
 
-    public BuffData GetBuffs(HurtBox hurtbox) {
-        if (attackData.buffData.type == BuffType.None) return null;
-        if (hurtbox.buffHurtboxType != attackData.buffData.target) return null;
-        return attackData.buffData;
+    public BuffData[] GetBuffs(HurtBox hurtbox) {
+        List<BuffData> buffList = new List<BuffData>();
+        foreach (BuffData buff in action.attackData.buffDataList) {
+            if (buff.type != BuffType.None && hurtbox.buffHurtboxType == buff.target) {
+                buffList.Add(buff);
+            }
+        }
+
+        return buffList.ToArray();
     }
 
     //called by HurtBox when this hitbox lands, hitPoint is where it hit, victim is the character that got hit
     public void Hit(HurtBox hurtbox ,Vector3 hitLocation, GameObject victim)
     {
-        //should probably put these in an inhereted child class for player hitbox instead
-        if (playerStats != null)
-        {
-            playerStats.UpdateVitality(attackData.vitalityBuildUp);
-            playerStats.UpdateRemembranceCharge(attackData.vitalityBuildUp);
-        }
+        //should probably put these in an inherited child class for player hitbox instead
         if (pData != null) {
-            pData.UpdateVitality(attackData.vitalityBuildUp);
-            pData.UpdateRemembranceCharge(attackData.vitalityBuildUp);
+            pData.UpdateVitality(action.attackData.vitalityBuildUp);
+            pData.UpdateRemembranceCharge(action.attackData.vitalityBuildUp);
+            //no idea why cActionManager isnt being set in SetAttackData, but this fixes it for now
+            cActionManager = pData.characterRef.cActionManager;
         }
 
-        if (cActionManager != null)
+        if (cActionManager != null) {
             cActionManager.ConnectAttack(hitLocation, victim);
+        }
 
         //for single instance attacks
         if (destroyOnHit) {
@@ -134,15 +135,18 @@ public class HitBox : MonoBehaviour
             Gizmos.DrawWireSphere(transform.position, c_cc.radius);
     }
 
-    public void SetAttackData(CharacterData cData) { 
-        attackData = cData.currentAction.actionSO.attackData; 
+    public void SetAttackData(CharacterData cData, ActionSO overrideAction = null) { 
+        action = overrideAction!=null? overrideAction : cData.currentAction.actionSO; 
         this.cData = cData;
+        cActionManager = cData.characterRef.cActionManager;
+        if (cData.GetType() == typeof(PlayerData)) {
+            pData = (PlayerData)cData;
+        }
     }
 
 
     public void SetAction(ActionSO action) { this.action = action; }
-    public AttackData GetAttackData() { return attackData; }
-    public ActionSO GetAction() { return cData.currentAction.actionSO; }
-    public void SetPlayerStats(PlayerStatistics playerStats) { this.playerStats = playerStats; }
+    public AttackData GetAttackData() { return action.attackData; }
+    public ActionSO GetAction() { return action; }
     public void SetVFXSpawner(VFXSpawner vfxSpawner) { this.vfxSpawner = vfxSpawner; }
 }

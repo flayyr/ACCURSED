@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99237d98059217d418bfade0b9376ee0, type: 3}
-  m_Name: ExecuteNew
+  m_Name: Execute
   m_EditorClassIdentifier: Assembly-CSharp::TestRemembrance
-  actionName: Test Rememberance
+  actionName: 
   windAnimationState: Execute
   useWind: 0
   windDuration: 0
@@ -25,7 +25,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 300
-    knockbackPower: 20
+    knockbackPower: 50
+    knockbackDirectionType: 3
     stunDuration: 3
     staggerAmount: 0
     vitalityBuildUp: 5
@@ -34,20 +35,26 @@ MonoBehaviour:
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
-  attackHitFeedback: {fileID: 0}
+  attackHitFeedback: {fileID: 348020824145329058, guid: 1cf75b25de58820409ba0b8231931f35, type: 3}
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   spawnAfterWind: 0
   attackPrefab: {fileID: 9169527648726313364, guid: 7334878985f12634288030d53bc581cd, type: 3}
   spawnOffset: {x: 0, y: 0}
   spawnLocationType: 0
   UpdateAnimationDirection: 1
+  animationDuration: 0
+  overrideAction: {fileID: 0}
   abilityIcon: {fileID: 21300000, guid: f6c45bc645028634d8fe67f82251cd26, type: 3}
   invincibleDuration: 2
   requiredCharge: 8

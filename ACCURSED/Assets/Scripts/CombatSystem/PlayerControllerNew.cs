@@ -80,25 +80,23 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
         if (!pData.controlEnabled) return;
 
         if (value.isPressed)
-            actionKit.UseHeal();
+            actionKit.UseHeal(null);
     }
 
     public void OnVestige(InputValue value) {
         //if (state is not PlayerControlState.Normal) return;
         if (!pData.controlEnabled) return;
 
-        UpdateAimingDirection();
         if (value.isPressed)
-            actionKit.CueVestige();
+            actionKit.CueVestige(UpdateAimingDirection);
     }
 
     public void OnRememberance(InputValue value) {
         //if (state is not PlayerControlState.Normal) return;
         if (!pData.controlEnabled) return;
 
-        UpdateAimingDirection();
         if (value.isPressed)
-            actionKit.CueRemembrance();
+            actionKit.CueRemembrance(UpdateAimingDirection);
     }
 
     #endregion

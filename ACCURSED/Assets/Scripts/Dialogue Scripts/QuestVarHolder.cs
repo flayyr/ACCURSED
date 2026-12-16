@@ -166,12 +166,14 @@ public class QuestVarHolder : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.U))
         {
-            questBools["NPC_incel_talkedToAnsele"] = true;
+            //questBools["NPC_incel_talkedToAnsele"] = true;
+            questBools["boss_RECKONERdefeat"] = true;
             //assignValuesPostUpdate();
             updateSaveState();
         }
         if (Input.GetKeyDown(KeyCode.I))
-            Debug.Log(questBools["NPC_incel_talkedToAnsele"]);
+            Debug.Log(questBools["NPC_rimelight_takenEye"]);
+        //Debug.Log(questBools["NPC_incel_talkedToAnsele"]);
         //questBools["boss_COTSdefeat"] = true;
         if (Input.GetKeyDown(KeyCode.O))
         {

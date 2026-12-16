@@ -32,6 +32,8 @@ public class HurtBox : MonoBehaviour
     bool parrying = false;
     Coroutine parryCoroutine;
 
+    Coroutine invincibilityCoroutine;
+
     float defenseModifier = 1;
 
     void Start()
@@ -99,11 +101,6 @@ public class HurtBox : MonoBehaviour
             } else if (!invincible) {
                 InvincibleForSeconds(afterHurtInvincibleDuration);
                 // Use Hitbox info to affect me
-                if (cManager != null) {
-                    cManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
-                    cManager.Stagger(attackData.staggerAmount);
-                    cManager.Launch(direction, attackData.knockbackPower, true);
-                }
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
@@ -127,12 +124,10 @@ public class HurtBox : MonoBehaviour
     }
 
     protected virtual void ReceiveBuff(HitBox hitBox) {
-        BuffData buffData = hitBox.GetBuffs(this);
-        if (buffData != null) {
-            if(cManager != null)
-                cManager.AddBuff(buffData);
+        BuffData[] buffDataList = hitBox.GetBuffs(this);
+        if (buffDataList != null) {
             if(cData != null)
-                cData.AddBuff(buffData);
+                cData.AddBuff(buffDataList);
         }
     }
 
@@ -155,7 +150,10 @@ public class HurtBox : MonoBehaviour
 
     public void InvincibleForSeconds(float seconds)
     {
-        StartCoroutine(InvisibilityTime(seconds));
+        if (invincibilityCoroutine != null) {
+            StopCoroutine(invincibilityCoroutine);
+        }
+        invincibilityCoroutine = StartCoroutine(InvisibilityTime(seconds));
     }
 
     IEnumerator InvisibilityTime(float duration)
