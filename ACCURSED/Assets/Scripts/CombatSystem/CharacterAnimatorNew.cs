@@ -30,7 +30,7 @@ public class CharacterAnimatorNew : MonoBehaviour
     [SerializeField] TileSurfaceDataBaseSO tileSurfaceDataBase;
     [Tooltip("Played when no prefab surface or mapped tile is under the feet")]
     [SerializeField] ParticleSystem defaultFootstepVFX;
-    [Tooltip("Layers holding ground colliders (SurfaceData prefabs + walkable tilemaps). Colliders that aren't a surface are ignored")]
+    [Tooltip("Layers holding SurfaceData prefab colliders. Tiles are read directly from the tilemaps and don't need colliders")]
     [SerializeField] LayerMask surfaceLayers;
     [Tooltip("Dictionary holding the references to the particle system instances (prefab-instance) for quick finding")]
     [SerializeField] readonly Dictionary<ParticleSystem, ParticleSystem> footstepVFXPool = new Dictionary<ParticleSystem, ParticleSystem>();
@@ -167,8 +167,9 @@ public class CharacterAnimatorNew : MonoBehaviour
         if (!sfx.IsNull) PlayFootstepSFX(sfx);
     }
 
-    // Prefab surfaces are checked first, then tiles, then the defaults.
-    // VFX and SFX are filled in separately, so a surface missing one of them takes it from the ground below.
+    // On a prefab surface, only prefab effects are used. Otherwise tiles are checked, then the defaults.
+    // VFX and SFX are filled in separately, so a tile missing one of them takes it from the tile below
+    // (same for overlapping prefabs, which only fill in from each other).
     private void FindFootstepEffects(Vector2 footPos, out ParticleSystem vfx, out EventReference sfx) {
         vfx = null;
         sfx = default;
@@ -177,17 +178,26 @@ public class CharacterAnimatorNew : MonoBehaviour
         // the character's own colliders can be at the feet too
         Collider2D[] hits = Physics2D.OverlapPointAll(footPos, surfaceLayers);
 
+        bool onPrefab = false;
         foreach (Collider2D hit in hits) {
             SurfaceData surface = hit.GetComponentInParent<SurfaceData>();
             if (surface == null) continue;
 
+            onPrefab = true;
             if (vfx == null) vfx = surface.FootstepVFX;
             if (sfx.IsNull) sfx = surface.FootstepSFX;
         }
 
+        // A prefab surface fully overrides the tiles and defaults, even if it has no VFX or SFX of its own
+        if (onPrefab) return;
+
         if (tileSurfaceDataBase != null) {
-            foreach (Collider2D hit in hits) {
-                if (!hit.TryGetComponent(out Tilemap tilemap)) continue;
+            // Read straight from every tilemap in the scene, top-most drawn first (no tilemap colliders needed).
+            // Tiles that aren't in the database (patches, decoration...) are skipped, so the ground below them is used
+            foreach (Tilemap tilemap in FootstepTilemaps.Get()) {
+                if (vfx != null && !sfx.IsNull) break; // both found
+                if (tilemap == null || !tilemap.isActiveAndEnabled) continue;
+                if (!tilemap.TryGetComponent(out TilemapRenderer tilemapRenderer) || !tilemapRenderer.enabled) continue; // collider-only/hidden tilemaps
 
                 Vector3Int cell = tilemap.WorldToCell(footPos);
                 cell.z = 0; // ignore the tilemap's z offset
