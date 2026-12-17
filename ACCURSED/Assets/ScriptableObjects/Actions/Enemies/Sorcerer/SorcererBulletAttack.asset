@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: 
   windAnimationState: Attack1Wind
+  isIntensive: 0
   useWind: 1
   windDuration: 0.6
   allowDirectionUpdate: 0
@@ -26,25 +27,39 @@ MonoBehaviour:
   attackData:
     attackDamage: 1
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 1
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
+  SFX:
+  - Guid:
+      Data1: 630921642
+      Data2: 1340583799
+      Data3: -280917858
+      Data4: -866510179
+    Path: event:/Footsteps/SFX/Demo_shatter
+  attackConnectSFX:
+    Guid:
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT
   spawnAfterWind: 1
   attackPrefab: {fileID: 1669622592779770018, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
   spawnOffset: {x: 0, y: 0}
   spawnLocationType: 1
   UpdateAnimationDirection: 0
+  animationDuration: 0
+  overrideAction: {fileID: 0}

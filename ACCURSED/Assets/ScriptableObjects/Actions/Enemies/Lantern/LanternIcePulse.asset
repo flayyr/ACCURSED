@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: Ice Pulse
   windAnimationState: Attack1Wind
+  isIntensive: 0
   useWind: 1
   windDuration: 1
   allowDirectionUpdate: 0
@@ -30,16 +31,12 @@ MonoBehaviour:
     stunDuration: 1
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.766
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 1
-      target: 0
-      amount: 2
-      duration: 2
     buffDataList:
     - type: 1
       target: 0
@@ -49,14 +46,20 @@ MonoBehaviour:
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
-  SFX: []
+  SFX:
+  - Guid:
+      Data1: 630921642
+      Data2: 1340583799
+      Data3: -280917858
+      Data4: -866510179
+    Path: event:/Footsteps/SFX/Demo_shatter
   attackConnectSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT
   spawnAfterWind: 1
   attackPrefab: {fileID: 1669622592779770018, guid: a747ca56520395240b4b557335202b04, type: 3}
   spawnOffset: {x: 0, y: 0}

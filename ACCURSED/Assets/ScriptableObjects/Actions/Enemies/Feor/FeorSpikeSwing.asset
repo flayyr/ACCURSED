@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnMultiAttackInLineSO
   actionName: 
   windAnimationState: FeorSummonSpikes
+  isIntensive: 0
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 1
@@ -41,14 +42,20 @@ MonoBehaviour:
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 0}
-  SFX: []
+  SFX:
+  - Guid:
+      Data1: -2020581525
+      Data2: 1078881306
+      Data3: -286759549
+      Data4: -774851774
+    Path: event:/Footsteps/SFX/Demo_smallSummon
   attackConnectSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT
   spawnAfterWind: 0
   attackPrefab: {fileID: 7401319977580494411, guid: 781dcb99fba64d4408ca2f4d3a6b5027, type: 3}
   spawnOffset: {x: 0, y: 0}
