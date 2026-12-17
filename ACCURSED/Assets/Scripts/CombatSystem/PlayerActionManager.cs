@@ -8,12 +8,14 @@ public class PlayerActionManager : ActionManager
     [SerializeField] float timeBetweenIntensiveActions = 2f;
 
     PlayerData pData;
+    PlayerControllerNew pController;
 
     float intensiveActionTimer = 0f;
 
     protected override void Awake() {
         base.Awake();
         pData = GetComponent<PlayerData>();
+        pController = GetComponent<PlayerControllerNew>();
 
         SceneManager.sceneLoaded += ResetSpriteOpacity;
     }
@@ -56,6 +58,11 @@ public class PlayerActionManager : ActionManager
                 cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
             PerformAction();
         }
+    }
+
+    protected override void DirectionUpdate() {
+        pController.UpdateAimingDirection(true);
+        base.DirectionUpdate();
     }
 
     public void SetSpriteOpacity(float opacity) {
