@@ -129,8 +129,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 6816037669370800815}
+  m_Children: []
   m_Father: {fileID: 5149484057824081471}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1001952451919942112
@@ -1137,17 +1136,17 @@ MonoBehaviour:
   vfxSpawner: {fileID: 7721115622144080065}
   footstepVFXParent: {fileID: 8182010627921431190}
   tileSurfaceDataBase: {fileID: 11400000, guid: 414d50d81fc157741af491ff3249c37c, type: 2}
-  defaultFootstepVFX: {fileID: 2201612442613349527}
+  defaultFootstepVFX: {fileID: 0}
   surfaceLayers:
     serializedVersion: 2
     m_Bits: 4294967295
   defaultFootstepSFX:
     Guid:
-      Data1: -903588230
-      Data2: 1200763817
-      Data3: -963305572
-      Data4: -2120877292
-    Path: event:/Footsteps/Footsteps_wood
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!114 &5380446676196363662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1270,7 +1269,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 65536
   spriteRenderer: {fileID: 8983585331856704828}
-  timeBetweenIntensiveActions: 2
+  timeBetweenIntensiveActions: 1
 --- !u!1 &4302151455216106951
 GameObject:
   m_ObjectHideFlags: 0
@@ -6539,70 +6538,3 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!1001 &5409518648037054068
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8182010627921431190}
-    m_Modifications:
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.8586273
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.391037
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5359675166530214986, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-      propertyPath: m_Name
-      value: DefaultStepParticle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
---- !u!198 &2201612442613349527 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 6169872488342088419, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-  m_PrefabInstance: {fileID: 5409518648037054068}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &6816037669370800815 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1550670562150235355, guid: 390673116db8cd344a3e3e2a79bf31af, type: 3}
-  m_PrefabInstance: {fileID: 5409518648037054068}
-  m_PrefabAsset: {fileID: 0}
