@@ -7,6 +7,7 @@ public class PlayerData : CharacterData
     public event Action OnHealChargeUpdate;
     public event Action OnVitalityUpdate;
     public event Action OnRemembranceChargeUpdate;
+    public event Action<BuffType> OnDebuffApplied;
 
     public bool controlEnabled { get; private set; } = true;
 
@@ -80,6 +81,8 @@ public class PlayerData : CharacterData
         totalVitalityFreeze = freezeAmount;
         currentVitalityFreeze = freezeAmount;
         UpdateVitality(0);
+        if (freezeAmount > 0)
+            OnDebuffApplied?.Invoke(BuffType.RimeflowerFreeze);
     }
 
     public float UpdateVitality(float vitalityChange) {
