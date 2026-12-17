@@ -31,9 +31,9 @@ public class HurtBox : MonoBehaviour
     bool parrying = false;
     Coroutine parryCoroutine;
 
-    Coroutine invincibilityCoroutine;
-
     float defenseModifier = 1;
+
+    float invincibleTimer = 0;
 
     void Start()
     {
@@ -46,6 +46,15 @@ public class HurtBox : MonoBehaviour
     private void OnEnable()
     {
         invincible = false;
+    }
+
+    private void Update() {
+        if (invincible) {
+            invincibleTimer -= Time.deltaTime;
+            if (invincibleTimer < 0) {
+                invincible = false;
+            }
+        }
     }
 
     private void OnTriggerStay2D(Collider2D collision) {
@@ -161,17 +170,11 @@ public class HurtBox : MonoBehaviour
 
     public void InvincibleForSeconds(float seconds)
     {
-        if (invincibilityCoroutine != null) {
-            StopCoroutine(invincibilityCoroutine);
-        }
-        invincibilityCoroutine = StartCoroutine(InvisibilityTime(seconds));
-    }
+        if (seconds <= 0)
+            return;
 
-    IEnumerator InvisibilityTime(float duration)
-    {
         invincible = true;
-        yield return new WaitForSeconds(duration);
-        invincible = false;
+        invincibleTimer = Mathf.Max(seconds, invincibleTimer);
     }
 
     IEnumerator ParryTimer(float duration)

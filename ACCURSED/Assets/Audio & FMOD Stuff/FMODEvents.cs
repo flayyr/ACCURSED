@@ -55,11 +55,18 @@ public class FMODEvents : MonoBehaviour
 
     private void Awake()
     {
-        if(instance != null)
+        if(instance == null)
         {
-            Debug.LogError("more than one FMOD events instance in scene");
+            instance = this;
         }
-        instance = this;
+        else
+        {
+            //Debug.LogError("more than one FMOD events instance in scene");
+            Destroy(gameObject);
+        }
+
+        DontDestroyOnLoad(gameObject);
+
     }
 
 }
