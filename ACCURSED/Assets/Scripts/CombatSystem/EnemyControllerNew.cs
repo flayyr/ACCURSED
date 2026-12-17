@@ -32,7 +32,10 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
     [LayoutStart("Pursuit Ranges", ELayout.FoldoutBox)]
     [SerializeField] protected float detectionRadius;
     [SerializeField] protected float attackRange;
-    [SerializeField] protected float stopRange = 2;
+    [Tooltip("stops at min range while chasing the player")]
+    [SerializeField] protected float stopRangeMin = 2;
+    [Tooltip("starts chasing again after player leaves max range")]
+    [SerializeField] protected float stopRangeMax = 4;
     [SerializeField] protected float loseSightRadius;
     #endregion
 
@@ -151,6 +154,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
     #region Pursuing
     float restTimer = 0;
+    bool stopped = false;
 
     protected virtual void PursuingUpdate() {
         if (playerTransform == null) return;
@@ -167,6 +171,8 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
         if (distToPlayer <= attackRange) {
             // In range: face the player, hold position, and start a combo if idle.
+            float stopRange = stopped? stopRangeMax : stopRangeMin;
+
             if (distToPlayer > stopRange) {
                 cData.SetMoveInputDirection(toPlayer);
             } else {
