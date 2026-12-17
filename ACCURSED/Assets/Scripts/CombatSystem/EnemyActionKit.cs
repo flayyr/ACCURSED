@@ -1,5 +1,6 @@
-using System;
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
 [Serializable]
 class EnemyActionRequest {
@@ -7,6 +8,7 @@ class EnemyActionRequest {
 
     public ActionSO action;
     public int priority;
+    public int randomPickWeight = 1;
     public float restTimeAfterPlay;
     public ActionRequirement[] requirements;
 
@@ -72,14 +74,37 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
     //called by enemyController. Goes through every actionRequest and queues the one with the highest priority that meets its requirements
     public void TryQueueAction() {
         int highestPrio = -1;
-        EnemyActionRequest requestToQueue = null;
+        List<EnemyActionRequest> priorityRequestList = new List<EnemyActionRequest>();
+        int totalWeight = 0;
 
         foreach (EnemyActionRequest request in actionRequests) {
-            if (request.priority > highestPrio && ResolveRequest(request)) {
-                highestPrio = request.priority;
-                requestToQueue = request;
+            if (ResolveRequest(request)) {
+                if (request.priority > highestPrio) {
+                    highestPrio = request.priority;
+                    priorityRequestList.Clear();
+                    priorityRequestList.Add(request);
+                    totalWeight = request.randomPickWeight;
+                } else if (request.priority == highestPrio) {
+                    priorityRequestList.Add(request);
+                    totalWeight += request.randomPickWeight;
+                }
             }
         }
+
+        if(priorityRequestList.Count == 0) 
+            return;
+
+        EnemyActionRequest requestToQueue = null;
+        int randomPick = UnityEngine.Random.Range(0, totalWeight);
+        int currWeight = 0;
+        for (int i=0; i<priorityRequestList.Count; i++) {
+            currWeight += priorityRequestList[i].randomPickWeight;
+            if (randomPick < currWeight) {
+                requestToQueue = priorityRequestList[i];
+                break;
+            }
+        }
+
 
         if (requestToQueue != null) {
             actionQueuer.QueueAction(
