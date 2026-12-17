@@ -54,6 +54,34 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     private bool isListeningForBinding;
     private int bindingStartFrame;
+    private SettingsGamePageDisplay gamePage;
+
+    public event Action SceneTransitionRequested;
+
+    private SettingsGamePageDisplay GamePage
+    {
+        get
+        {
+            if (gamePage == null)
+                gamePage = GetComponentInChildren<SettingsGamePageDisplay>(true);
+            return gamePage;
+        }
+    }
+
+    public bool GameConfirmationBlocksInput
+    {
+        get { return GamePage != null && GamePage.BlocksMenuInput; }
+    }
+
+    public bool CancelGameConfirmation()
+    {
+        return GamePage != null && GamePage.CancelConfirmation();
+    }
+
+    public void CloseForSceneTransition()
+    {
+        SceneTransitionRequested?.Invoke();
+    }
 
     public bool IsListeningForBinding
     {
@@ -91,6 +119,29 @@ public class SettingsMenuNavigator : MonoBehaviour
         }
     }
 
+    public bool ReturnFromControllerBindings()
+    {
+        if (isListeningForBinding || isAdjustingSlider || tabs.Count == 0)
+            return false;
+
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            SettingsTabButton tab = tabs[i];
+            if (tab == null || tab.tabPanel == null || !tab.tabPanel.activeInHierarchy)
+                continue;
+
+            SettingsControllerBindingPageDisplay page =
+                tab.tabPanel.GetComponentInChildren<SettingsControllerBindingPageDisplay>(true);
+            if (page == null || !page.IsShowingBindings)
+                continue;
+
+            if (selectedTabIndex != i)
+                SelectTab(i, false);
+            return page.ReturnToControllerDisplay();
+        }
+        return false;
+    }
+
     private void Start()
     {
         RegisterAllSelectables();
@@ -105,6 +156,9 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     private void Update()
     {
+        if (GameConfirmationBlocksInput)
+            return;
+
         if (isListeningForBinding)
         {
             if (activeControllerBindingRow != null)
@@ -544,7 +598,7 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     public void SelectTab(int index, bool showTab)
     {
-        if (tabs.Count == 0)
+        if (GameConfirmationBlocksInput || tabs.Count == 0)
             return;
 
         if (index < 0)
@@ -640,7 +694,7 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     public void SelectOptionByMouse(SettingsMenuSelectable option)
     {
-        if (isListeningForBinding)
+        if (isListeningForBinding || GameConfirmationBlocksInput)
             return;
 
         RefreshCurrentOptions();

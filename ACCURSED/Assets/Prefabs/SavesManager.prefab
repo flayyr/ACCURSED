@@ -34,6 +34,7 @@ Transform:
   - {fileID: 9213543786288932361}
   - {fileID: 3076097247333557186}
   - {fileID: 956064123237248604}
+  - {fileID: 7997259056377487549}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2652279069169310878
@@ -223,25 +224,25 @@ MonoBehaviour:
     Path: event:/Footsteps/SFX/Demo_attack_wood
   <attackTempEnemyHitSFX>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT
   <enemyTempMissSFX>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 737784531
+      Data2: 1275152210
+      Data3: -673718862
+      Data4: -1418634104
+    Path: event:/Footsteps/SFX/Demo_attack
   <enemyTempHitSFX>k__BackingField:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT
   <tallGrassWalkSFX>k__BackingField:
     Guid:
       Data1: 2145208848
@@ -430,3 +431,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58b6357478f7f774c91932e0fcb4dcc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ESave::Esper.ESave.SaveStorage
+--- !u!1001 &8797390454176001825
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2239335932896235020}
+    m_Modifications:
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -92.88327
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 118.936554
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7483411924724502961, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+      propertyPath: m_Name
+      value: ItemManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+--- !u!4 &7997259056377487549 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1507972210931093404, guid: 0460cd859fdf22a41b5ca9ef96832b1c, type: 3}
+  m_PrefabInstance: {fileID: 8797390454176001825}
+  m_PrefabAsset: {fileID: 0}

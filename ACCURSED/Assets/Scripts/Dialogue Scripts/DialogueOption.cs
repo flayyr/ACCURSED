@@ -42,9 +42,45 @@ public class DialogueOption : MonoBehaviour
     {
         inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         self = GetComponent<TextMeshProUGUI>();
+
+        dontUseStuff();
+
         //inven = GetComponent<PlayerInventory>();
         //tempHolder = textBox.GetComponent<Textbox>().refSpawner.GetComponent<DialogueSpawner>().baseText;
         //holderIndex = textBox.GetComponent<Textbox>().refSpawner.GetComponent<DialogueSpawner>().baseIndex;
+    }
+
+    void dontUseStuff()
+    {
+        if (branchedText.itemCheckID != "")
+        {
+            if (inven.HasItem(branchedText.itemCheckID))
+            {
+                dontUse = false;
+            }
+            else if (!inven.HasItem(branchedText.itemCheckID))
+            {
+                //gameObject.GetComponent<TextMeshProUGUI>().color = new Color32(128, 128, 128, 255);
+                //GetComponent<TextMeshProUGUI>().color = new Color32(128, 128, 128, 255);
+                //self.GetComponentInChildren<TextMeshProUGUI>().color = Color.white;
+                dontUse = true;
+            }
+            else
+            {
+                dontUse = false;
+            }
+
+        }
+
+        if (branchedText.moneyTake > CurrencyManager.Balance)
+        {
+            dontUse = true;
+        }
+
+        if (dontUse)
+        {
+            GetComponentInChildren<TextMeshProUGUI>().color = new Color32(128, 128, 128, 255);
+        }
     }
 
     private IEnumerator load()
@@ -60,6 +96,7 @@ public class DialogueOption : MonoBehaviour
         //branchedText
         //};
 
+        /*
         if (branchedText.itemCheckID != "")
         {
             if (inven.HasItem(branchedText.itemCheckID))
@@ -79,12 +116,21 @@ public class DialogueOption : MonoBehaviour
             }
 
         }
+
+        if(branchedText.moneyTake > CurrencyManager.Balance)
+        {
+            dontUse = true;
+        }
+        */
+
+
         if (!dontUse)
         {
             textbox.npcText = new List<NPCDialogue>
-        {
+            {
             branchedText
-        };
+            };
+            
 
             //spawner.baseIndex = 0;
             textbox.index = 0;

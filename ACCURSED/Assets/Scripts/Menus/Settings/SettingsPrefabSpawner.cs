@@ -42,6 +42,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
     [SerializeField] private string playerTag = "Player";
 
     private GameObject settingsInstance;
+    private GameObject settingsCanvasObject;
     private SettingsMenuNavigator settingsNavigator;
     private bool isOpen;
 
@@ -103,16 +104,28 @@ public class SettingsPrefabSpawner : MonoBehaviour
         }
             
 
-        bool escapePressed = closeWithEscape && Input.GetKeyDown(KeyCode.Escape);
+        bool escapeKeyPressed = Input.GetKeyDown(KeyCode.Escape);
+        bool escapePressed = closeWithEscape && escapeKeyPressed;
         bool gamepadCancelPressed =
             Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
+
+        if (settingsNavigator != null && settingsNavigator.GameConfirmationBlocksInput)
+        {
+            if (escapeKeyPressed || gamepadCancelPressed)
+                settingsNavigator.CancelGameConfirmation();
+            return;
+        }
 
         if (settingsNavigator != null && (settingsNavigator.IsListeningForControllerBinding ||
             settingsNavigator.ControllerBindingHandledThisFrame))
             return;
 
         if (!escapePressed && !gamepadCancelPressed)
+        {
+            if (escapeKeyPressed && settingsNavigator != null)
+                settingsNavigator.ReturnFromControllerBindings();
             return;
+        }
 
         if (settingsNavigator != null)
         {
@@ -130,6 +143,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
             // Escape remains available as a keybind while listening.
             if (escapePressed && settingsNavigator.IsListeningForBinding)
+                return;
+
+            if (settingsNavigator.ReturnFromControllerBindings())
                 return;
         }
 
@@ -247,8 +263,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
             if (destroyOnClose)
             {
-                Destroy(settingsInstance);
+                Destroy(settingsCanvasObject);
                 settingsInstance = null;
+                settingsCanvasObject = null;
                 settingsNavigator = null;
             }
         }
@@ -320,7 +337,32 @@ public class SettingsPrefabSpawner : MonoBehaviour
     {
         if (settingsInstance == null)
         {
-            settingsInstance = Instantiate(settingsPrefab, targetCanvas.transform, false);
+            settingsCanvasObject = new GameObject(settingsPrefab.name + " Canvas",
+                typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+
+            Canvas overlayCanvas = settingsCanvasObject.GetComponent<Canvas>();
+            overlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            overlayCanvas.sortingOrder = short.MaxValue;
+            overlayCanvas.targetDisplay = targetCanvas.targetDisplay;
+            overlayCanvas.pixelPerfect = targetCanvas.pixelPerfect;
+
+            CanvasScaler sourceScaler = targetCanvas.GetComponent<CanvasScaler>();
+            if (sourceScaler != null)
+            {
+                CanvasScaler overlayScaler = settingsCanvasObject.GetComponent<CanvasScaler>();
+                overlayScaler.uiScaleMode = sourceScaler.uiScaleMode;
+                overlayScaler.referencePixelsPerUnit = sourceScaler.referencePixelsPerUnit;
+                overlayScaler.scaleFactor = sourceScaler.scaleFactor;
+                overlayScaler.referenceResolution = sourceScaler.referenceResolution;
+                overlayScaler.screenMatchMode = sourceScaler.screenMatchMode;
+                overlayScaler.matchWidthOrHeight = sourceScaler.matchWidthOrHeight;
+                overlayScaler.physicalUnit = sourceScaler.physicalUnit;
+                overlayScaler.fallbackScreenDPI = sourceScaler.fallbackScreenDPI;
+                overlayScaler.defaultSpriteDPI = sourceScaler.defaultSpriteDPI;
+                overlayScaler.dynamicPixelsPerUnit = sourceScaler.dynamicPixelsPerUnit;
+            }
+
+            settingsInstance = Instantiate(settingsPrefab, settingsCanvasObject.transform, false);
 
             // Remove "(Clone)" from its runtime name if desired.
             settingsInstance.name = settingsPrefab.name;
@@ -339,7 +381,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
             settingsNavigator = settingsInstance.GetComponentInChildren<SettingsMenuNavigator>(true);
 
-            if (settingsNavigator == null)
+            if (settingsNavigator != null)
+                settingsNavigator.SceneTransitionRequested += CloseSettings;
+            else
                 Debug.LogWarning( "No SettingsMenuNavigator was found inside " + settingsInstance.name, settingsInstance);
         }
     }

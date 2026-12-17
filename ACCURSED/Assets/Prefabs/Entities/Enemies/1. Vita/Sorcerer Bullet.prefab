@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 573803884868679398}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.05000019, y: -1.5099998, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -47,7 +47,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   direction: {x: 0, y: 0, z: 0}
   PostAnimDirection: {x: 0, y: 0, z: 0}
-  playerStats: {fileID: 0}
   pData: {fileID: 0}
   parryStunDuration: 1
   destroyOnHit: 1
@@ -88,7 +87,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.017662525, y: 0.014572144}
+  m_Offset: {x: 0.017662525, y: 1.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -98,7 +97,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.32881546, y: 0.3791542}
+  m_Size: {x: 0.32881546, y: 0.35}
   m_EdgeRadius: 0
 --- !u!1 &2004135811570035753
 GameObject:
@@ -129,7 +128,7 @@ Transform:
   m_GameObject: {fileID: 2004135811570035753}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalPosition: {x: 0.05, y: 0.49, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -282,7 +281,7 @@ Transform:
   m_GameObject: {fileID: 5177519098490322476}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.42, y: 5.58, z: 0}
+  m_LocalPosition: {x: -5.31, y: 5.81, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -327,6 +326,7 @@ MonoBehaviour:
   hitBoxes:
   - {fileID: 546858702875240161}
   animator: {fileID: 0}
+  randomAnimationCount: 1
 --- !u!114 &4425459729475424444
 MonoBehaviour:
   m_ObjectHideFlags: 0

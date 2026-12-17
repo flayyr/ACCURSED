@@ -659,7 +659,7 @@ PrefabInstance:
       objectReference: {fileID: -4273065608348575149, guid: 645b880805bb64f6397cc21cb631ad58, type: 3}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[0].action
@@ -668,26 +668,66 @@ PrefabInstance:
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[1].action
       value: 
-      objectReference: {fileID: 11400000, guid: 384cd74aa6d87e04b90a7e693466853f, type: 2}
+      objectReference: {fileID: 11400000, guid: e5227209bba01af49b354955ea5c07ab, type: 2}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].action
       value: 
+      objectReference: {fileID: 11400000, guid: 384cd74aa6d87e04b90a7e693466853f, type: 2}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].action
+      value: 
       objectReference: {fileID: 11400000, guid: 6cf4b72f3591a07408d54cc7da8db357, type: 2}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].priority
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].priority
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].priority
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[0].restTimeAfterPlay
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].restTimeAfterPlay
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[2].restTimeAfterPlay
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].restTimeAfterPlay
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[0].requirements.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[1].requirements.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[0].requirements.Array.data[0].value
-      value: 8
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[0].requirements.Array.data[1].value
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[1].requirements.Array.data[0].value
@@ -695,7 +735,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[1].requirements.Array.data[1].value
-      value: 3
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[2].value
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[0].value
@@ -703,27 +747,87 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[1].value
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.data[0].value
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.data[1].value
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[0].requirements.Array.data[0].comparison
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[0].requirements.Array.data[1].comparison
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[0].comparison
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[1].comparison
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[2].comparison
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[0].comparison
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[1].comparison
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.data[0].comparison
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.data[1].comparison
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[1].actionValue
+      value: 
+      objectReference: {fileID: 11400000, guid: e5227209bba01af49b354955ea5c07ab, type: 2}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[2].actionValue
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[2].actionValue
       value: 
       objectReference: {fileID: 11400000, guid: 793835ccc3192bd49be1d56261042e61, type: 2}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
-      propertyPath: actionRequests.Array.data[2].requirements.Array.data[1].requirementType
+      propertyPath: actionRequests.Array.data[0].requirements.Array.data[1].requirementType
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[1].requirementType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[1].requirements.Array.data[2].requirementType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[2].requirements.Array.data[1].requirementType
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: actionRequests.Array.data[2].requirements.Array.data[2].requirementType
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2533781288435608434, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: actionRequests.Array.data[3].requirements.Array.data[1].requirementType
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2786824456744134078, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: m_LocalPosition.x

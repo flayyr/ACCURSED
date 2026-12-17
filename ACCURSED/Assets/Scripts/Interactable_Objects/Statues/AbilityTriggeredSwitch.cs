@@ -28,6 +28,8 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
 
     [SerializeField] private Animator animator;
 
+    [SerializeField] private GameObject activationVFXPrefab;
+
     [Header("Animator State Names")]
     [SerializeField] private string inactiveIdleAnimation = "InactiveIdle";
     [SerializeField] private string activationAnimation = "Activate";
@@ -87,8 +89,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
 
     private void OnDestroy()
     {
-        if (playerAbilities != null)
-            playerAbilities.OnHealUsed -= OnPlayerHeal;
+        PersistentPlayer.playerDataInstance.playerRef.playerActionKit.OnHealUsed -= OnPlayerHeal;
     }
 
     // =========================================================
@@ -257,6 +258,9 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
     
     private void PlayActivation()
     {
+        if(activationVFXPrefab != null)
+            Instantiate(activationVFXPrefab).transform.position = transform.position;
+
         if (animator == null)
             return;
 

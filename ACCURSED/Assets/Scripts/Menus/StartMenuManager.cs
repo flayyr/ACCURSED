@@ -36,8 +36,7 @@ public class StartMenuManager : MonoBehaviour
 
     [SerializeField] private SettingsPrefabSpawner settingsSpawner;
     [SerializeField] private SettingsMenuNavigator settingsNavigator;
-
-    //[SerializeField] private SavesPrefabSpawner settingsSpawner;
+    [SerializeField] private SavesPrefabSpawner savesSpawner;
 
     [Tooltip("Optional. Assign the first settings button/slider you want selected when the panel opens.")]
     public GameObject firstSettingsSelectedObject;
@@ -70,6 +69,9 @@ public class StartMenuManager : MonoBehaviour
 
         if (settingsSpawner == null)
             settingsSpawner = FindFirstObjectByType<SettingsPrefabSpawner>();
+
+        if (savesSpawner == null)
+            savesSpawner = FindFirstObjectByType<SavesPrefabSpawner>();
 
         if (settingsNavigator == null && settingsPanel != null)
             settingsNavigator = settingsPanel.GetComponentInChildren<SettingsMenuNavigator>(true);
@@ -191,10 +193,11 @@ public class StartMenuManager : MonoBehaviour
         if (button == null)
             return;
 
-        if (settingsOpen)
+        if (settingsOpen || inputBlockedBySettings)
             return;
 
-        if(transitioning)
+        RoomTransitionManager transitionManager = RoomTransitionManager.Instance;
+        if (transitioning || (transitionManager != null && transitionManager.IsTransitioning))
             return;
 
         switch (button.buttonType)
@@ -207,9 +210,10 @@ public class StartMenuManager : MonoBehaviour
                 break;
 
             case StartMenuButton.ButtonType.Saves:
-                transitioning = true;
-                //RoomTransitionManager.Instance.BeginTransition(saveName);
-                //savesSpawner.OpenSettings();
+                if (savesSpawner != null)
+                    savesSpawner.OpenSaves();
+                else
+                    Debug.LogWarning("StartMenuManager: No SavesPrefabSpawner was found.", this);
                 break;
 
             case StartMenuButton.ButtonType.Settings:
@@ -217,8 +221,10 @@ public class StartMenuManager : MonoBehaviour
                 break;
 
             case StartMenuButton.ButtonType.Credits:
-                transitioning = true;
-                RoomTransitionManager.Instance.BeginTransition(creditName);
+                if (transitionManager != null)
+                    transitionManager.BeginTransition(creditName);
+                else
+                    Debug.LogError("StartMenuManager: No RoomTransitionManager was found.", this);
                 break;
 
             case StartMenuButton.ButtonType.Quit:

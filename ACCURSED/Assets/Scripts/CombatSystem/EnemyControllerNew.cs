@@ -32,6 +32,10 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
     [LayoutStart("Pursuit Ranges", ELayout.FoldoutBox)]
     [SerializeField] protected float detectionRadius;
     [SerializeField] protected float attackRange;
+    [Tooltip("stops at min range while chasing the player")]
+    [SerializeField] protected float stopRangeMin = 2;
+    [Tooltip("starts chasing again after player leaves max range")]
+    [SerializeField] protected float stopRangeMax = 4;
     [SerializeField] protected float loseSightRadius;
     #endregion
 
@@ -149,6 +153,9 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
 
     #region Pursuing
+    float restTimer = 0;
+    bool stopped = false;
+
     protected virtual void PursuingUpdate() {
         if (playerTransform == null) return;
 
@@ -158,11 +165,25 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         float distToPlayer = toPlayer.magnitude;
         toPlayer = toPlayer.normalized;
 
+        if (restTimer > 0) {
+            restTimer -= Time.deltaTime;
+        }
+
         if (distToPlayer <= attackRange) {
             // In range: face the player, hold position, and start a combo if idle.
-            cData.SetMoveInputDirection(toPlayer);
+            float stopRange = stopped? stopRangeMax : stopRangeMin;
 
-            enemyActionKit.TryQueueAction();
+            if (cData.isIdle) {
+                if (distToPlayer > stopRange) {
+                    cData.SetMoveInputDirection(toPlayer);
+                } else {
+                    cData.SetMoveInputDirection(Vector2.zero);
+                    cData.SetCurrDirection(toPlayer);
+                }
+            }
+
+            if(restTimer<=0)
+                enemyActionKit.TryQueueAction();
         } else {
             // Out of range: only break off if we aren't mid-combo, then close the gap.
             if (cData.isIdle) {
@@ -170,6 +191,16 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
                 SetTargetPosition(playerTransform.position);
             }
         }
+    }
+
+    public void UpdateAimDirection() {
+        Vector2 toPlayer = ((Vector2)playerTransform.position - (Vector2)transform.position);
+        toPlayer = toPlayer.normalized;
+        cData.SetCurrDirection(toPlayer);
+    }
+
+    public void StartRest(float restDuration) {
+        restTimer = restDuration;
     }
 
     void CheckLoseSight() {

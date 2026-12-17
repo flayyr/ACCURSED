@@ -17,7 +17,8 @@ MonoBehaviour:
   isIntensive: 0
   useWind: 0
   windDuration: 0
-  allowDirectionUpdate: 0
+  allowDirectionUpdate: 1
+  useMouseDirection: 1
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -25,12 +26,12 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
-    attackDamage: 650
+    attackDamage: 450
     knockbackPower: 50
     knockbackDirectionType: 2
     stunDuration: 0
     staggerAmount: 20
-    vitalityBuildUp: 1
+    vitalityBuildUp: 5
     continuousAttack: 0
     parryLeniency: 0.4
     useAutoAim: 1

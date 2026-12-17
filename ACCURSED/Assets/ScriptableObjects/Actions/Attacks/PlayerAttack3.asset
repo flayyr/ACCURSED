@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChargeableActionSO
   actionName: Attack 3
   windAnimationState: Attack3Wind
+  isIntensive: 0
   useWind: 1
   windDuration: 1.5
-  allowDirectionUpdate: 0
+  allowDirectionUpdate: 1
+  useMouseDirection: 1
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -42,12 +44,12 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
-    attackDamage: 300
-    knockbackPower: 30
+    attackDamage: 200
+    knockbackPower: 25
     knockbackDirectionType: 2
     stunDuration: 0
-    staggerAmount: 10
-    vitalityBuildUp: 1
+    staggerAmount: 25
+    vitalityBuildUp: 2
     continuousAttack: 0
     parryLeniency: 0.4
     useAutoAim: 1

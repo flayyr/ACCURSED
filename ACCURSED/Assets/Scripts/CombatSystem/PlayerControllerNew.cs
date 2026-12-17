@@ -55,7 +55,10 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     #region Combat
     //aim currDirection to align with mouseDirection
     public void UpdateAimingDirection() {
-        if (pData.isIdle) {
+        UpdateAimingDirection(false);
+    }
+    public void UpdateAimingDirection(bool ignoreIdle) {
+        if (pData.isIdle || ignoreIdle) {
             pData.SetCurrDirection( (mousePosition - (Vector2)transform.position).normalized);
             pData.UpdateFacingDirection();
         }
