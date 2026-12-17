@@ -6,6 +6,7 @@ public class PlayerStatistics : CharacterStatistics
     public event Action OnHealChargeUpdate;
     public event Action OnVitalityUpdate;
     public event Action OnRemembranceChargeUpdate;
+    public event Action<BuffType> OnDebuffApplied;
 
     [SerializeField] private int maxHealCharge = 3;
     [SerializeField] public float maxVitality = 10;
@@ -64,6 +65,8 @@ public class PlayerStatistics : CharacterStatistics
         totalVitalityFreeze = freezeAmount;
         currentVitalityFreeze = freezeAmount;
         UpdateVitality(0);
+        if (freezeAmount > 0)
+            OnDebuffApplied?.Invoke(BuffType.RimeflowerFreeze);
     }
 
     public float UpdateVitality(float vitalityChange)
