@@ -149,6 +149,8 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
 
     #region Pursuing
+    float restTimer = 0;
+
     protected virtual void PursuingUpdate() {
         if (playerTransform == null) return;
 
@@ -158,11 +160,16 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         float distToPlayer = toPlayer.magnitude;
         toPlayer = toPlayer.normalized;
 
+        if (restTimer > 0) {
+            restTimer -= Time.deltaTime;
+        }
+
         if (distToPlayer <= attackRange) {
             // In range: face the player, hold position, and start a combo if idle.
             cData.SetMoveInputDirection(toPlayer);
 
-            enemyActionKit.TryQueueAction();
+            if(restTimer<=0)
+                enemyActionKit.TryQueueAction();
         } else {
             // Out of range: only break off if we aren't mid-combo, then close the gap.
             if (cData.isIdle) {
@@ -170,6 +177,10 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
                 SetTargetPosition(playerTransform.position);
             }
         }
+    }
+
+    public void StartRest(float restDuration) {
+        restTimer = restDuration;
     }
 
     void CheckLoseSight() {

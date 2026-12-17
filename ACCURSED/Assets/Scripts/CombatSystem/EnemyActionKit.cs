@@ -3,12 +3,19 @@ using UnityEngine;
 
 [Serializable]
 class EnemyActionRequest {
+    public Action<float> StartRest;
+
     public ActionSO action;
     public int priority;
+    public float restTimeAfterPlay;
     public ActionRequirement[] requirements;
 
     public void UpdateLastPlayedTime() {
         lastPlayedTime = Time.time;
+    }
+
+    public void SetRestTimer() {
+        StartRest?.Invoke(restTimeAfterPlay);
     }
 
     [HideInInspector] public float lastPlayedTime;
@@ -48,14 +55,17 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
 
     CharacterData cData;
     ActionQueuer actionQueuer;
+    EnemyControllerNew eController;
 
     private void Awake() {
         cData = GetComponent<CharacterData>();
         actionQueuer = GetComponent<ActionQueuer>();
+        eController = GetComponent<EnemyControllerNew>();
 
         for (int i=0; i<actionRequests.Length; i++) {
             EnemyActionRequest actionRequest = actionRequests[i];
-            actionRequest.lastPlayedTime = Time.time;
+            actionRequest.lastPlayedTime = 0;
+            actionRequest.StartRest += SetControllerRestTimer;
         }
     }
 
@@ -74,11 +84,18 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
         if (requestToQueue != null) {
             actionQueuer.QueueAction(
                 requestToQueue.action, 
-                null, 
+                requestToQueue.SetRestTimer, 
                 requestToQueue.UpdateLastPlayedTime, //updates the lastPlayedTime of the request when the action starts playing
                 highestPrio, 
                 true//true to update queueTime of existing actionInstance instead of creating new instance every call
             );
+        }
+    }
+
+    private void SetControllerRestTimer(float restDuration) {
+        if (restDuration > 0) {
+            eController.StartRest(restDuration);
+            actionQueuer.ClearActions();
         }
     }
 
