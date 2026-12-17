@@ -7,6 +7,7 @@ public class SpawnMultiProjectileSO : SpawnAttackSO
     [SerializeField] private int nProjectiles = 5;
     [SerializeField] private float projectileSpeed;
     [SerializeField] private float projectileLifeTime;
+    [SerializeField] private float spreadAngle = 90f;
 
     //public override void GeneralActionTrigger(ref CharacterReference characterRef )
     //{
@@ -25,10 +26,10 @@ public class SpawnMultiProjectileSO : SpawnAttackSO
         {
             Vector2 baseDirection = characterRef.cData.facingDirection;
             float baseAngle = Mathf.Atan2(baseDirection.y, baseDirection.x) * Mathf.Rad2Deg;
-            float angleOffset = 180f / (nProjectiles + 1);
+            float angleOffset = spreadAngle / (nProjectiles + 1);
 
             for (int i=0; i < nProjectiles; i++) {
-                float angle = baseAngle - 90f + angleOffset * (i + 1);
+                float angle = baseAngle - spreadAngle/2 + angleOffset * (i + 1);
                 Vector2 direction = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)).normalized;
                 SpawnProjectile(ref characterRef, direction);
             }
@@ -55,7 +56,7 @@ public class SpawnMultiProjectileSO : SpawnAttackSO
 
         attackInstance.transform.position += (Vector3)spawnOffset;
 
-        attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
+        attackInstance.SetAttackData(characterRef.cData, this, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
 
 
 

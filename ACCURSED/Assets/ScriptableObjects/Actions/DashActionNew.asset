@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: Dash
   windAnimationState: Dash
+  isIntensive: 1
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 1
@@ -43,18 +44,27 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 1
-    stepAmount: 0
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 0}
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 

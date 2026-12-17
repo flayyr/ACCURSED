@@ -25,7 +25,7 @@ public class VFXSpawner : MonoBehaviour
         }
     }
 
-    void SpawnVFX(GameObject vfxPrefab, Vector3 position, params GameObject[] otherEntities) {
+    public void SpawnVFX(GameObject vfxPrefab, Vector3 position, params GameObject[] otherEntities) {
         if (vfxPrefab == null) return;//null feedback on the actionSO means no vfx
 
         Transform vfxTransform = Instantiate(vfxPrefab).transform;
@@ -42,7 +42,10 @@ public class VFXSpawner : MonoBehaviour
 
         vfxTransform.position += Vector3.up * yOffset;
 
-        SortInFrontOfEntities(vfxTransform.gameObject, otherEntities);
+        if(otherEntities !=null && otherEntities.Length > 0)
+            SortInFrontOfEntities(vfxTransform.gameObject, otherEntities);
+        else
+            SortInFrontOfEntities(vfxTransform.gameObject, new GameObject[] { transform.root.gameObject });
     }
 
     //puts every particle system in the vfx 1 sorting order in front of the most in front entity
