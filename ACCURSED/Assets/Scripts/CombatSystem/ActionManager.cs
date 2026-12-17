@@ -76,8 +76,7 @@ public class ActionManager : MonoBehaviour
 
         //some actions, like dashing, can change directions mid action chain. though this does not yet work with mouse directions
         if (cData.currentAction.actionSO.allowDirectionUpdate) {
-            cData.UpdateCurrDirection();
-            cData.UpdateFacingDirection();
+            DirectionUpdate();
         }
 
         cData.currentAction.loaded = true;
@@ -99,6 +98,11 @@ public class ActionManager : MonoBehaviour
         //starts the action animation. windAnimationState should be renamed to just actionAnimation, but i dont feel like renaming all the SOs rn.
         cAnimator.SetAnimationState(cData.currentAction.actionSO.windAnimationState);
         cData.actionState = ActionState.Acting;
+    }
+
+    protected virtual void DirectionUpdate() {
+        cData.UpdateCurrDirection();
+        cData.UpdateFacingDirection();
     }
 
     private void EndAction() {
