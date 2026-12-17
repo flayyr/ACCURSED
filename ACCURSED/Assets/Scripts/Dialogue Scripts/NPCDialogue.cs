@@ -51,4 +51,7 @@ public class NPCDialogue : ScriptableObject
     [Header("check this box if the stuff in it needs to be randomized")]
     public bool randomize;
 
+    [Header("put object in here that needs to be activated")]
+    public GameObject objectToActivate;
+
 }
