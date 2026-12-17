@@ -269,6 +269,10 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
                     shadowRenderers[i].enabled = visible;
             }
         }
+
+        //spriteRenderer.enabled = visible;
+        //this.enabled = visible;
+
         gameObject.SetActive(visible);
     }
 
