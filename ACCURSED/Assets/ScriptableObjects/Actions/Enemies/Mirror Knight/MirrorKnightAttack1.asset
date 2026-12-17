@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: Attack 1
   windAnimationState: Attack1Wind
+  isIntensive: 0
   useWind: 1
   windDuration: 0.5
-  allowDirectionUpdate: 0
+  allowDirectionUpdate: 1
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -30,16 +31,13 @@ MonoBehaviour:
     stunDuration: 1.2
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.6
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

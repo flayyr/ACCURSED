@@ -27,7 +27,7 @@ public class CharacterData : MonoBehaviour
     public Vector2 moveInputDirection {  get; private set; }
 
     //latest nonzero inputted direction
-    public Vector2 prevMoveInputDirection { get; private set; }
+    public Vector2 aimedDirection { get; private set; }
 
     //current direction translated into the othogonal directions
     public Vector2 facingDirection {get; private set;} = Vector2.down;
@@ -83,7 +83,7 @@ public class CharacterData : MonoBehaviour
     public void SetMoveInputDirection(Vector2 moveDir) {
         moveInputDirection = moveDir.normalized;
         if(moveInputDirection != Vector2.zero) {
-            prevMoveInputDirection = moveInputDirection;
+            aimedDirection = moveInputDirection;
         }
     }
 
@@ -107,13 +107,17 @@ public class CharacterData : MonoBehaviour
         facingDirection = orthogonalDirections[outputIndex];
         return facingDirection;
     }
-    public void SetFacingDirection(Vector2 dir) { facingDirection = dir; }
+    public void SetFacingDirection(Vector2 dir) { 
+        facingDirection = dir; 
+        aimedDirection = dir; 
+    }
 
     public void UpdateCurrDirection() {
-        currDirection = prevMoveInputDirection;
+        currDirection = aimedDirection;
     }
     public void SetCurrDirection(Vector2 target) {
         currDirection = target.normalized;
+        aimedDirection = currDirection;
     }
     #endregion
 
