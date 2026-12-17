@@ -173,11 +173,13 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
             // In range: face the player, hold position, and start a combo if idle.
             float stopRange = stopped? stopRangeMax : stopRangeMin;
 
-            if (distToPlayer > stopRange) {
-                cData.SetMoveInputDirection(toPlayer);
-            } else {
-                cData.SetMoveInputDirection(Vector2.zero);
-                cData.SetCurrDirection(toPlayer);
+            if (cData.isIdle) {
+                if (distToPlayer > stopRange) {
+                    cData.SetMoveInputDirection(toPlayer);
+                } else {
+                    cData.SetMoveInputDirection(Vector2.zero);
+                    cData.SetCurrDirection(toPlayer);
+                }
             }
 
             if(restTimer<=0)
@@ -189,6 +191,12 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
                 SetTargetPosition(playerTransform.position);
             }
         }
+    }
+
+    public void UpdateAimDirection() {
+        Vector2 toPlayer = ((Vector2)playerTransform.position - (Vector2)transform.position);
+        toPlayer = toPlayer.normalized;
+        cData.SetCurrDirection(toPlayer);
     }
 
     public void StartRest(float restDuration) {

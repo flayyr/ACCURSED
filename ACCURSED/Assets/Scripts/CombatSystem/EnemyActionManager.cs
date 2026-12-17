@@ -3,6 +3,18 @@ using UnityEngine;
 public class EnemyActionManager : ActionManager
 {
     protected float staggerTimer = 0;
+    EnemyControllerNew eController;
+
+    protected override void Awake() {
+        base.Awake();
+        eController = GetComponent<EnemyControllerNew>();
+    }
+
+
+    protected override void DirectionUpdate() {
+        eController.UpdateAimDirection();
+        base.DirectionUpdate();
+    }
 
     protected override void UpdateStunTimer()
     {
