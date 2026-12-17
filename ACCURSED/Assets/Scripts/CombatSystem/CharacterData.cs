@@ -177,15 +177,19 @@ public class CharacterData : MonoBehaviour
                 characterRef.cMovementNew.SetSpeedMultiplier(isApplying ? buffData.amount : 1);
                 break;
             case BuffType.ShieldUp:
-                if (RemoveBuffType(BuffType.ShieldUp)) {
-                    //lower
-
-                } else {
-                    //raise
-
+                bool alreadyApplied = RemoveBuffType(BuffType.ShieldUp);
+                bool willApply = buffData.amount == 1;
+                if (alreadyApplied == willApply) {
+                    Debug.LogError("shield application mismatch!");
                 }
 
-
+                if (willApply) {
+                    //raise
+                    walkInput = true;
+                } else {
+                    //lower
+                    walkInput = false;
+                }
                 break;
             default:
                 break;
@@ -196,6 +200,15 @@ public class CharacterData : MonoBehaviour
         for (int i = 0; i<buffInstances.Count; i++) {
             if (buffInstances[i].data.type == buffType) {
                 buffInstances.RemoveAt(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public bool ContainsBuff(BuffType buffType) {
+        for (int i = 0; i < buffInstances.Count; i++) {
+            if (buffInstances[i].data.type == buffType) {
                 return true;
             }
         }
@@ -233,7 +246,7 @@ public class CharacterData : MonoBehaviour
                 //keep without removing, assume that ResolveBuff will remove it at some point
 
             }else if (currBuff.data.duration == 0) {
-                //delete instantly without revolving
+                //delete instantly without resolving
                 buffInstances.RemoveAt(i);
                 i--;
             } else if (currBuff.startTime + currBuff.data.duration < Time.time) {
