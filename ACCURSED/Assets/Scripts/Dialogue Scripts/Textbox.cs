@@ -214,18 +214,23 @@ public class Textbox : MonoBehaviour
                 refSpawner.gameObject.SetActive(false);
             }
 
-            gameObject.SetActive(false);
-        }
-
-        if (npcText[baseIndexRef].varName != "")
-        {
-            var temp = npcText[baseIndexRef].varName;
-            //if (!QuestVarHolder.instance.questBools[temp])
+            if (npcText[baseIndexRef].varName != "")
             {
-                QuestVarHolder.instance.questBools[temp] = true;
-                Debug.Log(QuestVarHolder.instance.questBools[temp]);
-                QuestVarHolder.instance.updateSaveState();
+                var temp = npcText[baseIndexRef].varName;
+                //if (!QuestVarHolder.instance.questBools[temp])
+                {
+                    QuestVarHolder.instance.questBools[temp] = true;
+                    Debug.Log(QuestVarHolder.instance.questBools[temp]);
+                    QuestVarHolder.instance.updateSaveState();
+                }
             }
+
+            if(npcText[baseIndexRef].objectToActivate != null)
+            {
+                npcText[baseIndexRef].objectToActivate.SetActive(true);
+            }
+
+            gameObject.SetActive(false);
         }
 
     }
