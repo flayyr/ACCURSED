@@ -18,6 +18,7 @@ MonoBehaviour:
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 0
+  useMouseDirection: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -42,10 +43,12 @@ MonoBehaviour:
       target: 1
       amount: 0.5
       duration: 5
+      repeatBuffResolveType: 0
     - type: 3
       target: 1
       amount: 10
-      duration: -1
+      duration: 0
+      repeatBuffResolveType: 0
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
