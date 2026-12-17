@@ -45,7 +45,7 @@ public class SpawnMultiAttackInLineSO : SpawnAttackSO
 
             attackInstance.transform.position = originPosition + (Vector3)(direction * distance);
             attackInstance.transform.position += (Vector3)spawnOffset;
-            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
+            attackInstance.SetAttackData(characterRef.cData, this, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
 
             yield return new WaitForSeconds(delayBetweenAttacks);
         }

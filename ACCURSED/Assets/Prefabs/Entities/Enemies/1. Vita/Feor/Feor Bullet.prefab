@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4231028741814747375, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: selfUpdate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4231028741814747375, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+      propertyPath: sortRenderer
+      value: 
+      objectReference: {fileID: 8929662045382058507}
     - target: {fileID: 5177519098490322476, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
       propertyPath: m_Name
       value: Feor Bullet
@@ -62,6 +70,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4425459729475424444, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+    - {fileID: 8713827904833066762, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+    - {fileID: 4742265510764237530, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -98,3 +108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   hitBox: {fileID: 1645969623488953426}
+--- !u!212 &8929662045382058507 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7687070484555954360, guid: acde34ff545861741b8f4ad6c4abc106, type: 3}
+  m_PrefabInstance: {fileID: 1243413171697474227}
+  m_PrefabAsset: {fileID: 0}

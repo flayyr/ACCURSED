@@ -51,6 +51,8 @@ public class QuestVarHolder : MonoBehaviour
         #region vita variables
 
         //general
+        questBools.Add("boss_COTSfight", false);
+
         questBools.Add("boss_COTSdefeat", false);
 
         questBools.Add("boss_RECKONERdefeat", false);
@@ -117,7 +119,6 @@ public class QuestVarHolder : MonoBehaviour
         {
             if (!SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
             {
-                //Debug.Log("running!");
                 SavesManager.Instance.AddData<bool>(key, value);
             }
         }
@@ -127,11 +128,19 @@ public class QuestVarHolder : MonoBehaviour
     //goes back through the SAVE STATE variables and corrects them to be same as DICTIONARY values
     public void updateSaveState()
     {
+        #region vita stuff
+
+        if (questBools["boss_RECKONERdefeat"] && questBools["NPC_rimelight_takenEye"])
+        {
+            questBools["boss_COTSfight"] = true;
+        }
+
+        #endregion
+
         foreach (var (key, value) in questBools.ToList())
         {
             if (SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
             {
-                //Debug.Log("running!");
                 SavesManager.Instance.AddData<bool>(key, value);
             }
         }
@@ -144,21 +153,20 @@ public class QuestVarHolder : MonoBehaviour
         {
             if (SavesManager.Instance.TryLoadData<bool>(key, out bool temp))
             {
-                //Debug.Log(temp);
                 questBools[key] = temp;
-                //Debug.Log("variable name: " + key + " true or false: " + temp);
-                //questBools[key] = temp;
             }
         }
     }
 
-    //for future use
+    //for future use, in case we need to scrape all bool values
     public void flushValues()
     {
         foreach (var (key, value) in questBools.ToList())
         {
             questBools[key] = false;
         }
+
+        updateSaveState();
     }
 
     private void Update()
@@ -172,9 +180,13 @@ public class QuestVarHolder : MonoBehaviour
             updateSaveState();
         }
         if (Input.GetKeyDown(KeyCode.I))
-            Debug.Log(questBools["NPC_rimelight_takenEye"]);
-        //Debug.Log(questBools["NPC_incel_talkedToAnsele"]);
-        //questBools["boss_COTSdefeat"] = true;
+        {
+            //Debug.Log(questBools["NPC_incel_talkedToAnsele"]);
+            //questBools["boss_COTSdefeat"] = true;
+            Debug.Log("got the eye from merchant: " + questBools["NPC_rimelight_takenEye"]);
+            Debug.Log("got the eye from other guy: " + questBools["boss_RECKONERdefeat"]);
+            Debug.Log("can fight cots?: " + questBools["boss_COTSfight"]);
+        }
         if (Input.GetKeyDown(KeyCode.O))
         {
             updateSaveState();

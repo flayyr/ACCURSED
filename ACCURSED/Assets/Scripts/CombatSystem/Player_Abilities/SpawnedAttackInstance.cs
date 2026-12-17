@@ -9,11 +9,11 @@ public class SpawnedAttackInstance : MonoBehaviour
 
     float animationTimer = 0;
 
-    public void SetAttackData(CharacterData cData, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner, float duration, ActionSO overrideAction)
+    public void SetAttackData(CharacterData cData, ActionSO attackAction, ref HurtBox parentHurtbox, VFXSpawner vfxSpawner, float duration, ActionSO overrideAction)
     {
         foreach (HitBox hitBox in hitBoxes)
         {
-            hitBox.SetAttackData(cData, overrideAction);
+            hitBox.SetAttackData(cData, attackAction, overrideAction);
             hitBox.SetVFXSpawner(vfxSpawner);
             parentHurtbox.AddPersonalHitBox(hitBox.gameObject);
         }
