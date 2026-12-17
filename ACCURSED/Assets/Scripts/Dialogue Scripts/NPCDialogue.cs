@@ -54,4 +54,10 @@ public class NPCDialogue : ScriptableObject
     [Header("put object in here that needs to be activated")]
     public GameObject objectToActivate;
 
+    [Header("god giveth money")]
+    public int moneyGive;
+
+    [Header("and god taketh away")]
+    public int moneyTake;
+
 }
