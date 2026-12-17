@@ -13,6 +13,7 @@ public class TutorialPlatformScript : MonoBehaviour
     [Space]
     [SerializeField] float loweringSpeed;
     [SerializeField] float fadeDuration;
+    [SerializeField] float loweringDelay;
     [SerializeField] float cameraSize;
     [Space]
     [SerializeField] EnemyDeath[] enemies;
@@ -80,6 +81,9 @@ public class TutorialPlatformScript : MonoBehaviour
 
     IEnumerator LowerPlatform()
     {
+        yield return new WaitForSeconds(loweringDelay);
+
+
         PlayerData pData = PersistentPlayer.playerDataInstance;
         //fade to black
         ScreenFadeOverlay screenFade = Instantiate(screenFadePrefab);
