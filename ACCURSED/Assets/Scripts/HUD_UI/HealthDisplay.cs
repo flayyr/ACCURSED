@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +7,7 @@ public class HealthDisplay : MonoBehaviour
     [SerializeField] Sprite[] hpSprites;
     [SerializeField] Image vitalityImage;
     [SerializeField] Image vitalityFreezeImage;
-    [SerializeField] TextMeshProUGUI healChargeText;
+    [SerializeField] Image[] healChargeImages;
 
     PlayerStatistics stats;
     PlayerData pData;
@@ -95,11 +94,15 @@ public class HealthDisplay : MonoBehaviour
 
     private void UpdateHealChargeDisplay()
     {
-        if(stats != null)
-            healChargeText.text = stats.currentHealCharge+"";
+        int healCharges = 0;
+        if (stats != null)
+            healCharges = stats.currentHealCharge;
+        else if (pData != null)
+            healCharges = pData.currentHealCharge;
 
-        if (pData != null)
-            healChargeText.text = pData.currentHealCharge + "";
+        int visibleHealCharges = Mathf.Clamp(healCharges, 0, healChargeImages.Length);
+        for (int i = 0; i < healChargeImages.Length; i++)
+            healChargeImages[i].gameObject.SetActive(i < visibleHealCharges);
     }
 
 }
