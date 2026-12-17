@@ -56,6 +56,7 @@ public class ActionSO : ScriptableObject
 
     [Header("Movement")]
     [SerializeField] public bool allowDirectionUpdate;
+    [SerializeField] public bool useMouseDirection; //i hate that im doing this, this one needs to go at some point
     [SerializeField] public AnimationCurve HorizontalDisplacement;
 
     [Header("Attack Data")]
