@@ -104,7 +104,8 @@ public class SettingsPrefabSpawner : MonoBehaviour
         }
             
 
-        bool escapePressed = closeWithEscape && Input.GetKeyDown(KeyCode.Escape);
+        bool escapeKeyPressed = Input.GetKeyDown(KeyCode.Escape);
+        bool escapePressed = closeWithEscape && escapeKeyPressed;
         bool gamepadCancelPressed =
             Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
 
@@ -113,7 +114,11 @@ public class SettingsPrefabSpawner : MonoBehaviour
             return;
 
         if (!escapePressed && !gamepadCancelPressed)
+        {
+            if (escapeKeyPressed && settingsNavigator != null)
+                settingsNavigator.ReturnFromControllerBindings();
             return;
+        }
 
         if (settingsNavigator != null)
         {
@@ -131,6 +136,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
             // Escape remains available as a keybind while listening.
             if (escapePressed && settingsNavigator.IsListeningForBinding)
+                return;
+
+            if (settingsNavigator.ReturnFromControllerBindings())
                 return;
         }
 

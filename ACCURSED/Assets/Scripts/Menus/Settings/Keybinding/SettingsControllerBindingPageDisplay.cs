@@ -38,6 +38,9 @@ public class SettingsControllerBindingPageDisplay : MonoBehaviour
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private Image pageIcon;
     [SerializeField] private Sprite pageIconSprite;
+    [SerializeField] private GameObject controllerDisplay;
+    [SerializeField] private GameObject bindingList;
+    [SerializeField] private Image controllerImage;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject sectionHeaderPrefab;
@@ -50,6 +53,15 @@ public class SettingsControllerBindingPageDisplay : MonoBehaviour
 
     private void OnEnable()
     {
+        if (controllerImage != null)
+            controllerImage.enabled = controllerImage.sprite != null;
+
+        if (controllerDisplay != null && bindingList != null)
+        {
+            bindingList.SetActive(false);
+            controllerDisplay.SetActive(true);
+        }
+
         if (pageIcon != null && pageIconSprite != null)
             pageIcon.sprite = pageIconSprite;
 
@@ -60,6 +72,63 @@ public class SettingsControllerBindingPageDisplay : MonoBehaviour
             BuildDisplay();
 
         StartCoroutine(ResetScrollNextFrame());
+    }
+
+    public bool IsShowingBindings
+    {
+        get { return bindingList != null && bindingList.activeSelf; }
+    }
+
+    public void ShowBindings()
+    {
+        SetBindingListVisible(true);
+    }
+
+    public bool ReturnToControllerDisplay()
+    {
+        if (!IsShowingBindings)
+            return false;
+
+        SetBindingListVisible(false);
+        return true;
+    }
+
+    private void SetBindingListVisible(bool visible)
+    {
+        if (controllerDisplay == null || bindingList == null)
+        {
+            Debug.LogWarning(name + ": Assign the controller display and binding list.", this);
+            return;
+        }
+
+        controllerDisplay.SetActive(!visible);
+        bindingList.SetActive(visible);
+        SettingsMenuNavigator navigator = GetComponentInParent<SettingsMenuNavigator>();
+        if (navigator != null)
+            navigator.RefreshGeneratedOptions();
+        else
+            Debug.LogWarning(name + ": No SettingsMenuNavigator was found in the parent hierarchy.", this);
+    }
+
+    public string GetActionName(SettingsKeybindAction action)
+    {
+        if (sections != null)
+        {
+            foreach (BindingSection section in sections)
+            {
+                if (section == null || section.entries == null)
+                    continue;
+
+                foreach (BindingEntry entry in section.entries)
+                {
+                    if (entry != null && entry.keybindAction == action &&
+                        !string.IsNullOrWhiteSpace(entry.actionName))
+                        return entry.actionName;
+                }
+            }
+        }
+
+        return action.ToString();
     }
 
     [ContextMenu("Build Display")]
