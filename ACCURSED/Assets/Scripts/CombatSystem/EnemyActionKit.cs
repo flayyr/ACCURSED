@@ -99,7 +99,7 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
         int currWeight = 0;
         for (int i=0; i<priorityRequestList.Count; i++) {
             currWeight += priorityRequestList[i].randomPickWeight;
-            if (randomPick < currWeight) {
+            if (randomPick <= currWeight) {
                 requestToQueue = priorityRequestList[i];
                 break;
             }
