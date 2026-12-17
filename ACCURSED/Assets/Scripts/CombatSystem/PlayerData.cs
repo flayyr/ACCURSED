@@ -121,7 +121,7 @@ public class PlayerData : CharacterData
     public override void Reset() {
         base.Reset();
 
-        currentHealCharge = maxHealCharge;
+        SetHealChargeMax();
         currentVitality = 0;
         currentRemembranceCharge = maxRemembranceCharge;
 
@@ -132,6 +132,10 @@ public class PlayerData : CharacterData
         currentVitalityFreeze = 0;
 
         actionState = ActionState.Idle;
+    }
+
+    public void SetHealChargeMax() {
+        currentHealCharge = maxHealCharge;
     }
 
     public void SetMaxRemembranceCharge(float maxRemembranceCharge) {
