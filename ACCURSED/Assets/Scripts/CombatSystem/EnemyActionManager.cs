@@ -15,7 +15,9 @@ public class EnemyActionManager : ActionManager
             {
                 staggerTimer = 0;
                 cAnimator.SetStagger(false);
-                cData.actionState = ActionState.Idle;
+
+                if(stunTimer <= 0)
+                    cData.actionState = ActionState.Idle;
             }
         }
     }

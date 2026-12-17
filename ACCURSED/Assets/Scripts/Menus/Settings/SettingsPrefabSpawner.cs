@@ -109,6 +109,13 @@ public class SettingsPrefabSpawner : MonoBehaviour
         bool gamepadCancelPressed =
             Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
 
+        if (settingsNavigator != null && settingsNavigator.GameConfirmationBlocksInput)
+        {
+            if (escapeKeyPressed || gamepadCancelPressed)
+                settingsNavigator.CancelGameConfirmation();
+            return;
+        }
+
         if (settingsNavigator != null && (settingsNavigator.IsListeningForControllerBinding ||
             settingsNavigator.ControllerBindingHandledThisFrame))
             return;
@@ -374,7 +381,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
             settingsNavigator = settingsInstance.GetComponentInChildren<SettingsMenuNavigator>(true);
 
-            if (settingsNavigator == null)
+            if (settingsNavigator != null)
+                settingsNavigator.SceneTransitionRequested += CloseSettings;
+            else
                 Debug.LogWarning( "No SettingsMenuNavigator was found inside " + settingsInstance.name, settingsInstance);
         }
     }
