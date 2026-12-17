@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b5b66a80ab92a94798ce75224557ef9, type: 3}
+  m_Script: {fileID: 11500000, guid: 79b510c9acc711f479b44d3d66866ef1, type: 3}
   m_Name: DashAction
-  m_EditorClassIdentifier: Assembly-CSharp::DashAction
-  actionName: Dash
+  m_EditorClassIdentifier: Assembly-CSharp::IFrameAction
+  actionName: 
   windAnimationState: Dash
   useWind: 0
   windDuration: 0
@@ -23,39 +23,48 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 2.6982105
-      outSlope: 2.6982105
-      tangentMode: 0
+      inSlope: 14.834177
+      outSlope: 14.834177
+      tangentMode: 34
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.05387931
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.66031086
-      value: 8.063537
-      inSlope: 1.7407805
-      outSlope: 1.7407805
-      tangentMode: 0
+      time: 0.9844977
+      value: 14.604214
+      inSlope: 14.834177
+      outSlope: 14.834177
+      tangentMode: 34
       weightedMode: 0
-      inWeight: 0.066810355
+      inWeight: 0.33333334
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
     attackDamage: 1
-    stepAmount: 0
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
-    staggerAmount: 0
+    staggerAmount: 10
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 0}
-  dashCooldown: 0
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  invincibleDuration: 0.5
