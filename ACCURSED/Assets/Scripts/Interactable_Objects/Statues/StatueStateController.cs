@@ -12,7 +12,7 @@ public class StatueStateController : MonoBehaviourID
 {
     [Header("State")]
     [Tooltip("Can be changed in the Inspector. During Play Mode, changing this value applies the new state immediately.")]
-    [SerializeField] private StatueVisionState currentState = StatueVisionState.Blind;
+    [SerializeField] private StatueVisionState currentState;
 
     [Header("Sprites")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -62,9 +62,9 @@ public class StatueStateController : MonoBehaviourID
     }
 
     private void Start() {
-        if (SavesManager.Instance.TryLoadData("IllusionStatue" + ID, out StatueVisionState savedState)) {
-            currentState = savedState;
-        }
+        //if (SavesManager.Instance.TryLoadData("IllusionStatue" + ID, out StatueVisionState savedState)) {
+        //    currentState = savedState;
+        //}
         ApplyState(currentState, true);
     }
 
