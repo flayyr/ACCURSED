@@ -32,6 +32,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
     [LayoutStart("Pursuit Ranges", ELayout.FoldoutBox)]
     [SerializeField] protected float detectionRadius;
     [SerializeField] protected float attackRange;
+    [SerializeField] protected float stopRange = 2;
     [SerializeField] protected float loseSightRadius;
     #endregion
 
@@ -166,7 +167,12 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
 
         if (distToPlayer <= attackRange) {
             // In range: face the player, hold position, and start a combo if idle.
-            cData.SetMoveInputDirection(toPlayer);
+            if (distToPlayer > stopRange) {
+                cData.SetMoveInputDirection(toPlayer);
+            } else {
+                cData.SetMoveInputDirection(Vector2.zero);
+                cData.SetCurrDirection(toPlayer);
+            }
 
             if(restTimer<=0)
                 enemyActionKit.TryQueueAction();
