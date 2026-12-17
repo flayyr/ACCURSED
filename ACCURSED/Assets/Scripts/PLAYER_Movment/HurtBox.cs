@@ -20,9 +20,8 @@ public class HurtBox : MonoBehaviour
 
     [Header("Hit Effects")]
     [SerializeField] EventReference hitSFX;
+    [SerializeField] GameObject hurtVFXPrefab;
 
-    CharacterStatistics cStatistics;
-    CharacterManager cManager;
     Collider2D myCollider;
 
     CharacterData cData;
@@ -38,8 +37,6 @@ public class HurtBox : MonoBehaviour
 
     void Start()
     {
-        cStatistics = GetComponentInParent<CharacterStatistics>();
-        cManager = GetComponentInParent<CharacterManager>();
         myCollider = GetComponent<Collider2D>();
 
         cData = GetComponentInParent<CharacterData>();
@@ -95,13 +92,16 @@ public class HurtBox : MonoBehaviour
             //point on my collider closest to the hitbox, used as the hit/parry vfx position
             Vector2 hitPoint = myCollider.ClosestPoint(hitBox.transform.position);
 
+            if(hitBox.GetAttackData().attackDamage <= 0)
+            {
+                return;
+            }
+
             if (parrying && hitAlignment <= attackData.parryLeniency) {
                 hitBox.Parried();
 
                 //midpoint between me and the attacker, used as the parry vfx position
                 Vector2 parryPoint = (transform.root.position + hitBox.originObject.transform.position) * .5f;
-                if(cManager != null)
-                    cManager.ParrySuccess(parryPoint, hitBox.originObject);//spawns my parry action's hit vfx
 
                 if (cActionManager != null) {
                     cActionManager.ConnectAttack(transform.position);
@@ -120,8 +120,6 @@ public class HurtBox : MonoBehaviour
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 
-                if (cStatistics != null)
-                    cStatistics.UpdateHealth(-(attackData.attackDamage / defenseModifier));
                 if(cData != null)
                     cData.UpdateHealth(-(attackData.attackDamage / defenseModifier));   
 
@@ -130,6 +128,8 @@ public class HurtBox : MonoBehaviour
                 //play hurt sfx
                 if(!hitSFX.IsNull)
                     AudioManager.instance.PlayOneShot(hitSFX, cData.transform.position);
+                if(hurtVFXPrefab != null)
+                    cData.characterRef.vfxSpawner.SpawnVFX(hurtVFXPrefab, (Vector3)hitPoint, null);
             }
         }
     }
