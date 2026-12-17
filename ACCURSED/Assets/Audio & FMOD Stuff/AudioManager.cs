@@ -74,8 +74,9 @@ public class AudioManager : MonoBehaviour
 
     public void sceneMusic()
     {
-        if (SceneManager.GetActiveScene().name == "StartMenu")
+        if ((SceneManager.GetActiveScene().name == "StartMenu"))
         {
+            //if(ambienceEventInstance)
             InitializeAmbience(FMODEvents.instance.startMenuMusic);
         }
         if (SceneManager.GetActiveScene().name == "AltarInterior")
@@ -90,8 +91,12 @@ public class AudioManager : MonoBehaviour
 
     private void InitializeAmbience(EventReference ambienceEventReference)
     {
-        ambienceEventInstance = CreateEventInstance(ambienceEventReference);
-        ambienceEventInstance.start();
+        ambienceEventInstance.getPlaybackState(out PLAYBACK_STATE state);
+        if (state != PLAYBACK_STATE.PLAYING)
+        {
+            ambienceEventInstance = CreateEventInstance(ambienceEventReference);
+            ambienceEventInstance.start();
+        }
     }
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)

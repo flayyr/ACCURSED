@@ -88,7 +88,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   buffHurtboxType: 1
-  afterHurtInvincibleDuration: 0.2
+  afterHurtInvincibleDuration: 0.7
   durationUntilDodgeCancellable: 0.5
   personalHurtBoxes: []
   personalHitBoxes: []
@@ -99,6 +99,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  hurtVFXPrefab: {fileID: 6896925805411035434, guid: 76b324bc3b2c75d4cab30fb7147dc994, type: 3}
   invincible: 0
 --- !u!1 &713722119588272921
 GameObject:
@@ -1269,6 +1270,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 65536
   spriteRenderer: {fileID: 8983585331856704828}
+  timeBetweenIntensiveActions: 2
 --- !u!1 &4302151455216106951
 GameObject:
   m_ObjectHideFlags: 0

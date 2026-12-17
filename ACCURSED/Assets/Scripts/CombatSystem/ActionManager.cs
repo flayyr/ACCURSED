@@ -28,7 +28,7 @@ public class ActionManager : MonoBehaviour
         cAnimator.OnActionFinished += EndAction;
     }
 
-    private void Update() {
+    protected virtual void Update() {
         UpdateWind();
         UpdateStunTimer();
     }
@@ -46,22 +46,17 @@ public class ActionManager : MonoBehaviour
 
     // gets the next action from the queue and performs it
     private void GetNextAction() {
-        if (!cData.isIdle)
-            return;
-
-        cData.currentAction = actionQueuer.GetNextAction();
-        if (cData.currentAction != null) {
-            PerformAction();
-        }
+        GetNextAction(null);
     }
     // overload for chaining actions
-    private void GetNextAction(ActionSO previousAction) {
+    protected virtual void GetNextAction(ActionSO previousAction) {
         if (!cData.isIdle)
             return;
 
         cData.currentAction = actionQueuer.GetNextAction();
         if (cData.currentAction != null) {
-            cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
+            if(previousAction!= null)
+                cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
             PerformAction();
         }
     }
@@ -76,7 +71,7 @@ public class ActionManager : MonoBehaviour
         PerformAction();
     }
 
-    private void PerformAction() {
+    protected void PerformAction() {
         cData.currentAction.onStart?.Invoke();
 
         //some actions, like dashing, can change directions mid action chain. though this does not yet work with mouse directions
@@ -96,7 +91,7 @@ public class ActionManager : MonoBehaviour
                 cData.SetFacingDirection(targetDirection);
             }
         }
-        cData.characterRef.hitBox.SetAttackData(cData);
+        cData.characterRef.hitBox.SetAttackData(cData, cData.currentAction.actionSO);
         attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
 
         SetUpWinding();

@@ -41,10 +41,10 @@ public class SpawnAttackSO : ActionSO
             switch (spawnLocationType)
             {
                 case SpawnLocation.SpriteRenderer:
-                    attackInstance.transform.position = characterRef.hitBox.transform.position;
+                    attackInstance.transform.position = characterRef.spriteRenderer.transform.position;
                     break;
                 case SpawnLocation.HitBox:
-                    attackInstance.transform.position = characterRef.spriteRenderer.transform.position;
+                    attackInstance.transform.position = characterRef.hitBox.transform.position;
                     break;
                 case SpawnLocation.PlayerPos:
                     attackInstance.transform.position = PersistentPlayer.Instance.transform.position;
@@ -56,7 +56,7 @@ public class SpawnAttackSO : ActionSO
 
             attackInstance.transform.position += (Vector3)spawnOffset;
 
-            attackInstance.SetAttackData(characterRef.cData, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
+            attackInstance.SetAttackData(characterRef.cData, this, ref characterRef.hurtBox, characterRef.vfxSpawner, animationDuration, overrideAction);
         }
     }
 }

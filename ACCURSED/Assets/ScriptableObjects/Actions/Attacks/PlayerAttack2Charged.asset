@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: Attack 2
   windAnimationState: Attack2
+  isIntensive: 0
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 0
@@ -24,7 +25,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
-    attackDamage: 10000
+    attackDamage: 400
     knockbackPower: 30
     knockbackDirectionType: 2
     stunDuration: 0
@@ -47,11 +48,11 @@ MonoBehaviour:
       Data2: 1275152210
       Data3: -673718862
       Data4: -1418634104
-    Path: event:/SFX/Demo_attack
+    Path: event:/Footsteps/SFX/Demo_attack
   attackConnectSFX:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT

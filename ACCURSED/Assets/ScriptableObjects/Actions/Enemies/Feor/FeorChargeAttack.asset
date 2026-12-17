@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: 
   windAnimationState: FeorChargeStart
+  isIntensive: 0
   useWind: 1
-  windDuration: 2
+  windDuration: 2.5
   allowDirectionUpdate: 1
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 0
+      time: -0.0053367615
+      value: 0.5220032
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -30,8 +31,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.6952632
-      value: 0.06878662
+      time: 1.1981013
+      value: 5.086731
       inSlope: 0.05046293
       outSlope: 0.05046293
       tangentMode: 0
@@ -39,8 +40,8 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.10831554
     - serializedVersion: 3
-      time: 1.9887425
-      value: 18.270468
+      time: 1.9941136
+      value: 19.622732
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -57,16 +58,13 @@ MonoBehaviour:
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

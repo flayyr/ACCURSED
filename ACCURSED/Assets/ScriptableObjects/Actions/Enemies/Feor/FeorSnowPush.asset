@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnAttackSO
   actionName: 
   windAnimationState: FeorSnowPushStart
+  isIntensive: 0
   useWind: 1
-  windDuration: 2
+  windDuration: 0.25
   allowDirectionUpdate: 1
   HorizontalDisplacement:
     serializedVersion: 2
@@ -33,18 +34,23 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   attackData:
-    attackDamage: 1
-    knockbackPower: 50
+    attackDamage: 0
+    knockbackPower: 65
     knockbackDirectionType: 1
-    stunDuration: 1
+    stunDuration: 1.5
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffDataList: []
+    buffDataList:
+    - type: 3
+      target: 1
+      amount: 10
+      duration: -1
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
@@ -59,7 +65,7 @@ MonoBehaviour:
     Path: 
   spawnAfterWind: 0
   attackPrefab: {fileID: 7401319977580494411, guid: adfe0aa6232188148891f9db643c4155, type: 3}
-  spawnOffset: {x: 0, y: 0}
+  spawnOffset: {x: 0, y: 1.75}
   spawnLocationType: 0
   UpdateAnimationDirection: 0
   animationDuration: 0

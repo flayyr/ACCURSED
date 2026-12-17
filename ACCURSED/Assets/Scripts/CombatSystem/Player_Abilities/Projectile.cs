@@ -23,9 +23,7 @@ public class Projectile : MonoBehaviour
         this.lifetime = lifetime;
         this.direction = direction;
 
-        if (hitBox) {
-            hitBox.SetAttackData(cData, overrideAction);
-        }
+        timer = lifetime;
     }
 
     private void Update()
