@@ -16,7 +16,7 @@ MonoBehaviour:
   windAnimationState: ParryWind
   useWind: 1
   windDuration: 0.1
-  allowDirectionUpdate: 1
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -53,11 +53,7 @@ MonoBehaviour:
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

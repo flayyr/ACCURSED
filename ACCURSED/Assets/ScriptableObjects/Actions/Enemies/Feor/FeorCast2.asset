@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnMultiProjectileSO
   actionName: 
   windAnimationState: FeorCast2
+  isIntensive: 0
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 1
@@ -26,19 +27,17 @@ MonoBehaviour:
   attackData:
     attackDamage: 1
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
     staggerAmount: 0
     vitalityBuildUp: 1
+    continuousAttack: 0
     parryLeniency: 0.5
     useAutoAim: 0
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
-    buffData:
-      type: 0
-      target: 0
-      amount: 0
-      duration: 0
+    buffDataList: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
@@ -56,6 +55,9 @@ MonoBehaviour:
   spawnOffset: {x: 0, y: 0}
   spawnLocationType: 1
   UpdateAnimationDirection: 0
+  animationDuration: 0
+  overrideAction: {fileID: 0}
   nProjectiles: 5
-  projectileSpeed: 4
-  projectileLifeTime: 7
+  projectileSpeed: 8
+  projectileLifeTime: 30
+  spreadAngle: 90

@@ -52,8 +52,27 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8572591778465302985, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+      propertyPath: hurtBox
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8695005204328107886, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b1bf0e32754131d42862d4e674798514, type: 3}
+    - target: {fileID: 8695005204328107886, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa97fd7fe869306448c8b9cc253f287a, type: 2}
+    - target: {fileID: 8878835127706876170, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2165537588122006127, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+    - {fileID: 1145578280681354175, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+    - {fileID: 947521450611699778, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3352036615112183975, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
@@ -84,13 +103,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bf562e4d32213a44e87cd0e73dc881fd, type: 2}
   - {fileID: 11400000, guid: 77cd431961a61184dbd53cb3ef8f4299, type: 2}
   - {fileID: 11400000, guid: dcbbc141e2f44be45a1c3c225f301115, type: 2}
-  sideBarFirst: []
+  sideBarFirst:
+  - sideBarNPCName: Rimelight Merchant
+    sidebarOptions: 01000000
+    sideBarButtonNames:
+    - Shop
+    - Your Eye
+    - The Unbecoming
+    - Soulward
+    sidebarDialogues:
+    - {fileID: 0}
+    - {fileID: 11400000, guid: 45c8ad880a999f547b136e2a62313412, type: 2}
+    - {fileID: 11400000, guid: c22258b20e638be4d9a5d6b19f19ff3f, type: 2}
+    - {fileID: 11400000, guid: bc62177807ed84849aa47848609d93ba, type: 2}
   NPCID: NPC_VITA_RIMELIGHT
   varNames:
-  - ReckonerEcho
-  - RimelightMerchant1
-  - CotsDead
-  sideBarVarNames: []
+  - boss_RECKONERdefeat
+  - NPC_rimelight_takenEye
+  - boss_COTSdefeat
+  sideBarVarNames:
+  - boss_RECKONERdefeat
+  - NPC_rimelight_takenEye
   triggeredDialogues:
   - questText:
     - {fileID: 11400000, guid: cdb3943c1c9f9d145b119852ab1b19ee, type: 2}
@@ -100,7 +133,27 @@ MonoBehaviour:
   - questText:
     - {fileID: 11400000, guid: bee7b8fa9192fde4e8cf1c47e9b38aba, type: 2}
     - {fileID: 11400000, guid: 0a724de69a52b904f9af537ae1939b16, type: 2}
-  sideBarCustomizations: []
+  sideBarCustomizations:
+  - sideBarNPCName: Rimelight Merchant
+    sidebarOptions: 010000
+    sideBarButtonNames:
+    - Shop
+    - The Unbecoming
+    - Making the Soulward See
+    sidebarDialogues:
+    - {fileID: 0}
+    - {fileID: 11400000, guid: c22258b20e638be4d9a5d6b19f19ff3f, type: 2}
+    - {fileID: 11400000, guid: a070646e1b26a24408df162d0a7e9be0, type: 2}
+  - sideBarNPCName: Rimelight Merchant
+    sidebarOptions: 010000
+    sideBarButtonNames:
+    - Shop
+    - The Unbecoming
+    - Making the Soulward See
+    sidebarDialogues:
+    - {fileID: 0}
+    - {fileID: 11400000, guid: c0d2762f8bc02634a83036676b1bd248, type: 2}
+    - {fileID: 11400000, guid: fcd0cf9ff9e20e24ebaa4f3868d57da3, type: 2}
   sidebarRunnin: 0
   baseIndex: 0
   baseSideDex: 0
@@ -111,3 +164,4 @@ MonoBehaviour:
   tempRefVars: 
   tempRefSideVars: 
   tempDialogueHolder: []
+  sidebarPlaceholder: []

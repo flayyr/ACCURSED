@@ -126,7 +126,9 @@ public class PlayerData : CharacterData
         OnVitalityUpdate?.Invoke();
         OnRemembranceChargeUpdate?.Invoke();
 
-        controlEnabled = true;
+        currentVitalityFreeze = 0;
+
+        actionState = ActionState.Idle;
     }
 
     public void SetMaxRemembranceCharge(float maxRemembranceCharge) {

@@ -470,7 +470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 161075260}
   - component: {fileID: 161075261}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: MapColliderTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -609,6 +609,7 @@ MonoBehaviour:
   tempRefVars: 
   tempRefSideVars: 
   tempDialogueHolder: []
+  sidebarPlaceholder: []
 --- !u!1 &219155186
 GameObject:
   m_ObjectHideFlags: 0
@@ -754,7 +755,7 @@ GameObject:
   - component: {fileID: 379718702}
   - component: {fileID: 379718701}
   - component: {fileID: 379718704}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Roots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1032,7 +1033,7 @@ GameObject:
   m_Component:
   - component: {fileID: 391270746}
   - component: {fileID: 391270747}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Seat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2189,7 +2190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1074402852}
   - component: {fileID: 1074402853}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: MapColliderBottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2482,6 +2483,18 @@ PrefabInstance:
     - target: {fileID: 2486953466436815607, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
       propertyPath: m_Name
       value: SavesManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: PreloadSamples
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: Banks.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262516887154302151, guid: eda9200f4552818478e8e0f566d6672e, type: 3}
+      propertyPath: 'Banks.Array.data[1]'
+      value: Master.strings
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3332,7 +3345,7 @@ GameObject:
   - component: {fileID: 1754201552}
   - component: {fileID: 1754201553}
   - component: {fileID: 1754201554}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}

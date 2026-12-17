@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87850e522f72def40998c750a1b48467, type: 3}
+  m_Name: FeorSpikeSwing
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnMultiAttackInLineSO
+  actionName: 
+  windAnimationState: FeorSummonSpikes
+  useWind: 0
+  windDuration: 0
+  allowDirectionUpdate: 1
+  HorizontalDisplacement:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  attackData:
+    attackDamage: 1
+    knockbackPower: 0
+    knockbackDirectionType: 0
+    stunDuration: 0
+    staggerAmount: 10
+    vitalityBuildUp: 1
+    continuousAttack: 0
+    parryLeniency: 0.5
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffDataList: []
+  chainedActions: []
+  windFeedback: {fileID: 0}
+  attackFeedback: {fileID: 0}
+  attackHitFeedback: {fileID: 0}
+  SFX: []
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  spawnAfterWind: 0
+  attackPrefab: {fileID: 7401319977580494411, guid: 781dcb99fba64d4408ca2f4d3a6b5027, type: 3}
+  spawnOffset: {x: 0, y: 0}
+  spawnLocationType: 0
+  UpdateAnimationDirection: 0
+  animationDuration: 0
+  overrideAction: {fileID: 0}
+  nAttacks: 8
+  distanceBeforeFirstAttack: 0.8
+  distanceBetweenAttacks: 1.5
+  delayBetweenAttacks: 0.1

@@ -16,6 +16,7 @@ public struct CharacterReference
     public CharacterMovement cMovement;
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
+    public ActionManager cActionManager;
 }
 public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
 public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3 }
@@ -232,7 +233,8 @@ public class CharacterManager : MonoBehaviour
 
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
-        stunCancelTimer = timeBeforeCancellable;
+
+        stunCancelTimer = stunTimer<timeBeforeCancellable? stunTimer : timeBeforeCancellable;
 
         if (stunCancelTimer <= 0)
         {
@@ -456,10 +458,10 @@ public class CharacterManager : MonoBehaviour
 
     protected virtual void ResolveBuff(BuffData buffData, bool isApplying) {
         switch (buffData.type) {
-            case BuffType.DefenseUp:
+            case BuffType.DefenseMultiplier:
                 characterRef.hurtBox.SetDefenseModifier(isApplying ? buffData.amount : 1);
                 break;
-            case BuffType.StairsSlow:
+            case BuffType.SpeedMultiplier:
                 characterRef.cMovement.SetSpeedMultiplier(isApplying ? buffData.amount : 1);
                 break;
             default:

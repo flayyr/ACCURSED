@@ -69,6 +69,10 @@ public class LightManager : MonoBehaviour
             GraphicsBuffer.Target.Structured,
             MAX_LIGHTS,
             Marshal.SizeOf<GPULight>());
+
+        if (cam == null) {
+            cam = Camera.main;
+        }
     }
 
     private void OnDestroy()

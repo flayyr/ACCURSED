@@ -28,7 +28,7 @@ public class ActionManager : MonoBehaviour
         cAnimator.OnActionFinished += EndAction;
     }
 
-    private void Update() {
+    protected virtual void Update() {
         UpdateWind();
         UpdateStunTimer();
     }
@@ -46,22 +46,17 @@ public class ActionManager : MonoBehaviour
 
     // gets the next action from the queue and performs it
     private void GetNextAction() {
-        if (!cData.isIdle)
-            return;
-
-        cData.currentAction = actionQueuer.GetNextAction();
-        if (cData.currentAction != null) {
-            PerformAction();
-        }
+        GetNextAction(null);
     }
     // overload for chaining actions
-    private void GetNextAction(ActionSO previousAction) {
+    protected virtual void GetNextAction(ActionSO previousAction) {
         if (!cData.isIdle)
             return;
 
         cData.currentAction = actionQueuer.GetNextAction();
         if (cData.currentAction != null) {
-            cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
+            if(previousAction!= null)
+                cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
             PerformAction();
         }
     }
@@ -76,7 +71,7 @@ public class ActionManager : MonoBehaviour
         PerformAction();
     }
 
-    private void PerformAction() {
+    protected void PerformAction() {
         cData.currentAction.onStart?.Invoke();
 
         //some actions, like dashing, can change directions mid action chain. though this does not yet work with mouse directions
@@ -183,7 +178,7 @@ public class ActionManager : MonoBehaviour
         //sets up the stun timers. stunCancel is used for dashing which lets player cancel out of a stun
         if (stunTimer < stunDuration)
             stunTimer = stunDuration;
-        stunCancelTimer = timeBeforeCancellable;
+        stunCancelTimer = Mathf.Min( stunDuration, timeBeforeCancellable);
 
         if (stunCancelTimer <= 0) {
             cData.actionState = ActionState.StunnedCancellable;
@@ -204,14 +199,18 @@ public class ActionManager : MonoBehaviour
 
     protected virtual void UpdateStunTimer() {
         if (stunCancelTimer > 0) {
-            stunCancelTimer -= Time.deltaTime;
-            if (stunCancelTimer <= 0) {
+            if (cData.actionState == ActionState.Stunned) {
+                stunCancelTimer -= Time.deltaTime;
+                if (stunCancelTimer <= 0) {
+                    stunCancelTimer = 0;
+                    cData.actionState = ActionState.StunnedCancellable;
+                }
+            } else {
                 stunCancelTimer = 0;
-                cData.actionState = ActionState.StunnedCancellable;
             }
         }
 
-        if (stunTimer > 0) {
+        if (stunTimer > 0 || (cData.actionState is ActionState.Stunned or ActionState.StunnedCancellable)) {
             stunTimer -= Time.deltaTime;
             if (stunTimer <= 0) {
                 stunTimer = 0;

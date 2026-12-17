@@ -9,6 +9,7 @@ public class EnemyData : CharacterData
     [SerializeField] private float staggerRecovery = 3;
     [SerializeField] private float staggerRecoveryDelay = 1;
     [SerializeField] private float staggerDecay = 2;
+    [SerializeField] public float staggerDuration = 0.5f;
     public float currStagger { get; private set; }
     private float maxStagger;
     private float staggerRecoveryTimer = 0f;

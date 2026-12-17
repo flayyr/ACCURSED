@@ -34,6 +34,8 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     ActionInstance currAttackAction;
 
+    public delegate void FunctionCall();
+
     private void Awake() {
         actionQueuer = GetComponent<ActionQueuer>();
         pData = GetComponent<PlayerData>();
@@ -78,11 +80,13 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
         }
     }
 
-    public bool CueRemembrance() {
+    public bool CueRemembrance(FunctionCall updateDirectionFunc) {
         if (remembranceAbilitySO == null)
             return false;
         if (pData.currentRemembranceCharge < remembranceAbilitySO.requiredCharge)
             return false;
+
+        updateDirectionFunc();
 
         actionQueuer.QueueAction(remembranceAbilitySO);
         pData.UpdateRemembranceCharge(-remembranceAbilitySO.requiredCharge);
@@ -91,11 +95,13 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
         return true;
     }
 
-    public bool CueVestige() {
+    public bool CueVestige(FunctionCall updateDirectionFunc) {
         if (vestigeAbilitySO == null)
             return false;
         if (vestigeCDTimer < vestigeAbilitySO.vestigeCoolDown)
             return false;
+
+        updateDirectionFunc();
 
         actionQueuer.QueueAction(vestigeAbilitySO);
         vestigeCDTimer = 0f;
@@ -107,9 +113,11 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
     }
 
     // Future entry point, not currently connected to a Player input action.
-    public bool UseFable() {
+    public bool UseFable(FunctionCall updateDirectionFunc) {
         if (fableAbility == null)
             return false;
+
+        updateDirectionFunc();
 
         actionQueuer.QueueAction(fableAbility);
         OnAbilityUsed?.Invoke();
@@ -117,8 +125,11 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
         return true;
     }
 
-    public bool UseHeal() {
+    public bool UseHeal(FunctionCall updateDirectionFunc) {
         if (pData.CanHeal()) {
+            if(updateDirectionFunc != null)
+                updateDirectionFunc();
+
             actionQueuer.QueueAction(healingActionSO);
             OnHealUsed?.Invoke();
             return true;

@@ -13,8 +13,9 @@ public class AttackData
     public float knockbackPower;
     public KnockBackDirectionType knockbackDirectionType = KnockBackDirectionType.FromAttackerPosition;
     public float stunDuration;
-    public float staggerAmount;
+    public float staggerAmount = 10;
     public float vitalityBuildUp = 1;
+    public bool continuousAttack = false;
     [Range(-0.01f, 1)] public float parryLeniency = 0.5f;
     [Header("Auto Aim")]
     public bool useAutoAim = true;
@@ -39,7 +40,7 @@ public class BuffData {
     public float amount;
     public float duration;
 }
-public enum BuffType { None, DefenseUp, StairsSlow, RimeflowerFreeze }
+public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze }
 public enum BuffTarget { Enemy, Player }
 
 [CreateAssetMenu(fileName = "ActionSO", menuName = "Actions/ActionSO")]
@@ -47,6 +48,7 @@ public class ActionSO : ScriptableObject
 {
     [SerializeField] public string actionName;
     [SerializeField] public string windAnimationState;//will need to rename this at some point, not done rn cus i dont want to reinput all the animation names just yet
+    [SerializeField] public bool isIntensive;
 
     [Header("Winding")]
     [SerializeField] public bool useWind;

@@ -32,6 +32,8 @@ public class HurtBox : MonoBehaviour
     bool parrying = false;
     Coroutine parryCoroutine;
 
+    Coroutine invincibilityCoroutine;
+
     float defenseModifier = 1;
 
     void Start()
@@ -51,7 +53,18 @@ public class HurtBox : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision) {
         if (!invincible) {
-            OnTriggerEnter2D(collision);
+            HitBox hitBox = null;
+            if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer && !personalHitBoxes.Contains(collision.gameObject)) {
+                hitBox = collision.gameObject.GetComponent<HitBox>();
+                if(hitBox.GetAttackData().continuousAttack)
+                    HurtByHitbox(hitBox);
+            }
+
+            if ((hitBox != null || collision.gameObject.TryGetComponent<HitBox>(out hitBox))
+                && !personalHitBoxes.Contains(collision.gameObject)) {
+                if (hitBox.GetAttackData().continuousAttack)
+                    ReceiveBuff(hitBox);
+            }
         }
     }
 
@@ -99,11 +112,6 @@ public class HurtBox : MonoBehaviour
             } else if (!invincible) {
                 InvincibleForSeconds(afterHurtInvincibleDuration);
                 // Use Hitbox info to affect me
-                if (cManager != null) {
-                    cManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
-                    cManager.Stagger(attackData.staggerAmount);
-                    cManager.Launch(direction, attackData.knockbackPower, true);
-                }
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
                     if(cActionManager is EnemyActionManager eActionManager)
@@ -153,7 +161,10 @@ public class HurtBox : MonoBehaviour
 
     public void InvincibleForSeconds(float seconds)
     {
-        StartCoroutine(InvisibilityTime(seconds));
+        if (invincibilityCoroutine != null) {
+            StopCoroutine(invincibilityCoroutine);
+        }
+        invincibilityCoroutine = StartCoroutine(InvisibilityTime(seconds));
     }
 
     IEnumerator InvisibilityTime(float duration)

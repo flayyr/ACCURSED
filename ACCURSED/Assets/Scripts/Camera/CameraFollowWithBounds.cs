@@ -14,6 +14,7 @@ public class CameraFollowWithMapEdges : MonoBehaviour
     [SerializeField] private Camera mainCamera;
 
     [SerializeField] private float zOffset = -10f;
+    [SerializeField] private float yOffset = 1f;
 
     [Header("Map Edges")]
     [Tooltip("The actual left edge of the map in world position.")]
@@ -108,7 +109,7 @@ public class CameraFollowWithMapEdges : MonoBehaviour
 
         Vector3 cameraOffsetFromRig = mainCamera.transform.position - transform.position;
 
-        Vector3 desiredCameraCenter = desiredRigPosition + cameraOffsetFromRig;
+        Vector3 desiredCameraCenter = desiredRigPosition + cameraOffsetFromRig + Vector3.up * yOffset;
 
         float clampedCameraX;
         float clampedCameraY;
