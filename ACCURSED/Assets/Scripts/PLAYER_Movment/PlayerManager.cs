@@ -23,7 +23,7 @@ public class PlayerManager : CharacterManager
 {
     [SerializeField] Transform playerOffset;
     [SerializeField] PlayerReference playerRef;
-    [SerializeField] DashAction dashAction;
+    [SerializeField] IFrameAction dashAction;
     [SerializeField] float parryGriefGain;
     [SerializeField] SpriteRenderer spriteRenderer;
 
@@ -103,7 +103,7 @@ public class PlayerManager : CharacterManager
     {
         if ((combatState is ActionState.Idle or ActionState.StunnedCancellable) && dashTimer<=0)
         {
-            dashTimer = dashAction.dashCooldown;
+            //dashTimer = dashAction.dashCooldown;
             PlayActionInstantly(dashAction);
             return true;
         }
