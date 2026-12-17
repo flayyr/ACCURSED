@@ -65,6 +65,16 @@ public class SettingsControllerBindingManager : MonoBehaviour
 
     public SettingsControllerControl GetBinding(SettingsKeybindAction action)
     {
+#if UNITY_EDITOR
+        if (!Application.IsPlaying(gameObject))
+        {
+            if (!Enum.IsDefined(typeof(SettingsKeybindAction), action))
+                throw new ArgumentOutOfRangeException(nameof(action), action, "Unknown controller binding action.");
+            return saveWithPlayerPrefs
+                ? LoadSavedBinding(action, playerPrefsPrefix)
+                : GetDefaultBinding(action);
+        }
+#endif
         EnsureInitialized();
         if (bindings.TryGetValue(action, out SettingsControllerControl control))
             return control;

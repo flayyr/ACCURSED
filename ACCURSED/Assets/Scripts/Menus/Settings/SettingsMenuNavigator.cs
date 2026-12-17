@@ -91,6 +91,29 @@ public class SettingsMenuNavigator : MonoBehaviour
         }
     }
 
+    public bool ReturnFromControllerBindings()
+    {
+        if (isListeningForBinding || isAdjustingSlider || tabs.Count == 0)
+            return false;
+
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            SettingsTabButton tab = tabs[i];
+            if (tab == null || tab.tabPanel == null || !tab.tabPanel.activeInHierarchy)
+                continue;
+
+            SettingsControllerBindingPageDisplay page =
+                tab.tabPanel.GetComponentInChildren<SettingsControllerBindingPageDisplay>(true);
+            if (page == null || !page.IsShowingBindings)
+                continue;
+
+            if (selectedTabIndex != i)
+                SelectTab(i, false);
+            return page.ReturnToControllerDisplay();
+        }
+        return false;
+    }
+
     private void Start()
     {
         RegisterAllSelectables();
