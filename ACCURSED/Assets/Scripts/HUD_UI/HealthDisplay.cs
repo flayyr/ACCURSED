@@ -8,12 +8,14 @@ public class HealthDisplay : MonoBehaviour
     [SerializeField] Image vitalityImage;
     [SerializeField] Image vitalityFreezeImage;
     [SerializeField] Image[] healChargeImages;
+    [SerializeField] StatusDebuffDisplay debuffDisplay;
 
     PlayerStatistics stats;
     PlayerData pData;
     public void Initialize(PlayerStatistics characterStats)
     {
         stats = characterStats;
+        debuffDisplay.Initialize(characterStats);
         OnEnable();
         UpdateHealthDisplay();
         UpdateVitalityDisplay();
@@ -21,6 +23,7 @@ public class HealthDisplay : MonoBehaviour
     }
     public void Initialize(PlayerData data) {
         pData = data;
+        debuffDisplay.Initialize(data);
         OnEnable();
         UpdateHealthDisplay();
         UpdateVitalityDisplay();

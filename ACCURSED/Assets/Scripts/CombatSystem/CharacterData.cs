@@ -164,8 +164,7 @@ public class CharacterData : MonoBehaviour
 
     public void AddBuff(BuffData[] buffDataList) {
         foreach (BuffData buffData in buffDataList) {
-            AddBuff(new BuffInstance(buffData, Time.time));
-            ResolveBuff(buffData, true);
+            ResolveBuff(buffData, AddBuff(new BuffInstance(buffData, Time.time)));
         }
     }
 
@@ -177,28 +176,64 @@ public class CharacterData : MonoBehaviour
             case BuffType.SpeedMultiplier:
                 characterRef.cMovementNew.SetSpeedMultiplier(isApplying ? buffData.amount : 1);
                 break;
+            case BuffType.ShieldUp:
+                if (RemoveBuffType(BuffType.ShieldUp)) {
+                    //lower
+
+                } else {
+                    //raise
+
+                }
+
+
+                break;
             default:
                 break;
         }
     }
 
-    void AddBuff(BuffInstance newInstance) {
+    bool RemoveBuffType(BuffType buffType) {
+        for (int i = 0; i<buffInstances.Count; i++) {
+            if (buffInstances[i].data.type == buffType) {
+                buffInstances.RemoveAt(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool AddBuff(BuffInstance newInstance) {
+        //returns if the newInstance is actually new not not already in the list
         for (int i = 0; i < buffInstances.Count; i++) {
             BuffInstance currBuff = buffInstances[i];
 
             if (currBuff.data.type == newInstance.data.type) {
                 currBuff.startTime = newInstance.startTime;
                 currBuff.data.duration = Mathf.Max(currBuff.data.duration, newInstance.data.duration);
-                return;
+                //not useful right now but potentially useful later
+                //switch (newInstance.data.repeatBuffResolveType) {
+                //    case RepeatBuffValueResolveType.UseLatest: currBuff.data.amount = newInstance.data.amount; break;
+                //    case RepeatBuffValueResolveType.UseOldest: break;
+                //    case RepeatBuffValueResolveType.Sum: currBuff.data.amount += newInstance.data.amount; break;
+                //    case RepeatBuffValueResolveType.Max: Mathf.Max(currBuff.data.amount, newInstance.data.amount); break;
+                //    case RepeatBuffValueResolveType.Min: Mathf.Min(currBuff.data.amount, newInstance.data.amount); break;
+                //}
+
+                return false;
             }
         }
         buffInstances.Add(newInstance);
+        return true;
     }
 
     void UpdateBuffs() {
         for (int i = 0; i < buffInstances.Count; i++) {
             BuffInstance currBuff = buffInstances[i];
             if (currBuff.data.duration < 0) {
+                //keep without removing, assume that ResolveBuff will remove it at some point
+
+            }else if (currBuff.data.duration == 0) {
+                //delete instantly without revolving
                 buffInstances.RemoveAt(i);
                 i--;
             } else if (currBuff.startTime + currBuff.data.duration < Time.time) {

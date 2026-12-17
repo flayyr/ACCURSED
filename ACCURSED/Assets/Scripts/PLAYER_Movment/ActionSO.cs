@@ -39,8 +39,12 @@ public class BuffData {
     public BuffTarget target;
     public float amount;
     public float duration;
+    public RepeatBuffValueResolveType repeatBuffResolveType;
 }
-public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze }
+
+public enum RepeatBuffValueResolveType { Latest, Oldest, Sum, Max, Min }
+
+public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze, ShieldUp }
 public enum BuffTarget { Enemy, Player }
 
 [CreateAssetMenu(fileName = "ActionSO", menuName = "Actions/ActionSO")]
