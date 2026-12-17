@@ -200,24 +200,19 @@ public class Textbox : MonoBehaviour
 
             npcTextBranches = null;
 
+            //i dont really wanna touch this anymore, it works, 
+            //and i fear that the load bearing comment will bring this system crashing to the ground
             if (baseIndexRef < npcText.Count - 1 && !special)
             {
                 //baseIndexRef += 1;
             }
 
             refSpawner.GetComponent<DialogueSpawner>().baseIndex++;
-            //Debug.Log("thist hing");
 
-            if (npcText[baseIndexRef].kill)
-            {
-                //refSpawner.gameObject.transform.parent.gameObject.SetActive(false);
-                refSpawner.gameObject.SetActive(false);
-            }
-
+            //if npc has a variable to be set true, set it here
             if (npcText[baseIndexRef].varName != "")
             {
                 var temp = npcText[baseIndexRef].varName;
-                //if (!QuestVarHolder.instance.questBools[temp])
                 {
                     QuestVarHolder.instance.questBools[temp] = true;
                     Debug.Log(QuestVarHolder.instance.questBools[temp]);
@@ -225,9 +220,27 @@ public class Textbox : MonoBehaviour
                 }
             }
 
-            if(npcText[baseIndexRef].objectToActivate != null)
+            //handles taking/giving money from the player via dialogue
+            if(npcText[baseIndexRef].moneyGive != 0)
+            {
+                CurrencyManager.AddCurrency(npcText[baseIndexRef].moneyGive);
+            }
+
+            if(npcText[baseIndexRef].moneyTake != 0)
+            {
+                CurrencyManager.SubtractCurrency(npcText[baseIndexRef].moneyTake);
+            }
+
+            //turns on an object if needed
+            if (npcText[baseIndexRef].objectToActivate != null)
             {
                 npcText[baseIndexRef].objectToActivate.SetActive(true);
+            }
+
+            //kills the gameobject
+            if (npcText[baseIndexRef].kill)
+            {
+                refSpawner.gameObject.SetActive(false);
             }
 
             gameObject.SetActive(false);
