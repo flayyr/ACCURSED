@@ -34,8 +34,6 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     ActionInstance currAttackAction;
 
-    public delegate void FunctionCall();
-
     private void Awake() {
         actionQueuer = GetComponent<ActionQueuer>();
         pData = GetComponent<PlayerData>();
@@ -80,44 +78,48 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
         }
     }
 
-    public bool CueRemembrance(FunctionCall updateDirectionFunc) {
+    public bool CueRemembrance(ActionInstance.FunctionCall updateDirectionFunc) {
         if (remembranceAbilitySO == null)
             return false;
         if (pData.currentRemembranceCharge < remembranceAbilitySO.requiredCharge)
             return false;
 
-        updateDirectionFunc();
-
-        actionQueuer.QueueAction(remembranceAbilitySO);
-        pData.UpdateRemembranceCharge(-remembranceAbilitySO.requiredCharge);
-        OnAbilityUsed?.Invoke();
+        actionQueuer.QueueAction(remembranceAbilitySO, UseRemembrance);
 
         return true;
     }
 
-    public bool CueVestige(FunctionCall updateDirectionFunc) {
+    private void UseRemembrance() {
+        pData.UpdateRemembranceCharge(-remembranceAbilitySO.requiredCharge);
+        OnAbilityUsed?.Invoke();
+    }
+
+    public bool CueVestige(ActionInstance.FunctionCall updateDirectionFunc) {
         if (vestigeAbilitySO == null)
             return false;
         if (vestigeCDTimer < vestigeAbilitySO.vestigeCoolDown)
             return false;
 
-        updateDirectionFunc();
+        //updateDirectionFunc();
 
-        actionQueuer.QueueAction(vestigeAbilitySO);
-        vestigeCDTimer = 0f;
-        vestigeTimers[vestigeAbilitySO] = 0f;
-        vestigeUI?.SetFrameFill(vestigeAbilitySO.vestigeCoolDown <= 0f ? 1f : 0f);
-        OnAbilityUsed?.Invoke();
+        actionQueuer.QueueAction(vestigeAbilitySO, UseVestige);
 
         return true;
     }
 
+    private void UseVestige() {
+        vestigeCDTimer = 0f;
+        vestigeTimers[vestigeAbilitySO] = 0f;
+        vestigeUI?.SetFrameFill(vestigeAbilitySO.vestigeCoolDown <= 0f ? 1f : 0f);
+        OnAbilityUsed?.Invoke();
+    }
+
     // Future entry point, not currently connected to a Player input action.
-    public bool UseFable(FunctionCall updateDirectionFunc) {
+    public bool UseFable(ActionInstance.FunctionCall updateDirectionFunc) {
         if (fableAbility == null)
             return false;
 
-        updateDirectionFunc();
+        //updateDirectionFunc();
 
         actionQueuer.QueueAction(fableAbility);
         OnAbilityUsed?.Invoke();
@@ -125,10 +127,10 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
         return true;
     }
 
-    public bool UseHeal(FunctionCall updateDirectionFunc) {
+    public bool UseHeal(ActionInstance.FunctionCall updateDirectionFunc) {
         if (pData.CanHeal()) {
-            if(updateDirectionFunc != null)
-                updateDirectionFunc();
+            //if(updateDirectionFunc != null)
+            //    updateDirectionFunc();
 
             actionQueuer.QueueAction(healingActionSO);
             OnHealUsed?.Invoke();

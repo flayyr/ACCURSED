@@ -53,6 +53,7 @@ public class ShakeInteractNew : MonoBehaviour
         SetupSpriteRenderers();
     }
 
+#if UNITY_EDITOR
     private void Update()
     {
         // Optional keyboard testing, useful for checking the shader shake without needing collisions.
@@ -61,6 +62,7 @@ public class ShakeInteractNew : MonoBehaviour
             Shake();
         }
     }
+#endif
 
     private void SetupSpriteRenderers()
     {

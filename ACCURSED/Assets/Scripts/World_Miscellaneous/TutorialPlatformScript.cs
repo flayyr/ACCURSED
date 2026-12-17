@@ -16,6 +16,7 @@ public class TutorialPlatformScript : MonoBehaviour
     [SerializeField] float cameraSize;
     [Space]
     [SerializeField] EnemyDeath[] enemies;
+    [SerializeField] AbilityTriggeredSwitch statue;
     [SerializeField] AspectObject aspect;
     [Space]
     [SerializeField] ScreenFadeOverlay screenFadePrefab;
@@ -39,6 +40,8 @@ public class TutorialPlatformScript : MonoBehaviour
                 StartLowered();
             }
         }
+
+        statue.OnStateChanged += CheckLowerRequirements;
     }
 
     void DecrementEnemies(CharacterDeath enemy)
@@ -46,10 +49,18 @@ public class TutorialPlatformScript : MonoBehaviour
         numEnemies--;
         enemy.OnCharacterDead -= DecrementEnemies;
 
-        if(numEnemies <= 0 && !lowered)
-        {
-            StartCoroutine(LowerPlatform());
-        }
+        CheckLowerRequirements();
+    }
+
+    void CheckLowerRequirements() {
+        if (lowered)
+            return;
+        if (numEnemies > 0)
+            return;
+        if (!statue.IsActivated)
+            return;
+
+        StartCoroutine(LowerPlatform());
     }
 
     void StartLowered() {

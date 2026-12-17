@@ -61,7 +61,10 @@ public class PlayerActionManager : ActionManager
     }
 
     protected override void DirectionUpdate() {
-        pController.UpdateAimingDirection(true);
+        if (cData.currentAction.actionSO.useMouseDirection)
+            pController.UpdateAimingDirection(true);
+        else
+            pData.SetAimDirectionToMovement();
         base.DirectionUpdate();
     }
 
