@@ -13,12 +13,41 @@ public static class CurrencyManager
         BalanceChanged?.Invoke(Balance);
     }
 
-    public static void AddCurrency(int amount)
+    public static bool AddCurrency(int amount)
     {
         if (amount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(amount), "Currency to add must be positive.");
+        {
+            Debug.Log($"Currency transaction failed: amount to add must be positive (received {amount}).");
+            return false;
+        }
 
-        Balance = checked(Balance + amount);
+        if (Balance > int.MaxValue - amount)
+        {
+            Debug.Log($"Currency transaction failed: adding {amount} would exceed the maximum balance.");
+            return false;
+        }
+
+        Balance += amount;
         BalanceChanged?.Invoke(Balance);
+        return true;
+    }
+
+    public static bool SubtractCurrency(int amount)
+    {
+        if (amount <= 0)
+        {
+            Debug.Log($"Currency transaction failed: amount to subtract must be positive (received {amount}).");
+            return false;
+        }
+
+        if (amount > Balance)
+        {
+            Debug.Log($"Currency transaction failed: cannot subtract {amount} from a balance of {Balance}.");
+            return false;
+        }
+
+        Balance -= amount;
+        BalanceChanged?.Invoke(Balance);
+        return true;
     }
 }
