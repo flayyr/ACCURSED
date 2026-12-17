@@ -14,6 +14,7 @@ public class HitBox : MonoBehaviour
     [SerializeField] bool destroyOnHit;
 
     [Header("VFX")]
+    //[SerializeField] bool usePlayerVFXSpawner;
     [Tooltip("Spawner for attack hit vfx, auto-found on a sibling if left empty")]
     [SerializeField] private VFXSpawner vfxSpawner;
 
@@ -38,6 +39,9 @@ public class HitBox : MonoBehaviour
         if(cData==null)
             cData = GetComponentInParent<CharacterData>();
         originObject = transform.root.gameObject;
+
+        //if (usePlayerVFXSpawner)
+        //    vfxSpawner = PersistentPlayer.playerDataInstance.characterRef.vfxSpawner;
 
         if (vfxSpawner == null && transform.parent != null)
             vfxSpawner = transform.parent.GetComponentInChildren<VFXSpawner>();

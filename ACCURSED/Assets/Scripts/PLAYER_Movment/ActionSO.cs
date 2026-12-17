@@ -134,13 +134,13 @@ public class ActionSO : ScriptableObject
 
     public virtual void PlaySFX(ref CharacterReference characterRef, int index) {
         AudioManager.instance.PlayOneShot(SFX[index], characterRef.cData.transform.position);
-        Debug.Log("Playing " + SFX[index]);
+        //Debug.Log("Playing " + SFX[index]);
     }
 
     public virtual void ConnectAttack(ref CharacterReference attackerRef, Vector3 hitLocation, params GameObject[] otherEntities) {
         if (!attackConnectSFX.IsNull) {
             AudioManager.instance.PlayOneShot(attackConnectSFX, attackerRef.cData.transform.position);
-            Debug.Log("Playing " + attackConnectSFX);
+            //Debug.Log("Playing " + attackConnectSFX);
         }
         if (attackHitFeedback != null) {
             attackerRef.vfxSpawner.SpawnAttackHitVFX(this, hitLocation, otherEntities);
