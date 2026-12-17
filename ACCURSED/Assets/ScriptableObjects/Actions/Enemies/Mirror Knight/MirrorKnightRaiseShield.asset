@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: MirrorKnightRaiseShield
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
   actionName: RaiseShield
-  actionAnimationState: RaiseShield
   windAnimationState: RaiseShield
+  isIntensive: 0
+  useWind: 0
   windDuration: 0
+  allowDirectionUpdate: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -24,11 +26,33 @@ MonoBehaviour:
     m_RotationOrder: 4
   attackData:
     attackDamage: 0
-    stepAmount: 0
     knockbackPower: 0
+    knockbackDirectionType: 0
     stunDuration: 0
+    staggerAmount: 10
     vitalityBuildUp: 0
+    continuousAttack: 0
     parryLeniency: 0.6
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffDataList: []
+  chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
+  SFX:
+  - Guid:
+      Data1: 212646157
+      Data2: 1313879345
+      Data3: -1843908700
+      Data4: 1591618452
+    Path: event:/Footsteps/SFX/Demo_Shield
+  attackConnectSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
