@@ -18,6 +18,7 @@ MonoBehaviour:
   useWind: 1
   windDuration: 1
   allowDirectionUpdate: 0
+  useMouseDirection: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -42,17 +43,19 @@ MonoBehaviour:
       target: 0
       amount: 2
       duration: 2
+      repeatBuffResolveType: 0
+  selfAppliedBuffs: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
   SFX:
   - Guid:
-      Data1: 630921642
-      Data2: 1340583799
-      Data3: -280917858
-      Data4: -866510179
-    Path: event:/Footsteps/SFX/Demo_shatter
+      Data1: -1689993147
+      Data2: 1175402359
+      Data3: 595829935
+      Data4: 1809134129
+    Path: event:/Footsteps/SFX/Demo_summon
   attackConnectSFX:
     Guid:
       Data1: 667952738
