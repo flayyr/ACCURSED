@@ -62,7 +62,9 @@ public class EscMenuController : MonoBehaviour
     {
         StopCurrentTransition();
         isOpen = true;
+        escMenuCanvas.alpha = 0f;
         escMenu.SetActive(true);
+        Canvas.ForceUpdateCanvases();
         menuAppear = StartCoroutine(MenuOpenRoutine());
 
         //GamePauseController.Instance.PauseGame();

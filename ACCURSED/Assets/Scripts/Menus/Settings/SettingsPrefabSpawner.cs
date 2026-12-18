@@ -45,6 +45,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
     private GameObject settingsCanvasObject;
     private SettingsMenuNavigator settingsNavigator;
     private bool isOpen;
+    private readonly HashSet<GameObject> objectsDisabledBySettings = new HashSet<GameObject>();
 
     public bool IsOpen
     {
@@ -392,8 +393,13 @@ public class SettingsPrefabSpawner : MonoBehaviour
     {
         foreach (GameObject obj in objectsToDisableWhileOpen)
         {
-            if (obj != null)
-                obj.SetActive(false);
+            if (obj == null)
+                continue;
+
+            if (obj.activeSelf)
+                objectsDisabledBySettings.Add(obj);
+
+            obj.SetActive(false);
         }
 
         foreach (MonoBehaviour script in scriptsToDisableWhileOpen)
@@ -421,11 +427,14 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
     private void EnableSceneObjects()
     {
-        foreach (GameObject obj in objectsToDisableWhileOpen)
+        // Only restore objects this spawner actually turned off.
+        foreach (GameObject obj in objectsDisabledBySettings)
         {
             if (obj != null)
                 obj.SetActive(true);
         }
+
+        objectsDisabledBySettings.Clear();
 
         foreach (MonoBehaviour script in scriptsToDisableWhileOpen)
         {
