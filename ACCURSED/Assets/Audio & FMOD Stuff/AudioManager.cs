@@ -1,12 +1,13 @@
 using FMOD;
 using FMOD.Studio;
 using FMODUnity;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using static UnityEngine.Timeline.AnimationPlayableAsset;
 
-[DefaultExecutionOrder(10)]
+[DefaultExecutionOrder(-100)]
 public class AudioManager : MonoBehaviour
 {
     private List<EventInstance> eventInstances;
@@ -14,6 +15,8 @@ public class AudioManager : MonoBehaviour
     public static AudioManager instance { get; private set; }
 
     private EventInstance ambienceEventInstance;
+
+    private Bus masterBus;
 
     private void Awake()
     {
@@ -31,17 +34,32 @@ public class AudioManager : MonoBehaviour
 
         eventInstances = new List<EventInstance>();
         eventEmitters = new List<StudioEventEmitter>();
+        //masterBus = RuntimeManager.GetBus("bus:/");
+        GetBus();
 
-        sceneMusic();
+        //UnityEngine.Debug.Log("running");
 
+        //sceneMusic();
+
+    }
+
+    private IEnumerator GetBus()
+    {
+        // Wait until FMOD finishes loading Master and Master.strings banks
+        while (!RuntimeManager.HaveAllBanksLoaded)
+        {
+            yield return null;
+        }
+
+        masterBus = RuntimeManager.GetBus("bus:/");
+        UnityEngine.Debug.Log("got bus");
     }
 
     private void Start()
     {
-
+        AudioManager.instance.sceneMusic();
     }
 
-    
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -119,12 +137,26 @@ public class AudioManager : MonoBehaviour
         return eventinstance;
     }
 
+    /*
     public static void StopAllEvents(FMOD.Studio.STOP_MODE stopMode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
     {
-        Bus masterBus = RuntimeManager.GetBus("bus:/");
-        masterBus.stopAllEvents(stopMode);
-        UnityEngine.Debug.Log("stopped");
+        if (masterBus.isValid())
+        {
+            instance.masterBus.stopAllEvents(stopMode);
+            UnityEngine.Debug.Log("stopped");
+        }
     }
+    */
+
+    /*
+    public void StopAllAudio()
+    {
+        if (masterBus.isValid())
+        {
+            masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+    }
+    */
 
     public void Cleanup()
     {
