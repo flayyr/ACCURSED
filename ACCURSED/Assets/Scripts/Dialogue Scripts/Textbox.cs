@@ -234,7 +234,7 @@ public class Textbox : MonoBehaviour
             //turns on an object if needed
             if (npcText[baseIndexRef].objectToActivate != null)
             {
-                npcText[baseIndexRef].objectToActivate.SetActive(true);
+                Instantiate(npcText[baseIndexRef].objectToActivate).transform.position = new Vector3(-280.1004f, 89.36312f, 0);//hard coded for cots -280.1004, 89.36312
             }
 
             //kills the gameobject

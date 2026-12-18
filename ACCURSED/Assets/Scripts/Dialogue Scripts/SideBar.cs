@@ -98,9 +98,25 @@ public class SideBar : MonoBehaviour
             if (dialogueOrShop[buttonClicked])
             {
                 //implement shop here
+
+                var source = refTextbox.GetComponent<Textbox>();
+                var sourceSpawner = refParent.GetComponent<DialogueSpawner>();
+
+                sourceSpawner.sidebarPlaceholder = sourceSpawner.placeholder;
+
+                //sourceSpawner.baseIndex = 0;
+                source.npcText.Clear();
+                //source.placeholder = null;
+                if (PersistentPlayer.playerDataInstance != null)
+                {
+                    PersistentPlayer.playerDataInstance.SetControlEnabled(true);
+                }
+
+                //source.baseIndex = 0;
+
                 this.gameObject.SetActive(false);
             }
-            if (!dialogueOrShop[buttonClicked])
+            else if (!dialogueOrShop[buttonClicked])
             {
                 stuff();
             }
@@ -109,12 +125,19 @@ public class SideBar : MonoBehaviour
         else if (buttonClicked == -2)
         {
 
-            var source = refParent.GetComponent<DialogueSpawner>();
+            var source = refTextbox.GetComponent<Textbox>();
+            var sourceSpawner = refParent.GetComponent<DialogueSpawner>();
+
+            sourceSpawner.sidebarPlaceholder = sourceSpawner.placeholder;
+
+            //sourceSpawner.baseIndex = 0;
+            source.npcText.Clear();
             //source.placeholder = null;
             if (PersistentPlayer.playerDataInstance != null)
             {
                 PersistentPlayer.playerDataInstance.SetControlEnabled(true);
             }
+
             //source.baseIndex++;
 
             //source.placeholder = source.sidebarPlaceholder;

@@ -109,5 +109,59 @@ PrefabInstance:
     - {fileID: 2165537588122006127, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
     - {fileID: 1145578280681354175, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3352036615112183975, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1949688505346874933}
   m_SourcePrefab: {fileID: 100100000, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+--- !u!1 &1644946765376343987 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3352036615112183975, guid: b3b0bfde551eb7e4ab3d08734758d951, type: 3}
+  m_PrefabInstance: {fileID: 4057978373143666452}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-1949688505346874933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644946765376343987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f26966d975414640a14ff47f55d249e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSpawner
+  textBoxPrefab: {fileID: 0}
+  sideBarPrefab: {fileID: 0}
+  baseText:
+  - {fileID: 11400000, guid: ee3e8d1e8a21f484c8a6d10cb59b97c0, type: 2}
+  - {fileID: 11400000, guid: c0aab51347814824495f5b9f008a258f, type: 2}
+  sideBarFirst: []
+  NPCID: NPC_VITA_MOTHER
+  varNames:
+  - boss_RECKONERdefeat
+  - NPC_mother_graveyard
+  - NPC_mother_reload
+  - NPC_mother_suggestedAnotherSpot
+  sideBarVarNames: []
+  triggeredDialogues:
+  - questText:
+    - {fileID: 11400000, guid: 9127ce33eda4c7c45bcf8b0ba739cad1, type: 2}
+  - questText:
+    - {fileID: 11400000, guid: 0c1f195c5276b2f4db05feca608d65f6, type: 2}
+  - questText:
+    - {fileID: 11400000, guid: 614dc9d6efdb43644a331acf4db33ab9, type: 2}
+  - questText:
+    - {fileID: 11400000, guid: 4617a41952e7b1e4fb05c42681329b69, type: 2}
+  sideBarCustomizations: []
+  sidebarRunnin: 0
+  baseIndex: 0
+  baseSideDex: 0
+  placeholder: []
+  placeholderOptions: {fileID: 0}
+  highway: []
+  inUse: []
+  tempRefVars: 
+  tempRefSideVars: 
+  tempDialogueHolder: []
+  sidebarPlaceholder: []
