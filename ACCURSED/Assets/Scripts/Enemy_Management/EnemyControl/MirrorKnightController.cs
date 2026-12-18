@@ -3,7 +3,7 @@ using SaintsField.Playa;
 using SaintsField;
 using System.Security.Claims;
 
-public class MirrorKnightController : EnemyController
+public class MirrorKnightController : DEPRECATED_EnemyController
 {
     public enum ShieldState { Up=0, Down, Raising, Lowering }
 

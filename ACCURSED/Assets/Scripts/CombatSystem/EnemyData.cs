@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyData : CharacterData
 {
     [Header("Enemy Data")]
+    [SerializeField] public bool isBoss;
     [Header("Stagger")]
     [SerializeField] private float staggerBaseMax = 20;
     [SerializeField] private float staggerBuildUp = 5;
@@ -14,10 +15,24 @@ public class EnemyData : CharacterData
     private float maxStagger;
     private float staggerRecoveryTimer = 0f;
 
+    EnemyControllerNew eController;
+
+    protected override void Start() {
+        base.Start();
+        eController = GetComponent<EnemyControllerNew>();
+    }
+
     protected override void Update()
     {
         base.Update();
         UpdateStagger();
+    }
+
+    public override void Reset() {
+        base.Reset();
+        if(eController == null)
+            eController = GetComponent<EnemyControllerNew>();
+        eController.Reset();
     }
 
     private void UpdateStagger()

@@ -49,7 +49,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
     [SerializeField][ReadOnly] protected Transform playerTransform;
 
     protected ActionManager cActionManager;
-    protected CharacterData cData;
+    protected EnemyData cData;
     protected ActionQueuer actionQueuer;
     protected EnemyActionKit enemyActionKit;
     #endregion
@@ -75,7 +75,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         agent = GetComponent<NavMeshAgent>();
 
         cActionManager = GetComponent<ActionManager>();
-        cData = GetComponent<CharacterData>();
+        cData = GetComponent<EnemyData>();
         enemyActionKit = GetComponent<EnemyActionKit>();
         actionQueuer = GetComponent<ActionQueuer>();
     }
@@ -83,6 +83,11 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
     void Update() {
         StateUpdate();
         TimerUpdates();
+    }
+
+    public void Reset() {
+        enemyState = EnemyState.neutral;
+        PickNewPatrolTarget();
     }
 
     void TimerUpdates() {
@@ -147,6 +152,9 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         float distToPlayer = Vector2.Distance(transform.position, playerTransform.position);
         if (distToPlayer <= detectionRadius) {
             enemyState = EnemyState.pursuing;
+            if (cData.isBoss) {
+                BossHealthBarUI.instance.SetEnemyData(cData);
+            }
         }
     }
     #endregion
@@ -211,6 +219,10 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
             enemyState = EnemyState.neutral;
             StopMoving();
             PickNewPatrolTarget();
+
+            if (cData.isBoss) {
+                BossHealthBarUI.instance.Hide(cData);
+            }
         }
     }
     #endregion

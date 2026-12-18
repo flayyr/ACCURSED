@@ -101,11 +101,6 @@ public class HurtBox : MonoBehaviour
             //point on my collider closest to the hitbox, used as the hit/parry vfx position
             Vector2 hitPoint = myCollider.ClosestPoint(hitBox.transform.position);
 
-            if(hitBox.GetAttackData().attackDamage <= 0)
-            {
-                return;
-            }
-
             if (parrying && hitAlignment <= attackData.parryLeniency) {
                 hitBox.Parried();
 
@@ -119,7 +114,6 @@ public class HurtBox : MonoBehaviour
                 //Debug.Log("successful parry, accuracy: " + (1f - hitAlignment));
                 //Debug.Log("hitBoxDir: " + direction + " my dir: " + facingDirection + " accuracy: " + (1f - hitAlignment));
             } else if (!invincible) {
-                InvincibleForSeconds(afterHurtInvincibleDuration);
                 // Use Hitbox info to affect me
                 if(cActionManager != null) {
                     cActionManager.Stun(attackData.stunDuration, durationUntilDodgeCancellable);
@@ -129,15 +123,23 @@ public class HurtBox : MonoBehaviour
                     cActionManager.Launch(direction, attackData.knockbackPower, true);
                 }
 
-                if(cData != null)
-                    cData.UpdateHealth(-(attackData.attackDamage / defenseModifier));   
-
                 hitBox.Hit(this, hitPoint, transform.root.gameObject);
 
+
+
+
+                if (hitBox.GetAttackData().attackDamage <= 0)
+                    return;
+
+                InvincibleForSeconds(afterHurtInvincibleDuration);
+
+                if (cData != null)
+                    cData.UpdateHealth(-(attackData.attackDamage / defenseModifier));
+
                 //play hurt sfx
-                if(!hitSFX.IsNull)
+                if (!hitSFX.IsNull)
                     AudioManager.instance.PlayOneShot(hitSFX, cData.transform.position);
-                if(hurtVFXPrefab != null)
+                if (hurtVFXPrefab != null)
                     cData.characterRef.vfxSpawner.SpawnVFX(hurtVFXPrefab, (Vector3)hitPoint, null);
             }
         }

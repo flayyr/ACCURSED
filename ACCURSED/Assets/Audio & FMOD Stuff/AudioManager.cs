@@ -1,9 +1,10 @@
-using UnityEngine;
-using FMODUnity;
 using FMOD;
 using FMOD.Studio;
+using FMODUnity;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEngine.Timeline.AnimationPlayableAsset;
 
 [DefaultExecutionOrder(10)]
 public class AudioManager : MonoBehaviour
@@ -72,8 +73,8 @@ public class AudioManager : MonoBehaviour
         }
         */
 
-        Cleanup();
-        sceneMusic();
+        //Cleanup();
+        //sceneMusic();
     }
     
 
@@ -100,6 +101,7 @@ public class AudioManager : MonoBehaviour
         if (state != PLAYBACK_STATE.PLAYING)
         {
             ambienceEventInstance = CreateEventInstance(ambienceEventReference);
+            UnityEngine.Debug.Log(ambienceEventReference);
             ambienceEventInstance.start();
         }
     }
@@ -113,15 +115,26 @@ public class AudioManager : MonoBehaviour
     {
         EventInstance eventinstance = RuntimeManager.CreateInstance(eventReference);
         eventInstances.Add(eventinstance);
+        //UnityEngine.Debug.Log(eventinstance);
         return eventinstance;
+    }
+
+    public static void StopAllEvents(FMOD.Studio.STOP_MODE stopMode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
+    {
+        Bus masterBus = RuntimeManager.GetBus("bus:/");
+        masterBus.stopAllEvents(stopMode);
+        UnityEngine.Debug.Log("stopped");
     }
 
     public void Cleanup()
     {
         //UnityEngine.Debug.Log("cleaning");
-        foreach(EventInstance eventInstance in eventInstances)
+
+        foreach (EventInstance eventInstance in eventInstances)
         {
+            UnityEngine.Debug.Log("cleaning");
             eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            //ambienceEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             //eventInstance.release();
         }
     }

@@ -130,9 +130,9 @@ public class QuestVarHolder : MonoBehaviour
     {
         #region vita stuff
 
-        if (questBools["boss_RECKONERdefeat"] && questBools["NPC_rimelight_takenEye"])
+        //if (questBools["NPC_rimelight_takenEye"])
         {
-            questBools["boss_COTSfight"] = true;
+           // questBools["boss_COTSfight"] = true;
         }
 
         #endregion
