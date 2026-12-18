@@ -1,4 +1,5 @@
 using Esper.ESave;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,7 @@ public class SavesManager : MonoBehaviour
 
     [SerializeField] string gameStartScene;
     [SerializeField] Vector3 gameStartPosition;
+    [SerializeField] string[] ignoredSceneNames;
 
     string savedScene;
     float playerPosX;
@@ -61,7 +63,8 @@ public class SavesManager : MonoBehaviour
     }
 
     public void Save() {
-        saveFile.AddOrUpdateData("_SceneName", SceneManager.GetActiveScene().name);
+        if(!ignoredSceneNames.Contains(SceneManager.GetActiveScene().name))
+            saveFile.AddOrUpdateData("_SceneName", SceneManager.GetActiveScene().name);
         saveFile.AddOrUpdateData("_playerPosX", PersistentPlayer.Instance.transform.position.x);
         saveFile.AddOrUpdateData("_playerPosY", PersistentPlayer.Instance.transform.position.y);
         saveFile.Save();
