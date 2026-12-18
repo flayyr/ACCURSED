@@ -46,6 +46,8 @@ public class EnemyDeath : CharacterDeath
             BossHealthBarUI.instance.Hide(eData);
         }
 
+        PersistentPlayer.playerDataInstance.pursuingEnemyCount--;
+
         base.Die();
     }
 

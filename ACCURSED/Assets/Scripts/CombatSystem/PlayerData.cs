@@ -27,6 +27,8 @@ public class PlayerData : CharacterData
     [HideInInspector] public float currentVitalityFreeze;
     [HideInInspector] public float totalVitalityFreeze = 1;
 
+    public int pursuingEnemyCount { get; set; }
+
     protected override void Start() {
         base.Start();
 
@@ -129,6 +131,8 @@ public class PlayerData : CharacterData
         OnHealChargeUpdate?.Invoke();
         OnVitalityUpdate?.Invoke();
         OnRemembranceChargeUpdate?.Invoke();
+
+        pursuingEnemyCount = 0;
 
         actionState = ActionState.Idle;
     }

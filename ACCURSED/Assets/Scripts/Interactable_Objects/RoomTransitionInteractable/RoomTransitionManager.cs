@@ -187,6 +187,8 @@ public class RoomTransitionManager : MonoBehaviour
             SavesManager.Instance.Save();
         }
 
+        PersistentPlayer.playerDataInstance.pursuingEnemyCount = 0;
+
         yield return new WaitForSecondsRealtime(3f);
 
         /*if (holdBlackAfterSceneLoad > 0f)
