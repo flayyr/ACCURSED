@@ -2,11 +2,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [ExecuteInEditMode]
+[DefaultExecutionOrder(-50)]
 public class AspectObject : MonoBehaviour
 {
     [SerializeField] private AspectSO aspectSO;
-
-    Vector3 originalPosition;
 
 #if UNITY_EDITOR
     private void Update()
@@ -19,11 +18,6 @@ public class AspectObject : MonoBehaviour
     }
 #endif
 
-    private void Awake()
-    {
-        originalPosition = aspectSO.position;
-    }
-
     public void Move(Vector3 moveAmount)
     {
         aspectSO.position += moveAmount;
@@ -31,6 +25,6 @@ public class AspectObject : MonoBehaviour
 
     public void ResetPosition()
     {
-        aspectSO.position = originalPosition;
+        aspectSO.position = aspectSO.originPosition;
     }
 }

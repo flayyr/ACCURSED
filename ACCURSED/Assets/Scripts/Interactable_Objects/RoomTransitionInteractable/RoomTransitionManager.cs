@@ -111,7 +111,6 @@ public class RoomTransitionManager : MonoBehaviour
     {
 
         //AudioManager.instance.Cleanup();
-        AudioManager.StopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         isTransitioning = true;
 
@@ -159,10 +158,9 @@ public class RoomTransitionManager : MonoBehaviour
         Scene destinationScene = SceneManager.GetSceneByName(sceneName);
 
         if (!destinationScene.IsValid() || !destinationScene.isLoaded)
-        {
             destinationScene = SceneManager.GetActiveScene();
-            AudioManager.instance.sceneMusic();
-        }
+            //AudioManager.instance.sceneMusic();
+       
 
         if (carriedPlayer != null)
         {
@@ -180,6 +178,7 @@ public class RoomTransitionManager : MonoBehaviour
         {
             try
             {
+                //AudioManager.instance.sceneMusic();
                 afterSceneLoaded.Invoke();
             }
             catch (Exception exception)
@@ -215,6 +214,9 @@ public class RoomTransitionManager : MonoBehaviour
         Destroy(activeFadeOverlay.gameObject);
         activeFadeOverlay = null;
         isTransitioning = false;
+
+        AudioManager.instance.Cleanup();
+        AudioManager.instance.sceneMusic();
 
         //AudioManager.instance.Cleanup();
         //AudioManager.instance.sceneMusic();
