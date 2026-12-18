@@ -222577,6 +222577,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7889985126794981957, guid: 4d43110c7cad35946ab99c53343c9f9e, type: 3}
   m_PrefabInstance: {fileID: 1124065460}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1124175687 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6744814928204954003, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
+  m_PrefabInstance: {fileID: 1558803719}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1125035907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -309716,7 +309721,7 @@ PrefabInstance:
       objectReference: {fileID: 730475384}
     - target: {fileID: 756538424211054783, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
       propertyPath: 'varNames.Array.data[0]'
-      value: ANDERSON
+      value: NPC_rimelight_takenEye
       objectReference: {fileID: 0}
     - target: {fileID: 756538424211054783, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
       propertyPath: 'varNames.Array.data[1]'
@@ -309728,7 +309733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 756538424211054783, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
       propertyPath: 'sideBarVarNames.Array.data[0]'
-      value: ANDERSON
+      value: NPC_rimelight_takenEye
       objectReference: {fileID: 0}
     - target: {fileID: 756538424211054783, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
       propertyPath: sideBarCustomizations.Array.size
@@ -309818,6 +309823,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8159331628507178084, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
+      propertyPath: hurtBox
+      value: 
+      objectReference: {fileID: 2010608677}
+    - target: {fileID: 9018003366029117571, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
+      propertyPath: currentState.animationName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 9018003366029117571, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
       propertyPath: spawnStates.Array.data[0].position.x
       value: 83.39956
@@ -309844,7 +309857,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6744814928204954003, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 2010608676}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d78755d5e8d8d1d40a09893ad2543850, type: 3}
 --- !u!1001 &1559195934
@@ -351387,6 +351403,10 @@ PrefabInstance:
       propertyPath: textBoxPrefab
       value: 
       objectReference: {fileID: 730475384}
+    - target: {fileID: 5074808145301160688, guid: 358954a0825c06d43b83f58d1d1f7ee8, type: 3}
+      propertyPath: 'varNames.Array.data[0]'
+      value: demo
+      objectReference: {fileID: 0}
     - target: {fileID: 6598091274645426866, guid: 358954a0825c06d43b83f58d1d1f7ee8, type: 3}
       propertyPath: m_Name
       value: vita_NPC_cots
@@ -397762,6 +397782,107 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2321214191396461982, guid: 0cd304c14e9d9094d8e40d440dba01da, type: 3}
   m_PrefabInstance: {fileID: 2010482096}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2010608675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2010608676}
+  - component: {fileID: 2010608678}
+  - component: {fileID: 2010608677}
+  m_Layer: 7
+  m_Name: HurtBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2010608676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010608675}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.12, y: -0.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1124175687}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2010608677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010608675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ea0971b2877984e95d0074bac986c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  lm_hitbox:
+    serializedVersion: 2
+    m_Bits: 32768
+  lm_buffSource:
+    serializedVersion: 2
+    m_Bits: 0
+  buffHurtboxType: 0
+  afterHurtInvincibleDuration: 0.2
+  durationUntilDodgeCancellable: 0.5
+  personalHurtBoxes: []
+  personalHitBoxes: []
+  hitSFX:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  hurtVFXPrefab: {fileID: 0}
+  invincible: 0
+--- !u!58 &2010608678
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010608675}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
 --- !u!1001 &2010863363
 PrefabInstance:
   m_ObjectHideFlags: 0
