@@ -5,7 +5,7 @@ public class EnemyDeath : CharacterDeath
     [SerializeField] bool canRespawn = true;
 
     Vector3 startPosition;
-    CharacterStatistics stats;
+    EnemyData eData;
 
     bool dead = false;
 
@@ -13,7 +13,7 @@ public class EnemyDeath : CharacterDeath
     {
         if (canRespawn) {
             startPosition = transform.position;
-            stats = GetComponent<CharacterStatistics>();
+            eData = GetComponent<EnemyData>();
             EnemySpawnManager.Instance.OnRespawnEnemies += Respawn;
         } else {
             bool alreadyDead = dead;
@@ -42,6 +42,9 @@ public class EnemyDeath : CharacterDeath
         if (!canRespawn) {
             SavesManager.Instance.AddData("Enemy" + ID, true);
         }
+        if (eData.isBoss) {
+            BossHealthBarUI.instance.Hide(eData);
+        }
 
         base.Die();
     }
@@ -50,7 +53,7 @@ public class EnemyDeath : CharacterDeath
     {
         gameObject.SetActive(true);
         transform.position = startPosition;
-        stats.Reset();
+        eData.Reset();
     }
 
     public bool IsDead() { return dead; }

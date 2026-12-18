@@ -6,10 +6,11 @@ public class CharacterData : MonoBehaviour
 {
     const float _horizontalDirectionalPriority = 0.03f;
 
+    [SerializeField] public string characterName;
     [SerializeField] public Collider2D characterCollider;
     [SerializeField] public ContactFilter2D movementCheckContactFilter;
     [SerializeField] public CharacterReference characterRef;
-    [SerializeField] protected float maxHP;
+    [SerializeField] public float maxHP;
 
     public ActionInstance currentAction { get; set; }
 
@@ -147,6 +148,10 @@ public class CharacterData : MonoBehaviour
     public virtual void Reset() {
         dead = false;
         UpdateHealth(maxHP);
+
+        GetComponent<ActionQueuer>().ClearActions();
+
+        StopAllCoroutines();
     }
     #endregion
 
