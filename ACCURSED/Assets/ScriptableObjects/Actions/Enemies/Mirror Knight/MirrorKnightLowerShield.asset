@@ -18,6 +18,7 @@ MonoBehaviour:
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 0
+  useMouseDirection: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve: []
@@ -38,6 +39,12 @@ MonoBehaviour:
     attackLength: 3
     attackWidth: 1
     buffDataList: []
+  selfAppliedBuffs:
+  - type: 4
+    target: 0
+    amount: 0
+    duration: -1
+    repeatBuffResolveType: 0
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

@@ -29,6 +29,7 @@ struct ActionRequirement {
     public Comparison comparison;
     public float value;
     public ActionSO actionValue;
+    public BuffType buffValue;
 }
 
 [Serializable]
@@ -37,7 +38,8 @@ public enum EnemyActionRequirementType {
     PlayerHealth,
     EnemyHealth,
     TimeSinceLastPlay,
-    PreviousActionWas
+    PreviousActionWas,
+    BuffApplied
 }
 
 [Serializable]
@@ -47,7 +49,8 @@ public enum Comparison {
     GreaterThan,
     GreaterThanOrEqual,
     LessThan, 
-    LessThanOrEqual
+    LessThanOrEqual,
+    Not
 }
 
 [DefaultExecutionOrder(-10)]
@@ -154,6 +157,10 @@ public class EnemyActionKit : MonoBehaviour//replaces enemyAttacker
                 if (cData.currentAction == null)
                     return false;
                 return requirement.actionValue == cData.currentAction.actionSO;
+            case EnemyActionRequirementType.BuffApplied:
+                bool hasBuffApplied = cData.ContainsBuff(requirement.buffValue);
+
+                return (requirement.comparison == Comparison.Not) ? !hasBuffApplied : hasBuffApplied;
             default:
                 return false;
         }

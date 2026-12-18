@@ -16,7 +16,6 @@ public class StatusDebuffDisplay : MonoBehaviour
 
     [SerializeField] DebuffIcon[] debuffs;
     [SerializeField, Min(0)] float fadeDuration = 0.25f;
-    [SerializeField, Min(0)] float displayDuration = 2f;
     [SerializeField] Button debugFrozenButton;
     [SerializeField, Min(0.01f)] float debugFreezeAmount = 10f;
 
@@ -38,7 +37,11 @@ public class StatusDebuffDisplay : MonoBehaviour
             stats.OnDebuffApplied -= ShowDebuff;
         stats = playerStats;
         if (isActiveAndEnabled && stats != null)
+        {
             stats.OnDebuffApplied += ShowDebuff;
+            if (stats.currentVitalityFreeze > 0)
+                ShowDebuff(BuffType.RimeflowerFreeze);
+        }
     }
 
     public void Initialize(PlayerData playerData)
@@ -47,7 +50,11 @@ public class StatusDebuffDisplay : MonoBehaviour
             pData.OnDebuffApplied -= ShowDebuff;
         pData = playerData;
         if (isActiveAndEnabled && pData != null)
+        {
             pData.OnDebuffApplied += ShowDebuff;
+            if (pData.currentVitalityFreeze > 0)
+                ShowDebuff(BuffType.RimeflowerFreeze);
+        }
     }
 
     private void OnEnable()
@@ -57,6 +64,8 @@ public class StatusDebuffDisplay : MonoBehaviour
         if (pData != null)
             pData.OnDebuffApplied += ShowDebuff;
         debugFrozenButton.onClick.AddListener(ApplyDebugFrozen);
+        if (IsDebuffActive(BuffType.RimeflowerFreeze))
+            ShowDebuff(BuffType.RimeflowerFreeze);
     }
 
     private void OnDisable()
@@ -101,10 +110,28 @@ public class StatusDebuffDisplay : MonoBehaviour
 
     private IEnumerator AnimateDebuff(DebuffIcon debuff)
     {
-        yield return Fade(debuff.image, debuff.image.color.a, 1f);
-        yield return new WaitForSeconds(displayDuration);
-        yield return Fade(debuff.image, 1f, 0f);
+        while (IsDebuffActive(debuff.debuff))
+        {
+            float alpha = fadeDuration > 0f
+                ? Mathf.MoveTowards(debuff.image.color.a, 1f, Time.deltaTime / fadeDuration)
+                : 1f;
+            SetAlpha(debuff.image, alpha);
+            yield return null;
+        }
+        yield return Fade(debuff.image, debuff.image.color.a, 0f);
         debuff.animation = null;
+    }
+
+    private bool IsDebuffActive(BuffType type)
+    {
+        switch (type)
+        {
+            case BuffType.RimeflowerFreeze:
+                return (stats != null && stats.currentVitalityFreeze > 0f)
+                    || (pData != null && pData.currentVitalityFreeze > 0f);
+            default:
+                return false;
+        }
     }
 
     private IEnumerator Fade(Image image, float from, float to)

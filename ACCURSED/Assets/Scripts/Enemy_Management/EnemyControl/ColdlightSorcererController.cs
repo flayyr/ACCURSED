@@ -1,7 +1,7 @@
 using UnityEngine;
 using static MirrorKnightController;
 
-public class ColdlightSorcererController : EnemyController
+public class ColdlightSorcererController : DEPRECATED_EnemyController
 {
     [Header("Sorcerer")]
     [SerializeField] protected float teleportRange;
