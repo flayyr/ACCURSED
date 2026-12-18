@@ -246,6 +246,7 @@ public class Textbox : MonoBehaviour
             //kills the gameobject
             if (npcText[baseIndexRef].kill)
             {
+                //refSpawner.gameObject.GetComponent<DialogueSpawner>().On = false;
                 refSpawner.gameObject.SetActive(false);
             }
 

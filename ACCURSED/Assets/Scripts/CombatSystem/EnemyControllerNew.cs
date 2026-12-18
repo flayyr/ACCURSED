@@ -158,6 +158,8 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
             enemyState = EnemyState.pursuing;
 
             OnPursueStart?.Invoke();
+            PersistentPlayer.playerDataInstance.pursuingEnemyCount++;
+
 
             if (cData.isBoss) {
                 BossHealthBarUI.instance.SetEnemyData(cData);
@@ -230,6 +232,8 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
             if (cData.isBoss) {
                 BossHealthBarUI.instance.Hide(cData);
             }
+
+            PersistentPlayer.playerDataInstance.pursuingEnemyCount--;
         }
     }
     #endregion
