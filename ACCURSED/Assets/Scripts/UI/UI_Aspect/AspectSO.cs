@@ -10,6 +10,7 @@ public class AspectSO : InteractableItemSO
     //public Scene scene;
 
     public Vector3 position;
+    public Vector3 originPosition;
     public string sceneName;
 
     public override void Interact()

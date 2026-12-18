@@ -36,6 +36,8 @@ public class TutorialPlatformScript : MonoBehaviour
             enemies[i].OnCharacterDead += DecrementEnemies;
         }
 
+        aspect.ResetPosition();
+
         if (SavesManager.Instance.TryLoadData("TutorialPlatformIsLowered", out lowered)) {
             if (lowered) {
                 StartLowered();
@@ -135,10 +137,10 @@ public class TutorialPlatformScript : MonoBehaviour
         OnPlatformLowered?.Invoke();
     }
 
-    private void OnDisable()
-    {
-        aspect.ResetPosition();
-    }
+    //private void OnDisable()
+    //{
+    //    //aspect.ResetPosition();
+    //}
 
 
 }
