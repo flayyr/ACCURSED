@@ -66,6 +66,8 @@ public class Textbox : MonoBehaviour
 
     public GameObject refSpawner;
 
+    private PlayerInventory inven;
+
 
     //the coroutine that is currently running
     private Coroutine runningCo;
@@ -73,6 +75,7 @@ public class Textbox : MonoBehaviour
     private void Awake()
     {
         source = GetComponent<AudioSource>();
+        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         //canv = GetComponent<Canvas>();
     }
 
@@ -219,6 +222,17 @@ public class Textbox : MonoBehaviour
                     QuestVarHolder.instance.updateSaveState();
                 }
             }
+
+            /*
+            if (npcText[baseIndexRef].itemGiveID != "")
+            {
+
+                var temp = GameObject.Find("TEMPTEMPTEMP");
+                //temp.GetComponent<>
+                //temp.SetActive(true);
+
+            }
+            */
 
             //handles taking/giving money from the player via dialogue
             if(npcText[baseIndexRef].moneyGive != 0)
