@@ -110,7 +110,8 @@ public class RoomTransitionManager : MonoBehaviour
     private IEnumerator TransitionRoutine(string sceneName, string spawnID, Transform playerToMove, Action afterSceneLoaded, Action afterFade = null, bool isDeath = true)
     {
 
-        AudioManager.instance.Cleanup();
+        //AudioManager.instance.Cleanup();
+        AudioManager.StopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         isTransitioning = true;
 
@@ -212,6 +213,7 @@ public class RoomTransitionManager : MonoBehaviour
         activeFadeOverlay = null;
         isTransitioning = false;
 
+        //AudioManager.instance.Cleanup();
         AudioManager.instance.sceneMusic();
     }
 

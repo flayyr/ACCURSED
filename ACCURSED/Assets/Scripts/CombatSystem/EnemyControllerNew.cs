@@ -153,7 +153,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         if (distToPlayer <= detectionRadius) {
             enemyState = EnemyState.pursuing;
             if (cData.isBoss) {
-                BossHealthBarUI.instance.SetBossData(cData);
+                BossHealthBarUI.instance.SetEnemyData(cData);
             }
         }
     }
