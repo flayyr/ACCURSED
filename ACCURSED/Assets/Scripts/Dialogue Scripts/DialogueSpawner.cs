@@ -222,11 +222,11 @@ public class DialogueSpawner : MonoBehaviour
                     tempRefSideVars[tIndex] = inven.HasItem(varName);//QuestVarHolder.instance.questBools[varName];
                     QuestVarHolder.instance.updateSaveState();
 
-                    Debug.Log("stopping in here " + varName);
+                    //Debug.Log("stopping in here " + varName);
                     baseIndex = 0;
                     //Debug.Log(tIndex);
-                    tempRefSideVars[tIndex] = inven.HasItem(varName);
-                    QuestVarHolder.instance.updateSaveState();
+                    //tempRefSideVars[tIndex] = inven.HasItem(varName);
+                    //QuestVarHolder.instance.updateSaveState();
 
                     sideBarPrefab.GetComponent<SideBar>().NPCName = sideBarCustomizations[tIndex].sideBarNPCName;
                     sideBarPrefab.GetComponent<SideBar>().buttonClicked = -3;
@@ -351,7 +351,7 @@ public class DialogueSpawner : MonoBehaviour
                 }
                 else if (!QuestVarHolder.instance.questBools.ContainsKey(var))
                 {
-                    if (inven.HasItem(var))
+                    if (inven.HasItem(var) != tempRefVars[tIndex])
                     {
                         baseIndex = 0;
                         //Debug.Log("this is resetting");
