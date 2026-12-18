@@ -159,7 +159,10 @@ public class RoomTransitionManager : MonoBehaviour
         Scene destinationScene = SceneManager.GetSceneByName(sceneName);
 
         if (!destinationScene.IsValid() || !destinationScene.isLoaded)
+        {
             destinationScene = SceneManager.GetActiveScene();
+            AudioManager.instance.sceneMusic();
+        }
 
         if (carriedPlayer != null)
         {
@@ -214,7 +217,7 @@ public class RoomTransitionManager : MonoBehaviour
         isTransitioning = false;
 
         //AudioManager.instance.Cleanup();
-        AudioManager.instance.sceneMusic();
+        //AudioManager.instance.sceneMusic();
     }
 
     private Transform PreparePlayerForSceneLoad(Transform playerToMove)
