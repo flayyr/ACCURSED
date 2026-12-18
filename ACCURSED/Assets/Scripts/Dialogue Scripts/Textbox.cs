@@ -232,9 +232,15 @@ public class Textbox : MonoBehaviour
             }
 
             //turns on an object if needed
-            if (npcText[baseIndexRef].objectToActivate != null)
+            if (!string.IsNullOrEmpty( npcText[baseIndexRef].objectNameToActivate))
             {
-                Instantiate(npcText[baseIndexRef].objectToActivate).transform.position = new Vector3(-280.1004f, 89.36312f, 0);//hard coded for cots -280.1004, 89.36312
+                //Instantiate(npcText[baseIndexRef].objectToActivate).transform.position = new Vector3(-280.1004f, 89.36312f, 0);
+                GameObject toActivateGameObject = GameObject.Find(npcText[baseIndexRef].objectNameToActivate);
+                if (toActivateGameObject != null) {
+                    toActivateGameObject.GetComponent<FeorBossStartTrigger>().StartFight();
+                } else {
+                    Debug.LogError("cant find the game object to activate called "+ npcText[baseIndexRef].objectNameToActivate);
+                }
             }
 
             //kills the gameobject

@@ -52,7 +52,7 @@ public class NPCDialogue : ScriptableObject
     public bool randomize;
 
     [Header("put object in here that needs to be activated")]
-    public GameObject objectToActivate;
+    public string objectNameToActivate;
 
     [Header("god giveth money")]
     public int moneyGive;
