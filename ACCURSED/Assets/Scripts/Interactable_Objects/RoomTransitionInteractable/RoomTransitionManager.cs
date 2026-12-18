@@ -215,6 +215,8 @@ public class RoomTransitionManager : MonoBehaviour
         activeFadeOverlay = null;
         isTransitioning = false;
 
+        AudioManager.instance.StartCoroutine(AudioManager.instance.GetBus());
+
         AudioManager.instance.Cleanup();
         AudioManager.instance.sceneMusic();
 
