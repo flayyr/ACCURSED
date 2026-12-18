@@ -27,11 +27,16 @@ public class DialogueSpawner : MonoBehaviour
     [SerializeField]
     private string NPCID;
 
+    private string NPCIDActive;
+
     [Serializable]
    public class triggeredDialogue
     {
         public List<NPCDialogue> questText;
     }
+
+    [HideInInspector]
+    public bool On;
 
     [Header("This section is for checking quest progress FOR TEXTBOX \n fill in with JUST name of variable \n example: exampleQuestStarted \n in order please")]
     [SerializeField]
@@ -94,11 +99,21 @@ public class DialogueSpawner : MonoBehaviour
     private void Awake()
     {
 
+        On = true;
+
         if (SavesManager.Instance.TryLoadData<int>(NPCID, out int temp))
         {
             //Debug.Log(temp);
             baseIndex = temp;
         }
+        /*
+        if(SavesManager.Instance.TryLoadData<bool>(NPCID+"1", out bool temp1))
+        {
+            On = temp1;
+            //Debug.Log("running");
+            gameObject.SetActive(temp1);
+        }
+        */
 
         inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         /*
@@ -252,6 +267,14 @@ public class DialogueSpawner : MonoBehaviour
         {
             SavesManager.Instance.AddData<int>(NPCID, baseIndex);
         }
+        /*
+        if (!isActiveAndEnabled)
+        {
+            Debug.Log("saved");
+            SavesManager.Instance.AddData<bool>(NPCID+"1", On);
+        }
+        */
+
         //Debug.Log(SavesManager.Instance.TryLoadData<int>(NPCID, out int temp));
     }
 
