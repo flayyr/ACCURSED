@@ -39,8 +39,12 @@ public class BuffData {
     public BuffTarget target;
     public float amount;
     public float duration;
+    public RepeatBuffValueResolveType repeatBuffResolveType;
 }
-public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze }
+
+public enum RepeatBuffValueResolveType { Latest, Oldest, Sum, Max, Min }
+
+public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze, ShieldUp }
 public enum BuffTarget { Enemy, Player }
 
 [CreateAssetMenu(fileName = "ActionSO", menuName = "Actions/ActionSO")]
@@ -61,6 +65,7 @@ public class ActionSO : ScriptableObject
 
     [Header("Attack Data")]
     [SerializeField] public AttackData attackData;
+    [SerializeField] public BuffData[] selfAppliedBuffs;
 
     [Header("Chained Actions")]
     [SerializeField] public ActionKeyValuePair[] chainedActions;
@@ -126,7 +131,9 @@ public class ActionSO : ScriptableObject
 
     //events that can be triggered by animation events. key can be used to set up multiple events
     public virtual void ActionEventCall(ref CharacterReference characterRef, int key) {
-
+        if (key == 2) {
+            characterRef.cData.AddBuff(selfAppliedBuffs);
+        }
     }
     public virtual void ActionEventCall(ref PlayerReference playerRef, int key) {
 

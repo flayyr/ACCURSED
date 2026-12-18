@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
-public class EnemyController : MonoBehaviour
+public class DEPRECATED_EnemyController : MonoBehaviour
 {
     public enum EnemyState
     {
