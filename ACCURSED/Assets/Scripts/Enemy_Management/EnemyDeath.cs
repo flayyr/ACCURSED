@@ -42,7 +42,7 @@ public class EnemyDeath : CharacterDeath
         if (!canRespawn) {
             SavesManager.Instance.AddData("Enemy" + ID, true);
         }
-        if (eData.isBoss) {
+        if (eData != null && eData.isBoss) {
             BossHealthBarUI.instance.Hide(eData);
         }
 
