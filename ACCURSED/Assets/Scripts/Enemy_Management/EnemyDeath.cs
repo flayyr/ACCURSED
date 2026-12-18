@@ -11,9 +11,9 @@ public class EnemyDeath : CharacterDeath
 
     private void Start()
     {
+        eData = GetComponent<EnemyData>();
         if (canRespawn) {
             startPosition = transform.position;
-            eData = GetComponent<EnemyData>();
             EnemySpawnManager.Instance.OnRespawnEnemies += Respawn;
         } else {
             bool alreadyDead = dead;
