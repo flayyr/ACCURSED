@@ -56362,6 +56362,7 @@ MonoBehaviour:
   seeingStatues: []
   enemies: []
   startActivated: 0
+  triggerOnlyDuringLoad: 0
   triggerables:
   - {fileID: 1178266924}
 --- !u!1001 &284108743
@@ -97051,6 +97052,7 @@ MonoBehaviour:
   seeingStatues: []
   enemies: []
   startActivated: 0
+  triggerOnlyDuringLoad: 0
   triggerables:
   - {fileID: 313379866}
 --- !u!1001 &470572840
@@ -101228,6 +101230,7 @@ MonoBehaviour:
   - {fileID: 1448207656}
   enemies: []
   startActivated: 0
+  triggerOnlyDuringLoad: 0
   triggerables:
   - {fileID: 2077677978}
 --- !u!1001 &496054579
@@ -145254,9 +145257,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4117742}
     - target: {fileID: 1190090672166070843, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
+      propertyPath: triggerOnlyDuringLoad
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1190090672166070843, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
+      propertyPath: triggerables.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1190090672166070843, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
       propertyPath: abilityStatues.Array.size
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1190090672166070843, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
+      propertyPath: 'triggerables.Array.data[0]'
+      value: 
+      objectReference: {fileID: 717965524}
     - target: {fileID: 1190090672166070843, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
       propertyPath: 'abilityStatues.Array.data[0]'
       value: 
@@ -145351,6 +145366,17 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &717965524 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4903557921879897390, guid: 76f0d22af9330764dbfd1f5326b52c71, type: 3}
+  m_PrefabInstance: {fileID: 717965520}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717965522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755e190b1ff20b24b80864e490242dda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FogWallTriggerable
 --- !u!1001 &717979133
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -365141,6 +365167,7 @@ MonoBehaviour:
   seeingStatues: []
   enemies: []
   startActivated: 0
+  triggerOnlyDuringLoad: 0
   triggerables:
   - {fileID: 222525432}
 --- !u!1001 &1828550824
@@ -411388,6 +411415,7 @@ MonoBehaviour:
   - {fileID: 1844976756}
   enemies: []
   startActivated: 0
+  triggerOnlyDuringLoad: 0
   triggerables:
   - {fileID: 1442120109}
 --- !u!1001 &2074529885
