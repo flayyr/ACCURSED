@@ -25,6 +25,8 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
 
     #region Movement
     private void Update() {
+        return;
+
         if (pData != null && pData.controlEnabled)
             pData.walkInput = keyboardWalkHeld || SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.Walk);
     }
@@ -33,6 +35,7 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
         pData.SetMoveInputDirection(pData.controlEnabled ? value.Get<Vector2>().normalized : Vector2.zero);
     }
     public void OnWalk(InputValue value) {
+        return;
         keyboardWalkHeld = value.isPressed;
     }
     public void OnSprint(InputValue value) {

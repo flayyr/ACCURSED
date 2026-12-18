@@ -3,6 +3,8 @@ using UnityEngine;
 public class EnemyDeath : CharacterDeath
 {
     [SerializeField] bool canRespawn = true;
+    [SerializeField] int currencyReward = 50;
+    [SerializeField] GameObject[] enemyDrops;
 
     Vector3 startPosition;
     EnemyData eData;
@@ -47,6 +49,12 @@ public class EnemyDeath : CharacterDeath
         }
 
         PersistentPlayer.playerDataInstance.pursuingEnemyCount--;
+
+        CurrencyManager.AddCurrency(currencyReward);
+
+        foreach (GameObject obj in enemyDrops) {
+            Instantiate(obj).transform.position = transform.position;
+        }
 
         base.Die();
     }

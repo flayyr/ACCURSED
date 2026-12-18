@@ -51,6 +51,8 @@ public class QuestVarHolder : MonoBehaviour
         #region vita variables
 
         //general
+        questBools.Add("demo", true);
+
         questBools.Add("boss_COTSfight", false);
 
         questBools.Add("boss_COTSdefeat", false);
