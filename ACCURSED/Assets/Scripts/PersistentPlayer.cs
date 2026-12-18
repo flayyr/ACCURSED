@@ -4,7 +4,7 @@ using UnityEngine;
 public class PersistentPlayer : MonoBehaviour
 {
     public static PersistentPlayer Instance { get; private set; }
-    public static PlayerData playerDataInstance { get; private set; }
+    public static PlayerData playerDataInstance { get; set; }
 
     private void Awake()
     {
@@ -22,4 +22,5 @@ public class PersistentPlayer : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
     }
+
 }

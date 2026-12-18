@@ -12,9 +12,6 @@ public class CombatHUD : MonoBehaviour
     [SerializeField] AbilityUIDisplay vestigeUI;
     [SerializeField] AbilityUIDisplay remembranceUI;
     [SerializeField] HealthDisplay healthUI;
-    [Space]
-    PlayerStatistics playerStatistics;
-    PlayerAbilities playerAbilities;
 
     PlayerData pData;
     PlayerActionKit pActionKit;
@@ -31,26 +28,8 @@ public class CombatHUD : MonoBehaviour
         canvasGroup.alpha = 1f;
         currentShowingTime = 0;
 
-        playerStatistics = PersistentPlayer.Instance.gameObject.GetComponent<PlayerStatistics>();
-        playerAbilities = PersistentPlayer.Instance.gameObject.GetComponent<PlayerAbilities>();
-
         pData = PersistentPlayer.Instance.gameObject.GetComponent<PlayerData>();
         pActionKit = PersistentPlayer.Instance.gameObject.GetComponent<PlayerActionKit>();
-
-        if (playerStatistics != null)
-        {
-            playerStatistics.OnHealChargeUpdate += Show;
-            playerStatistics.OnHealthUpdate += Show;
-            playerStatistics.OnVitalityUpdate += Show;
-
-            healthUI.Initialize(playerStatistics);
-        }
-
-        if (playerAbilities != null)
-        {
-            playerAbilities.OnAbilityUsed += Show;
-            playerAbilities.InitializeUI(vestigeUI, remembranceUI);
-        }
 
         if (pData != null) {
             pData.OnHealChargeUpdate += Show;
@@ -68,16 +47,6 @@ public class CombatHUD : MonoBehaviour
 
     private void OnDisable()
     {
-        if (playerStatistics != null)
-        {
-            playerStatistics.OnHealChargeUpdate -= Show;
-            playerStatistics.OnHealthUpdate -= Show;
-            playerStatistics.OnVitalityUpdate -= Show;
-        }
-        if (playerAbilities != null) {
-            playerAbilities.OnAbilityUsed -= Show;
-        }
-
         if (pData != null) {
             pData.OnHealChargeUpdate -= Show;
             pData.OnHealthUpdate -= Show;
@@ -90,16 +59,7 @@ public class CombatHUD : MonoBehaviour
 
     private void OnEnable()
     {
-        if (playerStatistics != null)
-        {
-            playerStatistics.OnHealChargeUpdate += Show;
-            playerStatistics.OnHealthUpdate += Show;
-            playerStatistics.OnVitalityUpdate += Show;
-        }
-        if (playerAbilities != null) {
-            playerAbilities.OnAbilityUsed += Show;
-        }
-
+        
         if (pData != null) {
             pData.OnHealChargeUpdate += Show;
             pData.OnHealthUpdate += Show;
@@ -110,13 +70,10 @@ public class CombatHUD : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (showing)
-        {
+    private void Update() {
+        if (showing && pData.pursuingEnemyCount <= 0) {
             currentShowingTime += Time.deltaTime;
-            if (currentShowingTime > idleTimeBeforeFade)
-            {
+            if (currentShowingTime > idleTimeBeforeFade) {
                 if (currFade != null)
                     StopCoroutine(currFade);
                 currFade = StartCoroutine(Fade(1, 0, fadeOutTime));
@@ -124,7 +81,7 @@ public class CombatHUD : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Tab) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.HUD))
+        if (Input.GetKeyDown(KeyCode.Tab) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.HUD) || !showing && pData.pursuingEnemyCount > 0)
         {
             Show();
         }
