@@ -50,6 +50,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SavesManager
   gameStartScene: AltarInterior
+  gameStartPosition: {x: -0.71, y: -8.87, z: 0}
+  ignoredSceneNames:
+  - StartMenu
 --- !u!114 &5862134469344437300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioBankLoader
   LoadEvent: 1
-  UnloadEvent: 2
+  UnloadEvent: 0
   Banks:
   - Master
   - Master.strings

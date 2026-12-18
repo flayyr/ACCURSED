@@ -124,12 +124,11 @@ public class PlayerData : CharacterData
         SetHealChargeMax();
         currentVitality = 0;
         currentRemembranceCharge = maxRemembranceCharge;
+        currentVitalityFreeze = 0;
 
         OnHealChargeUpdate?.Invoke();
         OnVitalityUpdate?.Invoke();
         OnRemembranceChargeUpdate?.Invoke();
-
-        currentVitalityFreeze = 0;
 
         actionState = ActionState.Idle;
     }

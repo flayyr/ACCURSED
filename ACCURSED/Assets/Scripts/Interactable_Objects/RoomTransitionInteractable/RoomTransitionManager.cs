@@ -99,10 +99,6 @@ public class RoomTransitionManager : MonoBehaviour
             Debug.LogError("RoomTransitionManager: fadeOverlayPrefab is not assigned.");
             return false;
         }
-
-        if (SavesManager.Instance != null) {
-            SavesManager.Instance.Save();
-        }
         StartCoroutine(TransitionRoutine(sceneName, spawnID, playerToMove, afterSceneLoaded, afterFade, isDeath));
         return true;
     }
@@ -187,6 +183,10 @@ public class RoomTransitionManager : MonoBehaviour
             }
         }
 
+        if (SavesManager.Instance != null) {
+            SavesManager.Instance.Save();
+        }
+
         yield return new WaitForSecondsRealtime(3f);
 
         /*if (holdBlackAfterSceneLoad > 0f)
@@ -214,6 +214,8 @@ public class RoomTransitionManager : MonoBehaviour
         Destroy(activeFadeOverlay.gameObject);
         activeFadeOverlay = null;
         isTransitioning = false;
+
+        AudioManager.instance.StartCoroutine(AudioManager.instance.GetBus());
 
         AudioManager.instance.Cleanup();
         AudioManager.instance.sceneMusic();

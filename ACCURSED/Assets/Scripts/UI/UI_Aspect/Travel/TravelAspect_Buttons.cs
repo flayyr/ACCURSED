@@ -40,6 +40,7 @@ public class TravelAspect_Buttons : MonoBehaviour
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
         PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         PersistentPlayer.Instance.gameObject.GetComponent<PlayerDeath>().SetRespawnAspect(asp);
+        SavesManager.Instance.Save();
     }
 
     void StopPlayerFromResting() {
