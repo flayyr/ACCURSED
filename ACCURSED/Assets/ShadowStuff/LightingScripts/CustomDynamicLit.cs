@@ -191,6 +191,8 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
         if (useAdditionalShadow)
         {
+            if (LightManager.instance == null) return;
+
             affectingLights = LightManager.instance.FindAffectingLights(spriteRenderer.bounds.min, spriteRenderer.bounds.max);
             for (int i = 0; i < 4; i++)
             {

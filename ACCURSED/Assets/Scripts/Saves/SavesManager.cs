@@ -1,5 +1,6 @@
 using Esper.ESave;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-1)]
 public class SavesManager : MonoBehaviour
@@ -10,6 +11,11 @@ public class SavesManager : MonoBehaviour
     private SaveFile saveFile;
 
     [SerializeField] string gameStartScene;
+    [SerializeField] Vector3 gameStartPosition;
+
+    string savedScene;
+    float playerPosX;
+    float playerPosY;
 
     private void Awake() {
         DontDestroyOnLoad(gameObject);
@@ -55,6 +61,9 @@ public class SavesManager : MonoBehaviour
     }
 
     public void Save() {
+        saveFile.AddOrUpdateData("_SceneName", SceneManager.GetActiveScene().name);
+        saveFile.AddOrUpdateData("_playerPosX", PersistentPlayer.Instance.transform.position.x);
+        saveFile.AddOrUpdateData("_playerPosY", PersistentPlayer.Instance.transform.position.y);
         saveFile.Save();
     }
 
@@ -82,6 +91,8 @@ public class SavesManager : MonoBehaviour
         Debug.Log("ADDED NEW SAVE TO SAVE STORAGE "+saveName);
 
         saveFile.AddOrUpdateData("_SceneName", gameStartScene);
+        saveFile.AddOrUpdateData("_playerPosX", gameStartPosition.x);
+        saveFile.AddOrUpdateData("_playerPosY", gameStartPosition.y);
         LoadSave();
     }
 
@@ -96,6 +107,19 @@ public class SavesManager : MonoBehaviour
     }
 
     private void LoadSave() {
-        RoomTransitionManager.Instance.BeginTransition(saveFile.GetData<string>("_SceneName"));
+        if(!TryLoadData("_SceneName", out savedScene)) {
+            Debug.LogError("no scenes saved");
+        }
+        if (!TryLoadData("_playerPosX", out playerPosX)) {
+            Debug.LogError("no x position saved");
+        }
+        if (!TryLoadData("_playerPosY", out playerPosY)) {
+            Debug.LogError("no y position saved");
+        }
+        RoomTransitionManager.Instance.BeginTransition(savedScene, SetPlayerPos);
+    }
+
+    private void SetPlayerPos() {
+        PersistentPlayer.Instance.transform.position = new Vector3(playerPosX, playerPosY, 0);
     }
 }
