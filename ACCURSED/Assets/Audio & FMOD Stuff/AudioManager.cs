@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using static UnityEngine.Timeline.AnimationPlayableAsset;
 
-[DefaultExecutionOrder(-100)]
+//[DefaultExecutionOrder(-100)]
 public class AudioManager : MonoBehaviour
 {
     private List<EventInstance> eventInstances;
@@ -30,12 +30,12 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        //DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(gameObject);
 
         eventInstances = new List<EventInstance>();
         eventEmitters = new List<StudioEventEmitter>();
         //masterBus = RuntimeManager.GetBus("bus:/");
-        GetBus();
+        //StartCoroutine(GetBus());
 
         //UnityEngine.Debug.Log("running");
 
@@ -43,7 +43,15 @@ public class AudioManager : MonoBehaviour
 
     }
 
-    private IEnumerator GetBus()
+    void waitLoadBus()
+    {
+        if (RuntimeManager.HasBankLoaded("Master"))
+        {
+            masterBus = RuntimeManager.GetBus("bus:/");
+        }
+    }
+
+    public IEnumerator GetBus()
     {
         // Wait until FMOD finishes loading Master and Master.strings banks
         while (!RuntimeManager.HaveAllBanksLoaded)
@@ -52,11 +60,13 @@ public class AudioManager : MonoBehaviour
         }
 
         masterBus = RuntimeManager.GetBus("bus:/");
-        UnityEngine.Debug.Log("got bus");
+        //UnityEngine.Debug.Log("got bus");
     }
 
     private void Start()
     {
+        StartCoroutine(GetBus());
+        //waitLoadBus();
         AudioManager.instance.sceneMusic();
     }
 
@@ -167,7 +177,7 @@ public class AudioManager : MonoBehaviour
             UnityEngine.Debug.Log("cleaning");
             eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             //ambienceEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            //eventInstance.release();
+            eventInstance.release();
         }
     }
 
@@ -175,6 +185,7 @@ public class AudioManager : MonoBehaviour
     {
 
         UnityEngine.Debug.Log("dead");
+        Cleanup();
         /*
         foreach (EventInstance eventInstance in eventInstances)
         {

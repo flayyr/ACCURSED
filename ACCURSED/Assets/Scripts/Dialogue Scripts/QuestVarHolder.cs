@@ -171,7 +171,7 @@ public class QuestVarHolder : MonoBehaviour
 
     private void Update()
     {
-
+        /*
         if (Input.GetKeyDown(KeyCode.U))
         {
             //questBools["NPC_incel_talkedToAnsele"] = true;
@@ -191,7 +191,7 @@ public class QuestVarHolder : MonoBehaviour
         {
             updateSaveState();
         }
-
+        */
         
     }
 
