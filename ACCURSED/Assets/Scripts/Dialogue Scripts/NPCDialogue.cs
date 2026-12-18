@@ -44,6 +44,7 @@ public class NPCDialogue : ScriptableObject
 
     [Header("flip this on if npc should die")]
     public bool kill;
+    public string killAnimatorStateName;
 
     [Header("item id to check if a thing has")]
     public string itemCheckID;

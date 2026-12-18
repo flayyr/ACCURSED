@@ -7,13 +7,15 @@ public class GateTrigger : MonoBehaviour
     [SerializeField] StatueStateController[] seeingStatues;
     [SerializeField] EnemyDeath[] enemies;
     [SerializeField] bool startActivated;
+    [SerializeField] bool triggerOnlyDuringLoad;
     [Header("Triggerables")]
     [SerializeReference] Triggerable[] triggerables;
     private bool unlocked;
 
     private void Awake() {
         foreach (var statue in abilityStatues) {
-            statue.OnStateChanged += CheckOpen;
+            statue.OnStateChanged += StatueCheckOnLoad;
+            statue.OnStateChangedFromInteraction += StatueCheckOnInteract;
         }
 
         foreach (var enemy in enemies) {
@@ -34,7 +36,8 @@ public class GateTrigger : MonoBehaviour
 
     private void OnDestroy() {
         foreach (var statue in abilityStatues) {
-            statue.OnStateChanged -= CheckOpen;
+            statue.OnStateChanged -= StatueCheckOnLoad;
+            statue.OnStateChangedFromInteraction -= StatueCheckOnInteract;
         }
         foreach (var enemy in enemies) {
             enemy.OnCharacterDead -= EnemyDeath;
@@ -54,17 +57,25 @@ public class GateTrigger : MonoBehaviour
         CheckOpen();
     }
 
-    private void CheckOpen() {
+    void StatueCheckOnLoad() {
+        CheckOpen();
+    }
+
+    void StatueCheckOnInteract() {
+        CheckOpen(false);
+    }
+
+    private void CheckOpen(bool loading = true) {
         foreach (var statue in abilityStatues) {
             if (!statue.IsActivated) {
-                SetActivated(false);
+                SetActivated(false, loading);
                 return;
             }
         }
 
         foreach (var enemy in enemies) {
             if (!enemy.IsDead()) {
-                SetActivated(false);
+                SetActivated(false, loading);
                 return;
             }
         }
@@ -73,20 +84,22 @@ public class GateTrigger : MonoBehaviour
         {
             if (!statue.IsSeeing)
             {
-                SetActivated(false);
+                SetActivated(false, loading);
                 return;
             }
         }
 
-        SetActivated(true);
+        SetActivated(true, loading);
     }
 
-    public void SetActivated(bool value) {
-        if (unlocked == value)
+    public void SetActivated(bool value, bool loading) {
+        if (unlocked == value && !triggerOnlyDuringLoad)
             return;
 
-        foreach (var trigger in triggerables) {
-            trigger.Trigger(value);
+        if (!triggerOnlyDuringLoad || !loading) {
+            foreach (var trigger in triggerables) {
+                trigger.Trigger(value);
+            }
         }
 
         unlocked = value;

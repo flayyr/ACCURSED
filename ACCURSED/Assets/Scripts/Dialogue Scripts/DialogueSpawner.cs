@@ -149,7 +149,7 @@ public class DialogueSpawner : MonoBehaviour
             }
             else
             {
-                tempRefSideVars[i] = inven.HasItem(var);
+                tempRefSideVars[j] = inven.HasItem(var);
             }
                 j++;
         }

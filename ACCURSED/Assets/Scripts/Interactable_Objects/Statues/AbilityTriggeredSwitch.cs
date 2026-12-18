@@ -56,6 +56,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
     [SerializeField] private bool isActivated;
 
     public Action OnStateChanged;
+    public Action OnStateChangedFromInteraction;
 
     private PlayerAbilities playerAbilities;
     private Transform playerTransform;
@@ -134,7 +135,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
             startActivated = savedActivation;
         }
 
-        SetActivated(startActivated);
+        SetActivated(startActivated, true);
         UpdateAnimation();
     }
 
@@ -225,7 +226,7 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
         SetActivated(!isActivated);
     }
 
-    public void SetActivated(bool activated)
+    public void SetActivated(bool activated, bool loaded = false)
     {
         // Don't replay the animation if we're already in that state.
         if (isActivated == activated)
@@ -239,6 +240,9 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
             PlayDeactivation();
 
         OnStateChanged?.Invoke();
+        if(!loaded)
+            OnStateChangedFromInteraction?.Invoke();
+
         SavesManager.Instance.AddData<bool>("AbilityStatue" + activeID, activated);
     }
 
