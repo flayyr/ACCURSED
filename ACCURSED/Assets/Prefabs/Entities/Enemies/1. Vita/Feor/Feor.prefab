@@ -584,6 +584,10 @@ PrefabInstance:
       propertyPath: staggerRecovery
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5639728848930292416, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: characterRef.cDeath
+      value: 
+      objectReference: {fileID: 3719755553400080792}
     - target: {fileID: 6068122820802876361, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: stopRange
       value: 8
@@ -648,9 +652,34 @@ PrefabInstance:
       propertyPath: m_SpriteLibraryAsset
       value: 
       objectReference: {fileID: 7108339969198208228, guid: aba259409b6084f0383f439e0f392eb6, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8092288681416459019, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
     m_RemovedGameObjects:
     - {fileID: 5166942816648629381, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 570480073606449248, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3719755553400080792}
   m_SourcePrefab: {fileID: 100100000, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+--- !u!1 &8000394535963700988 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 570480073606449248, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+  m_PrefabInstance: {fileID: 7560942255357814428}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3719755553400080792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000394535963700988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1bef6e44227d724d8f7ad22cd83c1b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossDeath
+  _id:
+    Value: c54228db-6c78-451a-bcd9-63af6e7a930c
+  canRespawn: 0
+  NPCGameObject: {fileID: 0}

@@ -2,9 +2,13 @@ using SaintsField.Playa;
 using SaintsField;
 using UnityEngine;
 using UnityEngine.AI;
+using System;
+using Random = UnityEngine.Random;
 
 public class EnemyControllerNew : MonoBehaviour//replaces character controller for enemies
 {
+    public Action OnPursueStart;
+
     public enum EnemyState {
         neutral,   // idling and patrolling within a radius
         pursuing,  // chasing and attacking the player
@@ -152,6 +156,9 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
         float distToPlayer = Vector2.Distance(transform.position, playerTransform.position);
         if (distToPlayer <= detectionRadius) {
             enemyState = EnemyState.pursuing;
+
+            OnPursueStart?.Invoke();
+
             if (cData.isBoss) {
                 BossHealthBarUI.instance.SetEnemyData(cData);
             }
