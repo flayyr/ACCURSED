@@ -336,6 +336,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
     private void SpawnSettingsPrefab()
     {
+        settingsInstance = Instantiate(settingsPrefab);
+        return;
+
         if (settingsInstance == null)
         {
             settingsCanvasObject = new GameObject(settingsPrefab.name + " Canvas",
