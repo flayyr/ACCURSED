@@ -9,7 +9,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
     [Header("Settings Prefab")]
     public GameObject settingsPrefab;
 
-    [Tooltip("Optional. If empty, this script will find the first Canvas in the scene.")]
+    [Tooltip("Optional. Used to select the display for a settings prefab without its own Canvas.")]
     public Canvas targetCanvas;
 
     [Header("Screen Scaling")]
@@ -46,22 +46,19 @@ public class SettingsPrefabSpawner : MonoBehaviour
     private SettingsMenuNavigator settingsNavigator;
     private bool isOpen;
     private readonly HashSet<GameObject> objectsDisabledBySettings = new HashSet<GameObject>();
+    private static int closedFrame = -1;
 
     public bool IsOpen
     {
         get { return isOpen; }
     }
 
+    public static bool ClosedThisFrame => Time.frameCount == closedFrame;
+
     private void Awake()
     {
-        if (targetCanvas == null)
-            targetCanvas = FindFirstObjectByType<Canvas>();
-
         if (startMenuManager == null)
             startMenuManager = FindFirstObjectByType<StartMenuManager>();
-
-        FindTargetCanvas();
-        ConfigureCanvasScaling();
     }
 
     private void Update()
@@ -180,19 +177,6 @@ public class SettingsPrefabSpawner : MonoBehaviour
             return;
         }
 
-        if (targetCanvas == null)
-        {
-            FindTargetCanvas();
-
-            if (targetCanvas == null)
-            {
-                Debug.LogWarning("No Canvas found in the scene.", this);
-                return;
-            }
-
-            ConfigureCanvasScaling();
-        }
-
         if (isOpen)
             return;
 
@@ -272,6 +256,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
         }
 
         isOpen = false;
+        closedFrame = Time.frameCount;
 
         if (!inStartMenu)
         {
@@ -308,21 +293,12 @@ public class SettingsPrefabSpawner : MonoBehaviour
         }
     }
 
-    private void FindTargetCanvas()
+    private void ConfigureCanvasScaling(Canvas canvas)
     {
-        if (targetCanvas == null)
-            targetCanvas = FindFirstObjectByType<Canvas>();
-    }
-
-    private void ConfigureCanvasScaling()
-    {
-        if (!configureCanvasScaler || targetCanvas == null)
+        if (!configureCanvasScaler)
             return;
 
-        CanvasScaler canvasScaler = targetCanvas.GetComponent<CanvasScaler>();
-
-        if (canvasScaler == null)
-            canvasScaler = targetCanvas.gameObject.AddComponent<CanvasScaler>();
+        CanvasScaler canvasScaler = canvas.GetComponent<CanvasScaler>();
 
         canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         canvasScaler.referenceResolution = referenceResolution;
@@ -331,58 +307,43 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         canvasScaler.matchWidthOrHeight = matchWidthOrHeight;
 
-        targetCanvas.pixelPerfect = canvasPixelPerfect;
+        canvas.pixelPerfect = canvasPixelPerfect;
     }
 
     private void SpawnSettingsPrefab()
     {
-        settingsInstance = Instantiate(settingsPrefab);
-        return;
-
         if (settingsInstance == null)
         {
-            settingsCanvasObject = new GameObject(settingsPrefab.name + " Canvas",
-                typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-
-            Canvas overlayCanvas = settingsCanvasObject.GetComponent<Canvas>();
-            overlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            overlayCanvas.sortingOrder = short.MaxValue;
-            overlayCanvas.targetDisplay = targetCanvas.targetDisplay;
-            overlayCanvas.pixelPerfect = targetCanvas.pixelPerfect;
-
-            CanvasScaler sourceScaler = targetCanvas.GetComponent<CanvasScaler>();
-            if (sourceScaler != null)
+            if (settingsPrefab.GetComponent<Canvas>() != null)
             {
-                CanvasScaler overlayScaler = settingsCanvasObject.GetComponent<CanvasScaler>();
-                overlayScaler.uiScaleMode = sourceScaler.uiScaleMode;
-                overlayScaler.referencePixelsPerUnit = sourceScaler.referencePixelsPerUnit;
-                overlayScaler.scaleFactor = sourceScaler.scaleFactor;
-                overlayScaler.referenceResolution = sourceScaler.referenceResolution;
-                overlayScaler.screenMatchMode = sourceScaler.screenMatchMode;
-                overlayScaler.matchWidthOrHeight = sourceScaler.matchWidthOrHeight;
-                overlayScaler.physicalUnit = sourceScaler.physicalUnit;
-                overlayScaler.fallbackScreenDPI = sourceScaler.fallbackScreenDPI;
-                overlayScaler.defaultSpriteDPI = sourceScaler.defaultSpriteDPI;
-                overlayScaler.dynamicPixelsPerUnit = sourceScaler.dynamicPixelsPerUnit;
+                settingsInstance = Instantiate(settingsPrefab);
+                settingsCanvasObject = settingsInstance;
+            }
+            else
+            {
+                settingsCanvasObject = new GameObject(settingsPrefab.name + " Canvas",
+                    typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+
+                Canvas overlayCanvas = settingsCanvasObject.GetComponent<Canvas>();
+                overlayCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                overlayCanvas.sortingOrder = short.MaxValue;
+                if (targetCanvas != null)
+                    overlayCanvas.targetDisplay = targetCanvas.targetDisplay;
+                ConfigureCanvasScaling(overlayCanvas);
+
+                settingsInstance = Instantiate(settingsPrefab, settingsCanvasObject.transform, false);
+                RectTransform settingsRect = settingsInstance.GetComponent<RectTransform>();
+                if (settingsRect != null)
+                {
+                    settingsRect.anchorMin = Vector2.zero;
+                    settingsRect.anchorMax = Vector2.one;
+                    settingsRect.offsetMin = Vector2.zero;
+                    settingsRect.offsetMax = Vector2.zero;
+                    settingsRect.localScale = Vector3.one;
+                }
             }
 
-            settingsInstance = Instantiate(settingsPrefab, settingsCanvasObject.transform, false);
-
-            // Remove "(Clone)" from its runtime name if desired.
             settingsInstance.name = settingsPrefab.name;
-
-            // The instantiated object is already the settings root.
-            RectTransform settingsRect = settingsInstance.GetComponent<RectTransform>();
-
-            if (settingsRect != null)
-            {
-                settingsRect.anchorMin = Vector2.zero;
-                settingsRect.anchorMax = Vector2.one;
-                settingsRect.offsetMin = Vector2.zero;
-                settingsRect.offsetMax = Vector2.zero;
-                settingsRect.localScale = Vector3.one;
-            }
-
             settingsNavigator = settingsInstance.GetComponentInChildren<SettingsMenuNavigator>(true);
 
             if (settingsNavigator != null)

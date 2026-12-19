@@ -115,9 +115,12 @@ public class EscMenuController : MonoBehaviour
 
     private bool otherUIOpen()
     {
+        SettingsPrefabSpawner settings = FindFirstObjectByType<SettingsPrefabSpawner>();
         if (
+            SettingsPrefabSpawner.ClosedThisFrame || (settings != null && settings.IsOpen)
+
             // Aspect Menu
-            AspectController.Instance != null && (AspectController.Instance.getIsOpen() || AspectController.EscPressedThisFrame)
+            || AspectController.Instance != null && (AspectController.Instance.getIsOpen() || AspectController.EscPressedThisFrame)
 
             // Travel Menu
             || TravelMenuController.Instance != null && (TravelMenuController.Instance.getIsOpen() || TravelMenuController.EscPressedThisFrame)
