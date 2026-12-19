@@ -3293,6 +3293,9 @@ GameObject:
   - component: {fileID: 6311459338878776733}
   - component: {fileID: 4295969175624925225}
   - component: {fileID: 2749243576150446899}
+  - component: {fileID: 7228043085469612259}
+  - component: {fileID: 2313615773487108100}
+  - component: {fileID: 6283767551103493805}
   m_Layer: 5
   m_Name: UI_Travel
   m_TagString: Untagged
@@ -3383,6 +3386,54 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &7228043085469612259
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307979210297474111}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &2313615773487108100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307979210297474111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63a0dc65a2fbf3f4a8a194c7c8a04f3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TravelMenuUI
+  title: {fileID: 8351227465115407527}
+  buttons:
+  - {fileID: 3246808780420114355}
+  - {fileID: 3237190207254026193}
+  - {fileID: 5171262610358731229}
+  - {fileID: 7036551886719224924}
+  altar: {fileID: 11400000, guid: 5de1ab8b422074e418a57cf664aa00c4, type: 2}
+  vita: {fileID: 11400000, guid: 5d417795cb12e30499cca9ad0c9a104b, type: 2}
+  ritus: {fileID: 11400000, guid: 78b2648ba9df2724293f56d1e2733bad, type: 2}
+  mors: {fileID: 11400000, guid: 1ede9ae2c4fa51149bb9f7d626660e2c, type: 2}
+  nihil: {fileID: 11400000, guid: 77d99597125457c40bdf5843eb754353, type: 2}
+--- !u!114 &6283767551103493805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307979210297474111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2964e83d12f12f419a53ef2d43e458c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasViewportLocker
+  targetCamera: {fileID: 0}
 --- !u!1 &6502910347866631526
 GameObject:
   m_ObjectHideFlags: 0

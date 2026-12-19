@@ -1661,6 +1661,8 @@ GameObject:
   - component: {fileID: 2270588414045759897}
   - component: {fileID: 8359705854370439388}
   - component: {fileID: 6740395115396319212}
+  - component: {fileID: 4993516940987354820}
+  - component: {fileID: 8351546548991060645}
   m_Layer: 5
   m_Name: UI_AspectMenu
   m_TagString: Untagged
@@ -1758,6 +1760,31 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &4993516940987354820
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6360021219463099797}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &8351546548991060645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6360021219463099797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2964e83d12f12f419a53ef2d43e458c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasViewportLocker
+  targetCamera: {fileID: 0}
 --- !u!1 &6571375593100126963
 GameObject:
   m_ObjectHideFlags: 0

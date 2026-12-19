@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 9083341787471384508}
   - component: {fileID: 7875905231531168723}
   - component: {fileID: 54956059022554430}
+  - component: {fileID: 3913950266978368800}
   - component: {fileID: 6951270904064414799}
   m_Layer: 0
   m_Name: Main Camera
@@ -259,6 +260,19 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &3913950266978368800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2946570681122870691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b145566c404254441886d52e52d083fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AspectRatioLocker
+  targetAspect: 1.7777778
 --- !u!114 &6951270904064414799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,6 +289,7 @@ MonoBehaviour:
   playerTag: Player
   mainCamera: {fileID: 7875905231531168723}
   zOffset: -10
+  yOffset: 1
   mapLeft: -90
   mapRight: 90
   mapBottom: -90
@@ -282,6 +297,7 @@ MonoBehaviour:
   followX: 1
   followY: 1
   smoothTime: 0.08
+  secondaryCamera: {fileID: 0}
 --- !u!1 &6336407959145159729
 GameObject:
   m_ObjectHideFlags: 0

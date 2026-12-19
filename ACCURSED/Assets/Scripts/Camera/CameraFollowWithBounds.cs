@@ -34,6 +34,9 @@ public class CameraFollowWithMapEdges : MonoBehaviour
     [SerializeField] private bool followY = true;
     [SerializeField] private float smoothTime = 0.08f;
 
+    [Header("secondary cameras")]
+    [SerializeField] Camera secondaryCamera;
+
     private Vector3 velocity;
     private float originalCameraSize;
 
@@ -174,10 +177,14 @@ public class CameraFollowWithMapEdges : MonoBehaviour
 
     public void SetCameraSize(float size) {
         mainCamera.orthographicSize = size;
+        if (secondaryCamera != null)
+            secondaryCamera.orthographicSize = size;
     }
 
     public void ResetCameraSize() {
         mainCamera.orthographicSize = originalCameraSize;
+        if( secondaryCamera != null )
+        secondaryCamera.orthographicSize = originalCameraSize;
     }
 
     public void SetMapEdges(float left, float right, float bottom, float top)
