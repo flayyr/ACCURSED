@@ -16,6 +16,7 @@ public class CanvasViewportLocker : MonoBehaviour {
         //if (canvas.renderMode == RenderMode.ScreenSpaceCamera && canvas.worldCamera == null) {
             //Debug.Log("set camera");
             canvas.worldCamera = targetCamera;
+        canvas.sortingLayerName = "UI";
         //}
     }
 
