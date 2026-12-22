@@ -1667,6 +1667,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3830ef93e142c224880d438934f32401, type: 3}
+--- !u!20 &737896008 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1203138405481029008, guid: 3830ef93e142c224880d438934f32401, type: 3}
+  m_PrefabInstance: {fileID: 737896007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &809557511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2277,66 +2282,6 @@ PolygonCollider2D:
       - {x: 23.069328, y: -24.782673}
       - {x: 14.232226, y: -26.335999}
   m_UseDelaunayMesh: 1
---- !u!1 &1173008261
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1173008263}
-  - component: {fileID: 1173008262}
-  m_Layer: 0
-  m_Name: LightManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1173008262
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1173008261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2cb712a23ef6027448b87f94f7225760, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LightManager
-  useCircleShadow: 1
-  cam: {fileID: 0}
-  lightColorTexture: {fileID: 0}
-  lightColorMaterial: {fileID: 0}
-  lightDataTexture: {fileID: 0}
-  lightDataMaterial: {fileID: 0}
-  lightCullBuffer: 0
-  cullInterval: 0
-  ambientLightIntensity: 0
-  ambientLightColor: {r: 0, g: 0, b: 0, a: 0}
-  ambientShadowColor: {r: 0, g: 0, b: 0, a: 0}
-  ambientShadowSkew: 0
-  ambientShadowFlipY: 0
-  ambientShadowStrength: 0.1
-  boundsBotLeft: {x: 0, y: 0}
-  boundsTopRight: {x: 0, y: 0}
---- !u!4 &1173008263
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1173008261}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.20099, y: -19.21492, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1183537057
 GameObject:
   m_ObjectHideFlags: 0
@@ -3086,7 +3031,7 @@ PrefabInstance:
     - target: {fileID: 169639333591234553, guid: 2d0185d16b7ac644aad26b2e057075ab, type: 3}
       propertyPath: cam
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 737896008}
     - target: {fileID: 4453178453770962383, guid: 2d0185d16b7ac644aad26b2e057075ab, type: 3}
       propertyPath: m_LocalPosition.x
       value: 40.93311
@@ -3134,7 +3079,7 @@ PrefabInstance:
     - target: {fileID: 7045314193249064292, guid: 2d0185d16b7ac644aad26b2e057075ab, type: 3}
       propertyPath: cam
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 737896008}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4153,7 +4098,6 @@ SceneRoots:
   - {fileID: 1648845458}
   - {fileID: 1532620687}
   - {fileID: 450510572}
-  - {fileID: 1173008263}
   - {fileID: 1416148763}
   - {fileID: 252257258}
   - {fileID: 2071684455}
