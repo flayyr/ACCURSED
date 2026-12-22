@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Canvas))]
 public class CanvasViewportLocker : MonoBehaviour {
     public Camera targetCamera;
+    [SerializeField] int sortingOrder;
 
     private Canvas canvas;
     private RectTransform rectTransform;
@@ -16,6 +17,8 @@ public class CanvasViewportLocker : MonoBehaviour {
         //if (canvas.renderMode == RenderMode.ScreenSpaceCamera && canvas.worldCamera == null) {
             //Debug.Log("set camera");
             canvas.worldCamera = targetCamera;
+        canvas.sortingLayerName = "UI";
+        canvas.sortingOrder = sortingOrder;
         //}
     }
 
