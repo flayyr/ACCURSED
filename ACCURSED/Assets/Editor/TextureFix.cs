@@ -6,15 +6,18 @@ using System.Linq;
 using System.Text;
 using Unity.Collections;
 using UnityEditor;
+using UnityEditor.U2D;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
 public static class TextureFix
 {
-    const string Root = "Tools/Texture Audit/";
-    const string ToggleMenu = Root + "Fix Options/Also Compress Uncompressed (non-Point)";
+    const string Root = "Tools/Texture Pipeline/2 Compression/";
+    const string ToggleMenu = Root + "Option - Also Compress Uncompressed";
     const string PrefKey = "TextureFix.CompressUncompressed";
+    const string PointMenu = Root + "Option - Include Point Filter";
+    const string PointPrefKey = "TextureFix.IncludePoint";
     const int MaxLoadable = 16384;
     const int MaxAttempts = 4;
     const int UnloadEvery = 10;
@@ -42,27 +45,20 @@ public static class TextureFix
         public bool Compresses => Action == Action.Compress || Action == Action.PadCompress;
     }
 
-    [MenuItem(Root + "Fix Pad To 4/Dry Run (Build)")]
+    [MenuItem(Root + "Pad To 4 - Dry Run", false, 1)]
     static void DryRunBuild()
     {
         var plans = PlanAll(BuildPaths());
         Report(plans, "DryRun", false);
     }
 
-    [MenuItem(Root + "Fix Pad To 4/Dry Run (Selection)")]
-    static void DryRunSelection()
-    {
-        var plans = PlanAll(SelectionPaths());
-        Report(plans, "DryRunSelection", false);
-    }
-
-    [MenuItem(Root + "Fix Pad To 4/Apply (Selection)")]
+    [MenuItem(Root + "Pad To 4 - Apply To Selection", false, 2)]
     static void ApplySelection() => Apply(SelectionPaths(), "ApplySelection");
 
-    [MenuItem(Root + "Fix Pad To 4/Apply (Build)")]
+    [MenuItem(Root + "Pad To 4 - Apply To All", false, 3)]
     static void ApplyBuild() => Apply(BuildPaths(), "Apply");
 
-    [MenuItem(ToggleMenu)]
+    [MenuItem(ToggleMenu, false, 20)]
     static void ToggleCompress() => EditorPrefs.SetBool(PrefKey, !EditorPrefs.GetBool(PrefKey, false));
 
     [MenuItem(ToggleMenu, true)]
@@ -70,6 +66,171 @@ public static class TextureFix
     {
         Menu.SetChecked(ToggleMenu, EditorPrefs.GetBool(PrefKey, false));
         return true;
+    }
+
+    [MenuItem(PointMenu, false, 21)]
+    static void TogglePoint() => EditorPrefs.SetBool(PointPrefKey, !EditorPrefs.GetBool(PointPrefKey, false));
+
+    [MenuItem(PointMenu, true)]
+    static bool TogglePointValidate()
+    {
+        Menu.SetChecked(PointMenu, EditorPrefs.GetBool(PointPrefKey, false));
+        return true;
+    }
+
+    [MenuItem("Tools/Texture Pipeline/3 Atlases/Compress Atlas Pages", false, 4)]
+    static void CompressAtlases()
+    {
+        var paths = AssetDatabase.GetAllAssetPaths()
+            .Where(p => p.StartsWith("Assets/", StringComparison.Ordinal) && p.EndsWith(".spriteatlasv2", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var changed = new List<string>();
+
+        foreach (var path in paths)
+        {
+            if (!(AssetImporter.GetAtPath(path) is SpriteAtlasImporter importer))
+                continue;
+
+            bool dirty = false;
+            var main = importer.GetPlatformSettings("DefaultTexturePlatform");
+            if (main != null && main.textureCompression == TextureImporterCompression.Uncompressed)
+            {
+                main.textureCompression = TextureImporterCompression.Compressed;
+                importer.SetPlatformSettings(main);
+                dirty = true;
+            }
+
+            var standalone = importer.GetPlatformSettings("Standalone");
+            if (standalone != null && standalone.overridden)
+            {
+                bool raw = standalone.format == TextureImporterFormat.Automatic
+                    ? standalone.textureCompression == TextureImporterCompression.Uncompressed
+                    : !IsCompressedImporterFormat(standalone.format);
+                if (raw)
+                {
+                    standalone.format = TextureImporterFormat.Automatic;
+                    standalone.textureCompression = TextureImporterCompression.Compressed;
+                    importer.SetPlatformSettings(standalone);
+                    dirty = true;
+                }
+            }
+
+            if (!dirty)
+                continue;
+            importer.SaveAndReimport();
+            changed.Add(path);
+        }
+
+        string list = changed.Count == 0 ? "All sprite atlases were already compressed." : string.Join("\n", changed);
+        Debug.Log($"[TextureFix] Atlases compressed: {changed.Count}\n{list}");
+        EditorUtility.DisplayDialog("Compress Sprite Atlases", $"{changed.Count} atlas(es) switched to Compressed.\n\n{list}", "OK");
+    }
+
+    [MenuItem(Root + "Tilesets - Uncompress Off-Grid - Dry Run", false, 10)]
+    static void TilesDryRun() => TilesOffGrid(false);
+
+    [MenuItem(Root + "Tilesets - Uncompress Off-Grid - Apply", false, 11)]
+    static void TilesApply() => TilesOffGrid(true);
+
+    [MenuItem(Root + "Selection - Set Uncompressed", false, 40)]
+    static void SelectionUncompressed() => SetSelection(TextureImporterCompression.Uncompressed);
+
+    [MenuItem(Root + "Selection - Set High Quality (BC7)", false, 41)]
+    static void SelectionHighQuality() => SetSelection(TextureImporterCompression.CompressedHQ);
+
+    static void TilesOffGrid(bool apply)
+    {
+        var inBuild = TextureAudit.CollectBuildDependencies(out _, out _);
+        var factory = new SpriteDataProviderFactories();
+        factory.Init();
+        var found = new List<(string path, string note, long bytes, long raw)>();
+
+        foreach (var path in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Tilesets" }).Select(AssetDatabase.GUIDToAssetPath).Distinct())
+        {
+            if (!inBuild.Contains(path))
+                continue;
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter importer) || importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Multiple)
+                continue;
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (tex == null || !GraphicsFormatUtility.IsCompressedFormat(tex.graphicsFormat))
+                continue;
+            importer.GetSourceTextureWidthAndHeight(out int srcW, out _);
+            string note = SliceAlignmentNote(importer, factory, srcW, tex.width);
+            if (!note.Contains("off 4 px grid"))
+                continue;
+            found.Add((path, note, MipChainBytes(tex.width, tex.height, tex.graphicsFormat, tex.mipmapCount), (long)tex.width * tex.height * 4));
+        }
+
+        var sb = new StringBuilder();
+        sb.AppendLine("Path,Slices,CurrentMB,UncompressedMB");
+        foreach (var f in found)
+            sb.AppendLine(string.Join(",", Csv(f.path), Csv(f.note), MB(f.bytes), MB(f.raw)));
+        string file = System.IO.Path.Combine(ProjectRoot(), "Logs", "TextureAudit", $"TilesetsOffGrid_{(apply ? "Apply" : "DryRun")}_{DateTime.Now.ToString("yyyyMMdd_HHmmss", Inv)}.csv");
+        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file));
+        File.WriteAllText(file, sb.ToString(), Encoding.UTF8);
+
+        if (apply && found.Count > 0)
+        {
+            if (!EditorUtility.DisplayDialog("Tilesets",
+                    $"{found.Count} compressed tilesets have tile edges that cross the 4x4 compression blocks, which bleeds colour between neighbouring tiles.\n\nSet them to Uncompressed: {MB(found.Sum(f => f.bytes))} MB -> {MB(found.Sum(f => f.raw))} MB.",
+                    "Apply", "Cancel"))
+                return;
+            Batch(found.Select(f => f.path).ToList(), importer => importer.textureCompression = TextureImporterCompression.Uncompressed);
+        }
+
+        Debug.Log($"[Tilesets] {found.Count} off-grid compressed tilesets. Report: {file}");
+        EditorUtility.RevealInFinder(file);
+    }
+
+    static void SetSelection(TextureImporterCompression compression)
+    {
+        var paths = SelectionPaths();
+        if (paths.Count == 0)
+        {
+            EditorUtility.DisplayDialog("Selection", "Select one or more textures in the Project window first.", "OK");
+            return;
+        }
+        Batch(paths, importer => importer.textureCompression = compression);
+        Debug.Log($"[Selection] {paths.Count} textures set to {compression}");
+    }
+
+    static void Batch(List<string> paths, System.Action<TextureImporter> change)
+    {
+        try
+        {
+            for (int i = 0; i < paths.Count; i += 6)
+            {
+                if (EditorUtility.DisplayCancelableProgressBar("Texture Pipeline", $"{i}/{paths.Count}", (float)i / paths.Count))
+                    break;
+                AssetDatabase.StartAssetEditing();
+                try
+                {
+                    foreach (var path in paths.Skip(i).Take(6))
+                    {
+                        if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
+                            continue;
+                        change(importer);
+                        var standalone = importer.GetPlatformTextureSettings("Standalone");
+                        if (standalone.overridden)
+                        {
+                            standalone.overridden = false;
+                            importer.SetPlatformTextureSettings(standalone);
+                        }
+                        importer.SaveAndReimport();
+                    }
+                }
+                finally
+                {
+                    AssetDatabase.StopAssetEditing();
+                }
+                EditorUtility.UnloadUnusedAssetsImmediate();
+                GC.Collect();
+            }
+        }
+        finally
+        {
+            EditorUtility.ClearProgressBar();
+        }
     }
 
     static List<string> BuildPaths()
@@ -93,6 +254,8 @@ public static class TextureFix
     {
         var plans = new List<Plan>();
         bool compressUncompressed = EditorPrefs.GetBool(PrefKey, false);
+        atlasMembers = null;
+        bool includePoint = EditorPrefs.GetBool(PointPrefKey, false);
         var factory = new SpriteDataProviderFactories();
         factory.Init();
 
@@ -102,11 +265,14 @@ public static class TextureFix
             {
                 if (EditorUtility.DisplayCancelableProgressBar("Texture Fix", $"Planning {i + 1}/{paths.Count}  {paths[i]}", (float)i / paths.Count))
                     break;
-                var plan = PlanOne(paths[i], factory, compressUncompressed);
+                var plan = PlanOne(paths[i], factory, compressUncompressed, includePoint);
                 if (plan != null && plan.Action != Action.None)
                     plans.Add(plan);
-                if (i % 25 == 0)
+                if (i % 5 == 0)
+                {
                     EditorUtility.UnloadUnusedAssetsImmediate();
+                    GC.Collect();
+                }
             }
         }
         finally
@@ -117,7 +283,23 @@ public static class TextureFix
         return plans;
     }
 
-    static Plan PlanOne(string path, SpriteDataProviderFactories factory, bool compressUncompressed)
+    static HashSet<string> atlasMembers;
+
+    static bool KeepUncompressed(string path)
+    {
+        if (path.Contains("/MAINMENU/Split/"))
+            return true;
+        if (atlasMembers == null)
+        {
+            atlasMembers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var guid in AssetDatabase.FindAssets("t:SpriteAtlas"))
+                foreach (var dep in AssetDatabase.GetDependencies(AssetDatabase.GUIDToAssetPath(guid), false))
+                    atlasMembers.Add(dep);
+        }
+        return atlasMembers.Contains(path);
+    }
+
+    static Plan PlanOne(string path, SpriteDataProviderFactories factory, bool compressUncompressed, bool includePoint)
     {
         if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
             return null;
@@ -153,15 +335,16 @@ public static class TextureFix
 
         if (isUncompressedSetting)
         {
-            if (!compressUncompressed)
+            if (!compressUncompressed || KeepUncompressed(path))
                 return null;
-            if (importer.filterMode == FilterMode.Point)
+            if (importer.filterMode == FilterMode.Point && !includePoint)
             {
                 plan.Action = Action.Skip;
                 plan.Note = "Uncompressed point filter, left as is";
                 return plan;
             }
             switchCompression = true;
+            plan.Note = SliceAlignmentNote(importer, factory, srcW, tex.width);
         }
         else if (!intends)
         {
@@ -239,6 +422,35 @@ public static class TextureFix
         return null;
     }
 
+    static string SliceAlignmentNote(TextureImporter importer, SpriteDataProviderFactories factory, int srcW, int impW)
+    {
+        if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Multiple)
+            return "";
+        var dp = factory.GetSpriteEditorDataProviderFromObject(importer);
+        if (dp == null)
+            return "";
+        dp.InitSpriteEditorDataProvider();
+        var rects = dp.GetSpriteRects();
+        if (rects == null || rects.Length == 0)
+            return "";
+
+        double scale = srcW > 0 ? (double)impW / srcW : 1.0;
+        int off = 0;
+        foreach (var r in rects)
+        {
+            var rc = r.rect;
+            if (!OnGrid(rc.x * scale) || !OnGrid(rc.y * scale) || !OnGrid(rc.width * scale) || !OnGrid(rc.height * scale))
+                off++;
+        }
+        return off == 0 ? "Slices on 4 px grid" : $"{off}/{rects.Length} slices off 4 px grid, check edges for bleed";
+    }
+
+    static bool OnGrid(double v)
+    {
+        double r = Math.Round(v);
+        return Math.Abs(v - r) < 0.01 && ((long)r) % 4 == 0;
+    }
+
     static List<Vector2Int> PadCandidates(int w, int h, int maxSize)
     {
         var result = new List<Vector2Int>();
@@ -313,8 +525,8 @@ public static class TextureFix
                     Debug.LogError($"[TextureFix] {plan.Path}: {e}");
                 }
 
-                if (i % UnloadEvery == 0)
-                    EditorUtility.UnloadUnusedAssetsImmediate();
+                EditorUtility.UnloadUnusedAssetsImmediate();
+                GC.Collect();
             }
         }
         finally
@@ -357,7 +569,7 @@ public static class TextureFix
 
             if (Verify(plan))
             {
-                plan.Note = $"Padded {pad.x} right, {pad.y} top";
+                plan.Note = (string.IsNullOrEmpty(plan.Note) ? "" : plan.Note + "; ") + $"Padded {pad.x} right, {pad.y} top";
                 return;
             }
         }
@@ -502,7 +714,7 @@ public static class TextureFix
 
         var s = new StringBuilder();
         s.AppendLine($"Texture Fix {label} {stamp}");
-        s.AppendLine($"Compress uncompressed (non-Point): {(EditorPrefs.GetBool(PrefKey, false) ? "on" : "off")}");
+        s.AppendLine($"Compress uncompressed: {(EditorPrefs.GetBool(PrefKey, false) ? "on" : "off")}  Include Point filter: {(EditorPrefs.GetBool(PointPrefKey, false) ? "on" : "off")}");
         s.AppendLine();
         s.AppendLine("By action (count, current MB -> after MB)");
         foreach (var g in plans.GroupBy(p => p.Action).OrderBy(g => g.Key))

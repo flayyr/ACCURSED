@@ -12,7 +12,8 @@ using UnityEngine.Experimental.Rendering;
 
 public static class TextureAudit
 {
-    const int UnloadEvery = 25;
+    const int UnloadEvery = 5;
+    const long MaxAnalyzePixels = 120000000L;
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     static readonly Regex GuidPattern = new Regex(@"guid: ([0-9a-f]{32})", RegexOptions.Compiled);
 
@@ -60,7 +61,7 @@ public static class TextureAudit
         public bool Binary;
     }
 
-    [MenuItem("Tools/Texture Audit/Run Audit")]
+    [MenuItem("Tools/Texture Pipeline/1 Audit/Run Audit", false, 1)]
     static void Run()
     {
         var inBuild = CollectBuildDependencies(out int sceneCount, out int resourceCount);
@@ -102,7 +103,10 @@ public static class TextureAudit
                 }
 
                 if (i % UnloadEvery == 0)
+                {
                     EditorUtility.UnloadUnusedAssetsImmediate();
+                    GC.Collect();
+                }
             }
         }
         finally
@@ -126,7 +130,7 @@ public static class TextureAudit
         EditorUtility.RevealInFinder(csvPath);
     }
 
-    [MenuItem("Tools/Texture Audit/Open Report Folder")]
+    [MenuItem("Tools/Texture Pipeline/1 Audit/Open Reports Folder", false, 3)]
     static void OpenFolder()
     {
         string dir = System.IO.Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Logs", "TextureAudit");
@@ -189,7 +193,7 @@ public static class TextureAudit
         row.CurrentBytes = MipChainBytes(tex.width, tex.height, tex.graphicsFormat, tex.mipmapCount);
         row.CpuBytes = row.Readable ? row.CurrentBytes : 0;
 
-        row.Analyzed = AnalyzeAlpha(path, row);
+        row.Analyzed = row.InBuild && (long)srcW * srcH <= MaxAnalyzePixels && AnalyzeAlpha(path, row);
 
         int baseW = row.Analyzed ? Math.Max(1, srcW - row.TrimL - row.TrimR) : srcW;
         int baseH = row.Analyzed ? Math.Max(1, srcH - row.TrimT - row.TrimB) : srcH;
