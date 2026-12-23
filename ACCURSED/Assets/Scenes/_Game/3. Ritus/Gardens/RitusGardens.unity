@@ -18890,11 +18890,11 @@ PrefabInstance:
     - target: {fileID: 2633356291589596924, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: playerAbilities
       value: 
-      objectReference: {fileID: 1236655793}
+      objectReference: {fileID: 0}
     - target: {fileID: 2633356291589596924, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: playerStatistics
       value: 
-      objectReference: {fileID: 1746289206}
+      objectReference: {fileID: 0}
     - target: {fileID: 2633356291589596924, guid: 1125e6d111f595b49aa8a246e127c0f8, type: 3}
       propertyPath: idleTimeBeforeFade
       value: 9999
@@ -21463,7 +21463,7 @@ TilemapRenderer:
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0.00012207031, y: 0, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -110299,7 +110299,7 @@ TilemapRenderer:
   m_SortingOrder: 9
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0.00033926964, y: 0, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -130770,7 +130770,7 @@ TilemapRenderer:
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0, y: 0.00024414062, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -135740,17 +135740,6 @@ PrefabInstance:
       addedObject: {fileID: 202814889}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
---- !u!114 &1236655793 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2479160643596299029, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
-  m_PrefabInstance: {fileID: 1236655791}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7224a7e8eee656498d0c12ad36c8588, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
 --- !u!1001 &1237159214
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138051,7 +138040,7 @@ TilemapRenderer:
   m_SortingOrder: 8
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0, y: 0.00024414062, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -166839,17 +166828,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2724516041445377236, guid: 938769c083894824c823c3336def9b01, type: 3}
   m_PrefabInstance: {fileID: 1745559010}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1746289206 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7315978766056833994, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
-  m_PrefabInstance: {fileID: 1236655791}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04a34cbfa0c2ddc40981f96fa1505d3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatistics
 --- !u!4 &1746289221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5149484057824081471, guid: 8a88497be7e8eee4484b681c91443977, type: 3}
@@ -168090,7 +168068,7 @@ TilemapRenderer:
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0.00012207031, y: 0, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -182393,7 +182371,7 @@ TilemapRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0.00012207031, y: 0, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -244976,7 +244954,7 @@ TilemapRenderer:
   m_SortingOrder: 5
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0, y: 0.00024414062, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
