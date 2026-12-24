@@ -66,8 +66,6 @@ public class PlayerActionManager : ActionManager
         else
             pData.SetAimDirectionToMovement();
         base.DirectionUpdate();
-
-        Debug.Log(cData.currDirection);
     }
 
     public void SetSpriteOpacity(float opacity) {
