@@ -555,7 +555,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitBox
   direction: {x: 0, y: 0, z: 0}
   PostAnimDirection: {x: 0, y: 0, z: 0}
-  playerStats: {fileID: 0}
   pData: {fileID: 0}
   parryStunDuration: 1
   destroyOnHit: 0
@@ -698,10 +697,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7011d57e41589024fb444d8773c926bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
-  canMove: 1
+  canMove: 0
   cullingChunkSize:
-    x: 1
-    y: 1
+    x: 5
+    y: 9
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 4401837284480643430}
@@ -1314,10 +1313,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7011d57e41589024fb444d8773c926bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
-  canMove: 1
+  canMove: 0
   cullingChunkSize:
-    x: 1
-    y: 1
+    x: 5
+    y: 9
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 4401837284480643430}
@@ -2546,10 +2545,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7011d57e41589024fb444d8773c926bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
-  canMove: 1
+  canMove: 0
   cullingChunkSize:
-    x: 1
-    y: 1
+    x: 10
+    y: 10
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 4401837284480643430}
@@ -2848,8 +2847,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 5.3358154}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 4.366667, y: 11.480018}
+    pivot: {x: 0.49961862, y: 0}
+    oldSize: {x: 4.372266, y: 11.4800005}
     newSize: {x: 4.366667, y: 11.480018}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

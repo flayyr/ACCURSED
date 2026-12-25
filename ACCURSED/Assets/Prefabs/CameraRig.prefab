@@ -428,6 +428,7 @@ MonoBehaviour:
   playerTag: Player
   mainCamera: {fileID: 1203138405481029008}
   zOffset: -10
+  yOffset: 1
   mapLeft: -320
   mapRight: 100
   mapBottom: -90
@@ -435,6 +436,7 @@ MonoBehaviour:
   followX: 1
   followY: 1
   smoothTime: 0.08
+  secondaryCamera: {fileID: 0}
 --- !u!1001 &9078902897040543299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -446,6 +448,10 @@ PrefabInstance:
     - target: {fileID: 227393848990644327, guid: bb6274eb6fc6bb142a475363ead6e323, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1239511195789274494, guid: bb6274eb6fc6bb142a475363ead6e323, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2946570681122870691, guid: bb6274eb6fc6bb142a475363ead6e323, type: 3}
       propertyPath: m_Name
