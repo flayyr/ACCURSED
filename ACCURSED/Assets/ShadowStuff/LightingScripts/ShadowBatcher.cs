@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -18,6 +19,25 @@ public static class ShadowBatcher
         public readonly HashSet<SpriteRenderer> casters = new();
         public readonly Dictionary<Texture2D, Batch> batches = new();
         public bool dirty = true;
+
+        int lastHash;
+        public bool Changed()
+        {
+            var h = new System.HashCode();
+            foreach (var r in casters)
+            {
+                if (r == null) continue;
+                h.Add(r.sprite);
+                h.Add(r.transform.localToWorldMatrix);
+                h.Add(r.flipX);
+                h.Add(r.flipY);
+                h.Add(r.enabled);
+            }
+            int hash = h.ToHashCode();
+            bool changed = hash != lastHash;
+            lastHash = hash;
+            return changed;
+        }
 
         public void Build()
         {
@@ -114,6 +134,10 @@ public static class ShadowBatcher
     static readonly MaterialPropertyBlock block = new();
     static int builtFrame = -1;
 
+
+    static readonly ProfilerMarker stillMarker = new("Shadows.BuildStill");
+    static readonly ProfilerMarker movingMarker = new("Shadows.BuildMoving");
+
     public static void Add(SpriteRenderer r, bool isDynamic)
     {
         var group = isDynamic ? moving : still;
@@ -138,8 +162,12 @@ public static class ShadowBatcher
         if (still.dirty)
             Debug.Log($"static rebuild: {still.casters.Count} still, {moving.casters.Count} moving");
 
-        if (still.dirty) still.Build();
-        if (moving.dirty || moving.casters.Count > 0) moving.Build();
+        if (still.dirty)
+            using (stillMarker.Auto()) still.Build();
+
+        bool changed = moving.Changed();
+        if (moving.dirty || changed)
+            using (movingMarker.Auto()) moving.Build();
     }
 
     public static void Draw(RasterCommandBuffer cmd, Material material)

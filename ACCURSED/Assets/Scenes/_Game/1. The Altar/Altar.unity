@@ -367035,10 +367035,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7011d57e41589024fb444d8773c926bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
-  canMove: 1
+  canMove: 0
   cullingChunkSize:
-    x: 1
-    y: 1
+    x: 20
+    y: 20
   isAnimated: 0
   normalMap: {fileID: 0}
   refTransform: {fileID: 502153645}
@@ -898397,8 +898397,20 @@ PrefabInstance:
       value: 26.499647
       objectReference: {fileID: 0}
     - target: {fileID: 1054641081301128838, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: canMove
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054641081301128838, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
       propertyPath: useAmbientShadow
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054641081301128838, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054641081301128838, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.y
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1571394199231056466, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
       propertyPath: m_LocalPosition.x
@@ -898465,12 +898477,36 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 197604219}
     - target: {fileID: 3426908324829093278, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: canMove
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3426908324829093278, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
       propertyPath: useAmbientShadow
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3426908324829093278, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3426908324829093278, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3450611410373723377, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: canMove
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3450611410373723377, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
       propertyPath: useAmbientShadow
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3450611410373723377, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 3450611410373723377, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
+      propertyPath: cullingChunkSize.y
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 5249665558652478460, guid: b00d08db5e43fae42b8663e0e0ddb341, type: 3}
       propertyPath: m_LocalPosition.y
