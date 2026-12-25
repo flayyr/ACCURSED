@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 public static class ShadowBatcher
 {
-    public class Batch
+    class Batch
     {
         public Mesh mesh;
         public readonly List<Vector3> verts = new();   // offset from the object's pivot
@@ -13,66 +13,138 @@ public static class ShadowBatcher
         public readonly List<int> tris = new();
     }
 
-    public static readonly Dictionary<Texture2D, Batch> Batches = new();
-    static readonly Dictionary<Sprite, (Vector2[] v, Vector2[] uv, ushort[] t)> cache = new();
+    class Group
+    {
+        public readonly HashSet<SpriteRenderer> casters = new();
+        public readonly Dictionary<Texture2D, Batch> batches = new();
+        public bool dirty = true;
+
+        public void Build()
+        {
+            foreach (var b in batches.Values)
+            {
+                b.verts.Clear();
+                b.pivots.Clear();
+                b.uvs.Clear();
+                b.tris.Clear();
+            }
+
+            foreach (var r in casters)
+            {
+                if (r == null || !r.enabled) continue;
+
+                var s = r.sprite;
+                if (s == null) continue;
+
+                if (!cache.TryGetValue(s, out var g))
+                    cache[s] = g = new Geometry(s);
+
+                if (!batches.TryGetValue(g.texture, out var b))
+                    batches[g.texture] = b = new Batch();
+
+                Transform t = r.transform;
+                Matrix4x4 m = t.localToWorldMatrix;
+                Vector3 pivot = t.position;
+                float fx = r.flipX ? -1f : 1f;
+                float fy = r.flipY ? -1f : 1f;
+                int start = b.verts.Count;
+
+                foreach (var v in g.verts)
+                {
+                    b.verts.Add(m.MultiplyVector(new Vector3(v.x * fx, v.y * fy)));
+                    b.pivots.Add(pivot);
+                }
+
+                b.uvs.AddRange(g.uvs);
+                foreach (var i in g.tris) b.tris.Add(start + i);
+            }
+
+            foreach (var b in batches.Values)
+            {
+                if (b.mesh == null)
+                {
+                    b.mesh = new Mesh
+                    {
+                        hideFlags = HideFlags.HideAndDontSave,
+                        indexFormat = IndexFormat.UInt32
+                    };
+                    b.mesh.MarkDynamic();
+                }
+
+                b.mesh.Clear();
+                b.mesh.SetVertices(b.verts);
+                b.mesh.SetUVs(0, b.uvs);
+                b.mesh.SetUVs(1, b.pivots);
+                b.mesh.SetTriangles(b.tris, 0);
+            }
+
+            dirty = false;
+        }
+
+        public void Draw(RasterCommandBuffer cmd, Material material)
+        {
+            foreach (var pair in batches)
+            {
+                var b = pair.Value;
+                if (b.mesh == null || b.verts.Count == 0) continue;
+                block.SetTexture("_MainTex", pair.Key);
+                cmd.DrawMesh(b.mesh, Matrix4x4.identity, material, 0, 0, block);
+            }
+        }
+    }
+
+    // sprite data is copied once per sprite, not once per frame
+    class Geometry
+    {
+        public readonly Vector2[] verts, uvs;
+        public readonly ushort[] tris;
+        public readonly Texture2D texture;
+
+        public Geometry(Sprite s)
+        {
+            verts = s.vertices;
+            uvs = s.uv;
+            tris = s.triangles;
+            texture = s.texture;
+        }
+    }
+
+    static readonly Dictionary<Sprite, Geometry> cache = new();
+    static readonly Group still = new(), moving = new();
+    static readonly MaterialPropertyBlock block = new();
+    static int builtFrame = -1;
+
+    public static void Add(SpriteRenderer r, bool isDynamic)
+    {
+        var group = isDynamic ? moving : still;
+        group.casters.Add(r);
+        group.dirty = true;
+    }
+
+    public static void Remove(SpriteRenderer r)
+    {
+        if (still.casters.Remove(r)) still.dirty = true;
+        if (moving.casters.Remove(r)) moving.dirty = true;
+    }
+
+    // call this if a non-moving caster changes sprite, flip or transform
+    public static void SetStaticDirty() => still.dirty = true;
 
     public static void Build()
     {
-        foreach (var b in Batches.Values)
-        {
-            b.verts.Clear();
-            b.pivots.Clear();
-            b.uvs.Clear();
-            b.tris.Clear();
-        }
+        if (builtFrame == Time.frameCount) return;  // once per frame, not per camera
+        builtFrame = Time.frameCount;
 
-        foreach (var r in CustomDynamicLit.ShadowCasters)
-        {
-            if (r == null || !r.enabled) continue;
+        if (still.dirty)
+            Debug.Log($"static rebuild: {still.casters.Count} still, {moving.casters.Count} moving");
 
-            var s = r.sprite;
-            if (s == null) continue;
+        if (still.dirty) still.Build();
+        if (moving.dirty || moving.casters.Count > 0) moving.Build();
+    }
 
-            if (!cache.TryGetValue(s, out var g))
-                cache[s] = g = (s.vertices, s.uv, s.triangles);
-
-            if (!Batches.TryGetValue(s.texture, out var b))
-                Batches[s.texture] = b = new Batch();
-
-            Matrix4x4 m = r.transform.localToWorldMatrix;
-            Vector3 pivot = r.transform.position;
-            int start = b.verts.Count;
-
-            foreach (var v in g.v)
-            {
-                var local = new Vector3(r.flipX ? -v.x : v.x, r.flipY ? -v.y : v.y);
-                // rotation and scale only; the shader adds the pivot after skewing
-                b.verts.Add(m.MultiplyVector(local));
-                b.pivots.Add(pivot);
-            }
-
-            b.uvs.AddRange(g.uv);
-            foreach (var i in g.t) b.tris.Add(start + i);
-        }
-
-        foreach (var b in Batches.Values)
-        {
-            // Unity can destroy the mesh (for example when play mode stops)
-            if (b.mesh == null)
-            {
-                b.mesh = new Mesh
-                {
-                    hideFlags = HideFlags.HideAndDontSave,
-                    indexFormat = IndexFormat.UInt32
-                };
-                b.mesh.MarkDynamic();
-            }
-
-            b.mesh.Clear();
-            b.mesh.SetVertices(b.verts);
-            b.mesh.SetUVs(0, b.uvs);
-            b.mesh.SetUVs(1, b.pivots);
-            b.mesh.SetTriangles(b.tris, 0);
-        }
+    public static void Draw(RasterCommandBuffer cmd, Material material)
+    {
+        still.Draw(cmd, material);
+        moving.Draw(cmd, material);
     }
 }

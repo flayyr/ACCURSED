@@ -51,6 +51,7 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
     //MaterialPropertyBlock litMatProperty;
     Material mat;
 
+    bool IsDynamic => canMove || isAnimated;
 
     private void Awake()
     {
@@ -64,20 +65,28 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         SetUpSort();
 
         affectingLights = new GPULight[4];
+
+        if (useAmbientShadow && !IsDynamic)
+            ShadowBatcher.Add(spriteRenderer, false);
     }
 
     private void OnEnable()
     {
         LightManager.OnAmbientUpdate += UpdateAmbientLight;
-        if(useAmbientShadow)
-            ShadowCasters.Add(spriteRenderer);
+        if (useAmbientShadow && IsDynamic)
+            ShadowBatcher.Add(spriteRenderer, true);
     }
 
     private void OnDisable()
     {
         LightManager.OnAmbientUpdate -= UpdateAmbientLight;
-        if (useAmbientShadow)
-            ShadowCasters.Remove(spriteRenderer);
+        if (IsDynamic) ShadowBatcher.Remove(spriteRenderer);
+    }
+
+    private void OnDestroy()
+    {
+        ShadowBatcher.Remove(spriteRenderer);
+        if (!canMove) CullManager.instance.RemoveObject(this, refTransform.position);
     }
 
 
@@ -186,12 +195,6 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         }
         
         UpdateAmbientLight(LightManager.instance);
-    }
-
-    private void OnDestroy() {
-        if (!canMove) {
-            CullManager.instance.RemoveObject(this, refTransform.position);
-        }
     }
 
     private void Update()

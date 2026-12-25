@@ -26,11 +26,11 @@ public class SpriteShadowFeature : ScriptableRendererFeature
     {
         public Material material;
         static readonly int TexId = Shader.PropertyToID("_SpriteShadowTex");
-        static readonly int PivotId = Shader.PropertyToID("_CasterPivot");
+        //static readonly int PivotId = Shader.PropertyToID("_CasterPivot");
 
         class PassData { public Material material; }
 
-        static readonly MaterialPropertyBlock block = new();
+        //static readonly MaterialPropertyBlock block = new();
 
         public override void RecordRenderGraph(RenderGraph graph, ContextContainer frame)
         {
@@ -54,12 +54,7 @@ public class SpriteShadowFeature : ScriptableRendererFeature
 
             builder.SetRenderFunc(static (PassData d, RasterGraphContext ctx) =>
             {
-                foreach (var pair in ShadowBatcher.Batches)
-                {
-                    if (pair.Value.verts.Count == 0) continue;
-                    block.SetTexture("_MainTex", pair.Key);
-                    ctx.cmd.DrawMesh(pair.Value.mesh, Matrix4x4.identity, d.material, 0, 0, block);
-                }
+                ShadowBatcher.Draw(ctx.cmd, d.material);
             });
         }
     }
