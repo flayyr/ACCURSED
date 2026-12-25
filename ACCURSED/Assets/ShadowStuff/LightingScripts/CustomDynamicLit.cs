@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -5,6 +6,8 @@ using UnityEngine;
 [RequireComponent(typeof(ReflectionSprite)), RequireComponent(typeof(DepthSort))]
 public class CustomDynamicLit : MonoBehaviour, ICullable
 {
+    public static readonly HashSet<SpriteRenderer> ShadowCasters = new();
+
     [Header("Culling")]
     [SerializeField] bool canMove = false;
     [SerializeField] int2 cullingChunkSize = new int2(1,1);
@@ -62,6 +65,21 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
         affectingLights = new GPULight[4];
     }
+
+    private void OnEnable()
+    {
+        LightManager.OnAmbientUpdate += UpdateAmbientLight;
+        if(useAmbientShadow)
+            ShadowCasters.Add(spriteRenderer);
+    }
+
+    private void OnDisable()
+    {
+        LightManager.OnAmbientUpdate -= UpdateAmbientLight;
+        if (useAmbientShadow)
+            ShadowCasters.Remove(spriteRenderer);
+    }
+
 
     private void SetUpIDs()
     {
@@ -125,37 +143,37 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         shadowPrefab = Resources.Load<GameObject>("ShadowPrefab");
         if (useAmbientShadow)
         {
-            GameObject shadowObj = Instantiate(shadowPrefab, transform);
-            //Debug.Log(gameObject.name);
-            shadowObj.transform.localPosition = Vector3.zero;
-            ambientShadowRenderer = shadowObj.GetComponent<SpriteRenderer>();
-            ambientShadowRenderer.material = Resources.Load<Material>("SkewShadowMat");
-            ambientShadowRenderer.material.SetFloat("_ShadowLength", ambientShadowLength);
-            ambientShadowRenderer.sprite = ambientShadowSprite != null ? ambientShadowSprite : spriteRenderer.sprite;
-            ambientShadowRenderer.sortingLayerName = "AmbientShadow";
-            ambientShadowRenderer.gameObject.layer = LayerMask.NameToLayer("Shadow");
-            ambientShadowRenderer.sortingOrder = spriteRenderer.sortingOrder;
+            //GameObject shadowObj = Instantiate(shadowPrefab, transform);
+            ////Debug.Log(gameObject.name);
+            //shadowObj.transform.localPosition = Vector3.zero;
+            //ambientShadowRenderer = shadowObj.GetComponent<SpriteRenderer>();
+            //ambientShadowRenderer.material = Resources.Load<Material>("SkewShadowMat");
+            //ambientShadowRenderer.material.SetFloat("_ShadowLength", ambientShadowLength);
+            //ambientShadowRenderer.sprite = ambientShadowSprite != null ? ambientShadowSprite : spriteRenderer.sprite;
+            //ambientShadowRenderer.sortingLayerName = "AmbientShadow";
+            //ambientShadowRenderer.gameObject.layer = LayerMask.NameToLayer("Shadow");
+            //ambientShadowRenderer.sortingOrder = spriteRenderer.sortingOrder;
 
-            if (isAnimated)
-            {
-                shadowObj.AddComponent<SpriteUpdater>().SetTargetRenderer(spriteRenderer);
-            }
+            //if (isAnimated)
+            //{
+            //    shadowObj.AddComponent<SpriteUpdater>().SetTargetRenderer(spriteRenderer);
+            //}
             
 
-            if (refTransform != transform)
-            {
-                shadowObj.GetComponent<ShadowScript>().SetShadowOffset(refTransform.position);
-            }
-            if (topSway)
-            {
-                ambientShadowRenderer.material.EnableKeyword("_TOPSWAY");
-                ambientShadowRenderer.material.SetFloat("_TopSwayStrength", topSwayStrength);
-                ambientShadowRenderer.material.SetFloat("_SwayOffset", refTransform.position.y * refTransform.position.y + refTransform.position.x);
-                ambientShadowRenderer.material.SetFloat("_SpriteStartHeight", baseSpriteHeight);
-                ambientShadowRenderer.material.SetFloat("_SpriteTotalHeight", totalSpriteHeight);
-                ambientShadowRenderer.material.SetFloat("_TopSwayFallOff", spriteRenderer.material.GetFloat("_TopSwayFallOff"));
-                ambientShadowRenderer.material.SetFloat("_TopSwaySpeed", spriteRenderer.material.GetFloat("_TopSwaySpeed"));
-            }
+            //if (refTransform != transform)
+            //{
+            //    shadowObj.GetComponent<ShadowScript>().SetShadowOffset(refTransform.position);
+            //}
+            //if (topSway)
+            //{
+            //    ambientShadowRenderer.material.EnableKeyword("_TOPSWAY");
+            //    ambientShadowRenderer.material.SetFloat("_TopSwayStrength", topSwayStrength);
+            //    ambientShadowRenderer.material.SetFloat("_SwayOffset", refTransform.position.y * refTransform.position.y + refTransform.position.x);
+            //    ambientShadowRenderer.material.SetFloat("_SpriteStartHeight", baseSpriteHeight);
+            //    ambientShadowRenderer.material.SetFloat("_SpriteTotalHeight", totalSpriteHeight);
+            //    ambientShadowRenderer.material.SetFloat("_TopSwayFallOff", spriteRenderer.material.GetFloat("_TopSwayFallOff"));
+            //    ambientShadowRenderer.material.SetFloat("_TopSwaySpeed", spriteRenderer.material.GetFloat("_TopSwaySpeed"));
+            //}
         }
     }
 
@@ -186,7 +204,7 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
         if (canMove && useAmbientShadow && shadowMat!=null)
         {
-            ambientShadowRenderer.sortingOrder = spriteRenderer.sortingOrder;
+            //ambientShadowRenderer.sortingOrder = spriteRenderer.sortingOrder;
         }
 
         if (useAdditionalShadow)
@@ -278,16 +296,6 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
         gameObject.SetActive(visible);
     }
 
-    private void OnEnable()
-    {
-        LightManager.OnAmbientUpdate += UpdateAmbientLight;
-    }
-
-    private void OnDisable()
-    {
-        LightManager.OnAmbientUpdate -= UpdateAmbientLight;
-    }
-
     public void UpdateAmbientLight(LightManager lightManager)
     {
         mat.SetFloat("_AmbientLightIntensity", lightManager.ambientLightIntensity);
@@ -296,10 +304,10 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
         if (shadowMat != null && useAmbientShadow)
         {
-            Material ambientShadowMat = ambientShadowRenderer.material;
-            ambientShadowMat.SetFloat("_SkewAmount", lightManager.ambientShadowSkew);
-            ambientShadowMat.SetFloat("_ShadowStrength", lightManager.ambientShadowStrength);
-            ambientShadowMat.SetFloat("_FlipY", lightManager.ambientShadowFlipY?1f:0f);
+            //Material ambientShadowMat = ambientShadowRenderer.material;
+            //ambientShadowMat.SetFloat("_SkewAmount", lightManager.ambientShadowSkew);
+            //ambientShadowMat.SetFloat("_ShadowStrength", lightManager.ambientShadowStrength);
+            //ambientShadowMat.SetFloat("_FlipY", lightManager.ambientShadowFlipY?1f:0f);
         }
     }
 

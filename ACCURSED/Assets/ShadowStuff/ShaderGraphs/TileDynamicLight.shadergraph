@@ -930,6 +930,9 @@
         },
         {
             "m_Id": "c1c38048789743c59f3522848fb50fb8"
+        },
+        {
+            "m_Id": "86607ab1cddb41a2a5eda097838c9c7a"
         }
     ],
     "m_GroupDatas": [
@@ -2373,6 +2376,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "86607ab1cddb41a2a5eda097838c9c7a"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "6717850c983049488c80fc85ad1ad032"
+                },
+                "m_SlotId": 1
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "86b7e3af49ef48ad8d982b8d916e445c"
                 },
                 "m_SlotId": 0
@@ -2942,20 +2959,6 @@
                     "m_Id": "2433b62d5e0c4cada1a7df83d891397c"
                 },
                 "m_SlotId": -1924403861
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "c1c38048789743c59f3522848fb50fb8"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "6717850c983049488c80fc85ad1ad032"
-                },
-                "m_SlotId": 1
             }
         },
         {
@@ -6101,7 +6104,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
     "m_ObjectId": "1cdf33cf769d4f8d92c31a7ba0e06642",
     "m_Id": 0,
-    "m_DisplayName": "CameraSortingLayerTexture",
+    "m_DisplayName": "_SpriteShadowTex",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
@@ -13538,6 +13541,19 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
+    "m_ObjectId": "7f063025a3ec4667830800fc493d3c59",
+    "m_Id": 0,
+    "m_DisplayName": "_SpriteShadowTex",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_BareResource": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "7f163da51d8141aaa7b8aad4a70ce981",
     "m_Id": -489709837,
@@ -14118,6 +14134,42 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "86607ab1cddb41a2a5eda097838c9c7a",
+    "m_Group": {
+        "m_Id": "c6f18d0debc24b7e90d6d0feb44cee09"
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 48.999977111816409,
+            "y": 792.0000610351563,
+            "width": 170.0,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "7f063025a3ec4667830800fc493d3c59"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "e5e2dd8206da4d2e9009f12e4c9344a1"
+    }
 }
 
 {
@@ -19533,8 +19585,8 @@
     "m_ObjectId": "c6f18d0debc24b7e90d6d0feb44cee09",
     "m_Title": "Shadow",
     "m_Position": {
-        "x": -53.0,
-        "y": 681.0
+        "x": -53.00007247924805,
+        "y": 680.9999389648438
     }
 }
 
@@ -21759,10 +21811,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "CameraSortingLayerTexture",
+    "m_Name": "_SpriteShadowTex",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "CameraSortingLayerTexture",
-    "m_DefaultReferenceName": "_CameraSortingLayerTexture",
+    "m_RefNameGeneratedByDisplayName": "_SpriteShadowTex",
+    "m_DefaultReferenceName": "_SpriteShadowTex",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": false,
     "m_UseCustomSlotLabel": false,

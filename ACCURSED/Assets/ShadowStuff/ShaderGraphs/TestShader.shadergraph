@@ -11,6 +11,9 @@
         },
         {
             "m_Id": "eb513472c4bb4613b2a743ae844c3a4d"
+        },
+        {
+            "m_Id": "b18fd2c9bd7347b8bf6718bc23d01612"
         }
     ],
     "m_Keywords": [],
@@ -53,6 +56,9 @@
         },
         {
             "m_Id": "97155f9641ed44f59416db01979a054f"
+        },
+        {
+            "m_Id": "c6a4ebbfbf594abda33855ea0ba3484f"
         }
     ],
     "m_GroupDatas": [],
@@ -89,7 +95,49 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "97155f9641ed44f59416db01979a054f"
+                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
+                },
+                "m_SlotId": 1
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "19baeb3240004b87a8719745d818aa41"
+                },
+                "m_SlotId": 1
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "19baeb3240004b87a8719745d818aa41"
+                },
+                "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
+                },
+                "m_SlotId": 3
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "19baeb3240004b87a8719745d818aa41"
+                },
+                "m_SlotId": 3
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "c6a4ebbfbf594abda33855ea0ba3484f"
                 },
                 "m_SlotId": 0
             },
@@ -98,48 +146,6 @@
                     "m_Id": "81434d14f9a145cba762d8f0775cae90"
                 },
                 "m_SlotId": 1
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "19baeb3240004b87a8719745d818aa41"
-                },
-                "m_SlotId": 1
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "19baeb3240004b87a8719745d818aa41"
-                },
-                "m_SlotId": 2
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "9c48a206befc41eca2456f8e257e24fe"
-                },
-                "m_SlotId": 3
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "19baeb3240004b87a8719745d818aa41"
-                },
-                "m_SlotId": 3
             }
         },
         {
@@ -677,6 +683,9 @@
         },
         {
             "m_Id": "eb513472c4bb4613b2a743ae844c3a4d"
+        },
+        {
+            "m_Id": "b18fd2c9bd7347b8bf6718bc23d01612"
         }
     ]
 }
@@ -825,6 +834,19 @@
     },
     "m_Labels": [],
     "m_Space": 0
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
+    "m_ObjectId": "95a0ce71cd9f4b8ca71e19c467d25ec7",
+    "m_Id": 0,
+    "m_DisplayName": "SpriteShadowTex",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_BareResource": false
 }
 
 {
@@ -989,6 +1011,43 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Texture2DShaderProperty",
+    "m_ObjectId": "b18fd2c9bd7347b8bf6718bc23d01612",
+    "m_Guid": {
+        "m_GuidSerialized": "93e84ce1-7f14-4f4c-870e-62fa8ec3a1a0"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "SpriteShadowTex",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "SpriteShadowTex",
+    "m_DefaultReferenceName": "_SpriteShadowTex",
+    "m_OverrideReferenceName": "_SpriteShadowTex",
+    "m_GeneratePropertyBlock": false,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": true,
+    "hlslDeclarationOverride": 1,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": {
+        "m_SerializedTexture": "",
+        "m_Guid": ""
+    },
+    "isMainTexture": false,
+    "useTilingAndOffset": false,
+    "useTexelSize": true,
+    "isHDR": false,
+    "m_Modifiable": true,
+    "m_DefaultType": 0
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "ba21f9d7dde5405daed19388254ce802",
     "m_Id": 4,
@@ -1001,6 +1060,42 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "c6a4ebbfbf594abda33855ea0ba3484f",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -1137.0,
+            "y": -34.000022888183597,
+            "width": 174.99993896484376,
+            "height": 34.00002670288086
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "95a0ce71cd9f4b8ca71e19c467d25ec7"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "b18fd2c9bd7347b8bf6718bc23d01612"
+    }
 }
 
 {
