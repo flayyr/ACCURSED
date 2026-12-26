@@ -1,5 +1,39 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4295215012830411236
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 984753783466250690}
+  m_Layer: 0
+  m_Name: BushParticles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &984753783466250690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4295215012830411236}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.014439583, y: 0.05776, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2225860109862594367}
+  - {fileID: 5736910598792108457}
+  - {fileID: 6107689063592675100}
+  m_Father: {fileID: 2634791805369468567}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5742577761431375364
 GameObject:
   m_ObjectHideFlags: 0
@@ -18,7 +52,7 @@ GameObject:
   - component: {fileID: 7060800812574666051}
   - component: {fileID: 7223206037804106116}
   - component: {fileID: 1458832473760128253}
-  m_Layer: 0
+  m_Layer: 20
   m_Name: ritus_bush_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,40 +327,6 @@ MonoBehaviour:
   - {fileID: 2946280637308022868}
   - {fileID: 8763165468440923842}
   genPlayOnExit: []
---- !u!1 &4295215012830411236
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 984753783466250690}
-  m_Layer: 0
-  m_Name: BushParticles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &984753783466250690
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4295215012830411236}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.014439583, y: 0.05776, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2225860109862594367}
-  - {fileID: 5736910598792108457}
-  - {fileID: 6107689063592675100}
-  m_Father: {fileID: 2634791805369468567}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1986433477244091114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -451,14 +451,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2e8bc1522b9972037b5051e54bf7ba2, type: 3}
---- !u!4 &5736910598792108457 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 392636989637238229, guid: c2e8bc1522b9972037b5051e54bf7ba2, type: 3}
-  m_PrefabInstance: {fileID: 5399662606915781756}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &2946280637308022868 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7065090262920852520, guid: c2e8bc1522b9972037b5051e54bf7ba2, type: 3}
+  m_PrefabInstance: {fileID: 5399662606915781756}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5736910598792108457 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 392636989637238229, guid: c2e8bc1522b9972037b5051e54bf7ba2, type: 3}
   m_PrefabInstance: {fileID: 5399662606915781756}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5886261427697310409
@@ -521,10 +521,5 @@ PrefabInstance:
 --- !u!4 &6107689063592675100 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 392636989637238229, guid: c2c3d5ed848ecb01bfa614ab5e5298f5, type: 3}
-  m_PrefabInstance: {fileID: 5886261427697310409}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &3727869699364269793 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 7065090262920852520, guid: c2c3d5ed848ecb01bfa614ab5e5298f5, type: 3}
   m_PrefabInstance: {fileID: 5886261427697310409}
   m_PrefabAsset: {fileID: 0}

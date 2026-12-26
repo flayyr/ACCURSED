@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4666155774153109347}
   - component: {fileID: 6388709978455495767}
   - component: {fileID: 7766414083072462221}
-  m_Layer: 0
+  m_Layer: 20
   m_Name: altar_plant_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -111,8 +111,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 0
+  cullingChunkSize:
+    x: 1
+    y: 1
+  isAnimated: 0
   normalMap: {fileID: -2197359250157334493, guid: 64fb19783aa572947b90c9b3d4f499f4, type: 3}
-  sortOrderOffset: 0
+  refTransform: {fileID: 0}
   useAmbientShadow: 1
   ambientShadowSprite: {fileID: 0}
   ambientShadowLength: 0.5
@@ -227,7 +231,6 @@ MonoBehaviour:
   interactionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  grassBend: 1
   bendAmountMax: 0.7
   bendLerpDuration: 0.1
   allowKeyboardTest: 0
@@ -253,7 +256,6 @@ MonoBehaviour:
   interactionLayers:
     serializedVersion: 2
     m_Bits: 0
-  grassBend: 0
   bendAmountMax: 0
   bendLerpDuration: 0.1
   allowKeyboardTest: 0
@@ -272,5 +274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DepthSort
   sortRenderer: {fileID: 0}
+  sortOrderOffset: 0
   useParticle: 0
   baseTransform: {fileID: 0}
+  selfUpdate: 0
