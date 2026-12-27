@@ -65,6 +65,7 @@ public class LightManager : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        if (cam == null) cam = Camera.main;
         lightBuffer = new GraphicsBuffer(
             GraphicsBuffer.Target.Structured,
             MAX_LIGHTS,

@@ -31,6 +31,8 @@ public class CullManager : MonoBehaviour
     {
         instance = this;
 
+        if(cam == null) cam = Camera.main;
+
         worldSize = new Vector2(worldMaxBounds.x - worldMinBounds.x, worldMaxBounds.y - worldMinBounds.y);
 
         columnCount = Mathf.CeilToInt(worldSize.x / chunkSize.x);

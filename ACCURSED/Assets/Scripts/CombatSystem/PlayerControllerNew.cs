@@ -11,7 +11,8 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
 
     public event Action InteractKeyPressed;
 
-    Vector2 mousePosition;
+    Vector2 mouseScreenPos;
+    Vector2 mouseWorldPos;
     bool keyboardWalkHeld;
 
     void Start() {
@@ -62,7 +63,8 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     }
     public void UpdateAimingDirection(bool ignoreIdle) {
         if (pData.isIdle || ignoreIdle) {
-            pData.SetCurrDirection( (mousePosition - (Vector2)transform.position).normalized);
+            UpdateMouseWorldPos();
+            pData.SetCurrDirection( (mouseWorldPos - (Vector2)transform.position).normalized);
             pData.UpdateFacingDirection();
         }
     }
@@ -119,7 +121,12 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
     }
 
     public void OnMousePosition(InputValue value) {
-        Vector2 screePos = value.Get<Vector2>();
-        mousePosition = Camera.main.ScreenToWorldPoint(screePos);
+        mouseScreenPos = value.Get<Vector2>();
+        UpdateMouseWorldPos();
+    }
+
+    private void UpdateMouseWorldPos()
+    {
+        mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
     }
 }

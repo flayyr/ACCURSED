@@ -7,6 +7,7 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 {
     [Header("Culling")]
     [SerializeField] bool canMove = false;
+    [SerializeField] bool sortsDepth = true;
     [SerializeField] int2 cullingChunkSize = new int2(1,1);
     [Header("Animated"), Tooltip("toggle updating shadow sprites")]
     [SerializeField] bool isAnimated = false;
@@ -58,7 +59,8 @@ public class CustomDynamicLit : MonoBehaviour, ICullable
 
         SetUpIDs();
         SetUpLitMat();
-        SetUpSort();
+        if(sortsDepth)
+            SetUpSort();
 
         affectingLights = new GPULight[4];
     }

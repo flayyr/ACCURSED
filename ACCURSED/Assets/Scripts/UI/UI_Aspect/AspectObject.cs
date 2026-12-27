@@ -7,7 +7,6 @@ public class AspectObject : MonoBehaviour
 {
     [SerializeField] private AspectSO aspectSO;
 
-#if UNITY_EDITOR
     private void Update()
     {
         if (aspectSO != null)
@@ -16,7 +15,6 @@ public class AspectObject : MonoBehaviour
             aspectSO.sceneName = SceneManager.GetActiveScene().name;
         }
     }
-#endif
 
     public void Move(Vector3 moveAmount)
     {

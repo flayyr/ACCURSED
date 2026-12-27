@@ -111,8 +111,7 @@ public class CharacterData : MonoBehaviour
         return facingDirection;
     }
     public void SetFacingDirection(Vector2 dir) { 
-        facingDirection = dir; 
-        aimedDirection = dir; 
+        facingDirection = dir;
     }
 
     public void SetAimDirectionToMovement() {

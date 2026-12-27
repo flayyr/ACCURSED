@@ -50,13 +50,13 @@ public class SavesPrefabSpawner : MonoBehaviour
         savesInstance = Instantiate(savesPrefab);
         savesInstance.name = savesPrefab.name;
 
-        RectTransform root = savesInstance.GetComponent<RectTransform>();
-        root.localScale = Vector3.one;
-        root.localRotation = Quaternion.identity;
+        //RectTransform root = savesInstance.GetComponent<RectTransform>();
+        //root.localScale = Vector3.one;
+        //root.localRotation = Quaternion.identity;
 
-        Canvas canvas = savesInstance.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.worldCamera = null;
+        //Canvas canvas = savesInstance.GetComponent<Canvas>();
+        //canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        //canvas.worldCamera = null;
 
         SettingsReturnButton oldReturn = savesInstance.GetComponentInChildren<SettingsReturnButton>(true);
         Button returnButton = oldReturn != null ? oldReturn.GetComponentInParent<Button>() : null;
