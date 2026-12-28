@@ -75,7 +75,6 @@ public class Textbox : MonoBehaviour
     private void Awake()
     {
         source = GetComponent<AudioSource>();
-        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
         //canv = GetComponent<Canvas>();
     }
 

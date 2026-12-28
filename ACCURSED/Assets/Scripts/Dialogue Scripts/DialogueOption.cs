@@ -41,11 +41,10 @@ public class DialogueOption : MonoBehaviour
 
     private void OnEnable()
     {
-        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
+        inven = PersistentPlayer.Instance.GetComponent<PlayerInventory>();
         self = GetComponent<TextMeshProUGUI>();
 
         dontUseStuff();
-
         //inven = GetComponent<PlayerInventory>();
         //tempHolder = textBox.GetComponent<Textbox>().refSpawner.GetComponent<DialogueSpawner>().baseText;
         //holderIndex = textBox.GetComponent<Textbox>().refSpawner.GetComponent<DialogueSpawner>().baseIndex;
@@ -114,7 +113,7 @@ public class DialogueOption : MonoBehaviour
             else if(!inven.HasItem(branchedText.itemCheckID))
             {
                 //gameObject.GetComponent<TextMeshProUGUI>().color = new Color32(128, 128, 128, 255);
-                //GetComponent<TextMeshProUGUI>().color = new Color32(128, 128, 128, 255);
+                //GetComponent<TextMeshProUGUI>().coSlor = new Color32(128, 128, 128, 255);
                 //self.GetComponentInChildren<TextMeshProUGUI>().color = Color.white;
                 dontUse = true;
             }
