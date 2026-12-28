@@ -219,8 +219,6 @@ public class RoomTransitionManager : MonoBehaviour
 
         AudioManager.instance.StartCoroutine(AudioManager.instance.GetBus());
 
-        AudioManager.instance.Cleanup();
-        AudioManager.instance.sceneMusic();
 
         //AudioManager.instance.Cleanup();
         //AudioManager.instance.sceneMusic();

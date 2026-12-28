@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using static UnityEngine.Timeline.AnimationPlayableAsset;
 
-//[DefaultExecutionOrder(-100)]
 public class AudioManager : MonoBehaviour
 {
     private List<EventInstance> eventInstances;
@@ -26,21 +25,14 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            //Debug.LogError("more than one FMOD events instance in scene");
             Destroy(gameObject);
+            return;
         }
 
         DontDestroyOnLoad(gameObject);
 
         eventInstances = new List<EventInstance>();
         eventEmitters = new List<StudioEventEmitter>();
-        //masterBus = RuntimeManager.GetBus("bus:/");
-        //StartCoroutine(GetBus());
-
-        //UnityEngine.Debug.Log("running");
-
-        //sceneMusic();
-
     }
 
     void waitLoadBus()
@@ -60,14 +52,22 @@ public class AudioManager : MonoBehaviour
         }
 
         masterBus = RuntimeManager.GetBus("bus:/");
-        //UnityEngine.Debug.Log("got bus");
     }
+
+    [System.Serializable]
+    public class SceneTrack
+    {
+        public EventReference music;
+        public List<string> scenes;
+    }
+
+    [Header("Which scenes play which track. Scenes not listed are silent.")]
+    [SerializeField] private List<SceneTrack> sceneTracks = new List<SceneTrack>();
+    private EventReference currentMusic;
 
     private void Start()
     {
         StartCoroutine(GetBus());
-        //waitLoadBus();
-        AudioManager.instance.sceneMusic();
     }
 
     void OnEnable()
@@ -82,56 +82,55 @@ public class AudioManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        //Debug.Log("Loaded scene: " + scene.name);
-        /*
-        UnityEngine.Debug.Log("running");
-        Cleanup();
-
-        if (SceneManager.GetActiveScene().name == "StartMenu")
-        {
-            InitializeAmbience(FMODEvents.instance.startMenuMusic);
-        }
-        if (SceneManager.GetActiveScene().name == "AltarInterior")
-        {
-            InitializeAmbience(FMODEvents.instance.altarAmbience);
-        }
-        if (SceneManager.GetActiveScene().name == "Vita" || SceneManager.GetActiveScene().name == "VitaCliff" || SceneManager.GetActiveScene().name == "VitaSouth")
-        {
-            InitializeAmbience(FMODEvents.instance.vitaAmbience);
-        }
-        */
-
-        //Cleanup();
-        //sceneMusic();
-    }
-    
-
-    public void sceneMusic()
-    {
-        if ((SceneManager.GetActiveScene().name == "StartMenu"))
-        {
-            //if(ambienceEventInstance)
-            InitializeAmbience(FMODEvents.instance.startMenuMusic);
-        }
-        if (SceneManager.GetActiveScene().name == "AltarInterior")
-        {
-            InitializeAmbience(FMODEvents.instance.altarAmbience);
-        }
-        if (SceneManager.GetActiveScene().name == "Vita" || SceneManager.GetActiveScene().name == "VitaCliff" || SceneManager.GetActiveScene().name == "VitaSouth")
-        {
-            InitializeAmbience(FMODEvents.instance.vitaAmbience);
-        }
+        if (instance != this || mode != LoadSceneMode.Single) return;
+        PlayMusicFor(scene.name);
     }
 
-    private void InitializeAmbience(EventReference ambienceEventReference)
+    private void PlayMusicFor(string sceneName)
     {
+        SceneTrack track = sceneTracks.Find(t => t.scenes.Contains(sceneName));
+
+        if (track == null) StopMusic();
+        else PlayMusic(track.music);
+    }
+
+    // call this to switch music mid-scene (boss fights, cutscenes)
+    public void PlayMusic(EventReference music)
+    {
+        if (music.IsNull)
+        {
+            StopMusic();
+            return;
+        }
+
+        // same track already playing, so let it keep going
+        if (IsMusicPlaying() && currentMusic.Guid.Equals(music.Guid)) return;
+
+        StopMusic();
+        currentMusic = music;
+        ambienceEventInstance = RuntimeManager.CreateInstance(currentMusic);
+        ambienceEventInstance.start();
+    }
+
+    // call this to go back to the scene's normal track
+    public void ResumeSceneMusic()
+    {
+        PlayMusicFor(SceneManager.GetActiveScene().name);
+    }
+
+    private bool IsMusicPlaying()
+    {
+        if (!ambienceEventInstance.isValid()) return false;
         ambienceEventInstance.getPlaybackState(out PLAYBACK_STATE state);
-        if (state != PLAYBACK_STATE.PLAYING)
-        {
-            ambienceEventInstance = CreateEventInstance(ambienceEventReference);
-            UnityEngine.Debug.Log(ambienceEventReference);
-            ambienceEventInstance.start();
-        }
+        return state != PLAYBACK_STATE.STOPPED && state != PLAYBACK_STATE.STOPPING;
+    }
+
+    private void StopMusic()
+    {
+        if (!ambienceEventInstance.isValid()) return;
+        ambienceEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        ambienceEventInstance.release();
+        ambienceEventInstance.clearHandle();
     }
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)
@@ -143,62 +142,20 @@ public class AudioManager : MonoBehaviour
     {
         EventInstance eventinstance = RuntimeManager.CreateInstance(eventReference);
         eventInstances.Add(eventinstance);
-        //UnityEngine.Debug.Log(eventinstance);
         return eventinstance;
     }
 
-    /*
-    public static void StopAllEvents(FMOD.Studio.STOP_MODE stopMode = FMOD.Studio.STOP_MODE.ALLOWFADEOUT)
-    {
-        if (masterBus.isValid())
-        {
-            instance.masterBus.stopAllEvents(stopMode);
-            UnityEngine.Debug.Log("stopped");
-        }
-    }
-    */
-
-    /*
-    public void StopAllAudio()
-    {
-        if (masterBus.isValid())
-        {
-            masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
-    }
-    */
-
     public void Cleanup()
     {
-        //UnityEngine.Debug.Log("cleaning");
-
         foreach (EventInstance eventInstance in eventInstances)
         {
-            UnityEngine.Debug.Log("cleaning");
             eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            //ambienceEventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             eventInstance.release();
         }
     }
 
     private void OnApplicationQuit()
     {
-
-        UnityEngine.Debug.Log("dead");
         Cleanup();
-        /*
-        foreach (EventInstance eventInstance in eventInstances)
-        {
-            //eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            eventInstance.release();
-        }
-        */
     }
-
-    private void OnDestroy()
-    {
-        //Cleanup();
-        //UnityEngine.Debug.Log("dead");
-    }
-
 }
