@@ -27,7 +27,7 @@ public class PlayerActionManager : ActionManager
     protected override void Update() {
         base.Update();
         if (intensiveActionTimer > 0f &&
-            (cData.currentAction == null || cData.currentAction.actionSO.intensityType == IntensityType.Rest))
+            (cData.currentAction == null || cData.currentAction.actionSO.intensityType == IntensityType.Rest) && cData.movementState != BaseMoveState.Sprint) //is resting
         {
             intensiveActionTimer -= Time.deltaTime;
             if (intensiveActionTimer <= 0f)
