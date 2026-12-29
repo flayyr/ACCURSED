@@ -115,7 +115,9 @@ public class DialogueSpawner : MonoBehaviour
         }
         */
 
-        inven = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerInventory>();
+
+        inven = PersistentPlayer.Instance.GetComponent<PlayerInventory>();
+
         /*
         else
         {
