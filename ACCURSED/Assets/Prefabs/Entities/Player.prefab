@@ -481,6 +481,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1
@@ -970,7 +971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _id:
-    Value: f46cfec7-ca16-4135-aad7-27a39d08451c
+    Value: 734b1b31-b907-4867-9dd8-c8c78f8a1eb4
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   colliders:
@@ -1271,7 +1272,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 65536
   spriteRenderer: {fileID: 8983585331856704828}
-  timeBetweenIntensiveActions: 1
+  intensiveActionCooldownDuration: 3
 --- !u!1 &4302151455216106951
 GameObject:
   m_ObjectHideFlags: 0

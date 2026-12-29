@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Security.Claims;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5,12 +6,13 @@ using UnityEngine.SceneManagement;
 public class PlayerActionManager : ActionManager
 {
     [SerializeField] SpriteRenderer spriteRenderer;
-    [SerializeField] float timeBetweenIntensiveActions = 2f;
+    [SerializeField] float intensiveActionCooldownDuration = 2f;
 
     PlayerData pData;
     PlayerControllerNew pController;
 
     float intensiveActionTimer = 0f;
+    Dictionary<ActionSO, int> intensiveActionUseCount;
 
     protected override void Awake() {
         base.Awake();
@@ -18,12 +20,21 @@ public class PlayerActionManager : ActionManager
         pController = GetComponent<PlayerControllerNew>();
 
         SceneManager.sceneLoaded += ResetSpriteOpacity;
+
+        intensiveActionUseCount = new Dictionary<ActionSO, int>();
     }
 
     protected override void Update() {
         base.Update();
-        if (intensiveActionTimer > 0f)
+        if (intensiveActionTimer > 0f &&
+            (cData.currentAction == null || cData.currentAction.actionSO.intensityType == IntensityType.Rest))
+        {
             intensiveActionTimer -= Time.deltaTime;
+            if (intensiveActionTimer <= 0f)
+            {
+                intensiveActionUseCount.Clear();
+            }
+        }
     }
 
     protected override void EndWind() {
@@ -44,20 +55,38 @@ public class PlayerActionManager : ActionManager
         if (!cData.isIdle)
             return;
 
+        bool foundAction = false;
         do
         {
             cData.currentAction = actionQueuer.GetNextAction();
-        } while (cData.currentAction != null && cData.currentAction.actionSO.isIntensive && intensiveActionTimer > 0f);
 
-        if(cData.currentAction != null && cData.currentAction.actionSO.isIntensive)
-            intensiveActionTimer = timeBetweenIntensiveActions;
+            if (cData.currentAction == null) return;
 
-        if (cData.currentAction != null)
-        {
-            if (previousAction != null)
-                cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
-            PerformAction();
-        }
+            if(cData.currentAction.actionSO.intensityType == IntensityType.Intensive)
+            {
+                ActionSO actionSO = cData.currentAction.actionSO;
+                if (!intensiveActionUseCount.TryGetValue(actionSO, out int usesLeft)){
+                    intensiveActionUseCount.Add(actionSO, actionSO.intensityMaxUses - 1);
+                    foundAction = true;
+                    intensiveActionTimer = intensiveActionCooldownDuration;
+                }
+                else if(usesLeft > 0) {
+                    intensiveActionUseCount[actionSO]--;
+                    foundAction = true;
+                    intensiveActionTimer = intensiveActionCooldownDuration;
+                }
+            }
+            else
+            {
+                foundAction = true;
+            }
+
+        } while (!foundAction);
+
+        if (previousAction != null)
+            cData.currentAction.actionSO = cData.currentAction.actionSO.GetChainedAction(previousAction);
+
+        PerformAction();
     }
 
     protected override void DirectionUpdate() {
