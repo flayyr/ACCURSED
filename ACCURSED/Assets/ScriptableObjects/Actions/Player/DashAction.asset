@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IFrameAction
   actionName: 
   windAnimationState: Dash
-  isIntensive: 1
+  intensityType: 1
+  intensityMaxUses: 2
   useWind: 0
   windDuration: 0
   allowDirectionUpdate: 1
+  useMouseDirection: 0
   HorizontalDisplacement:
     serializedVersion: 2
     m_Curve:
@@ -56,6 +58,7 @@ MonoBehaviour:
     attackLength: 3
     attackWidth: 1
     buffDataList: []
+  selfAppliedBuffs: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}

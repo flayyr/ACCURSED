@@ -46,13 +46,17 @@ public enum RepeatBuffValueResolveType { Latest, Oldest, Sum, Max, Min }
 
 public enum BuffType { None, DefenseMultiplier, SpeedMultiplier, RimeflowerFreeze, ShieldUp }
 public enum BuffTarget { Enemy, Player }
+public enum IntensityType {Pause, Intensive, Rest }
 
 [CreateAssetMenu(fileName = "ActionSO", menuName = "Actions/ActionSO")]
 public class ActionSO : ScriptableObject
 {
     [SerializeField] public string actionName;
-    [SerializeField] public string windAnimationState;//will need to rename this at some point, not done rn cus i dont want to reinput all the animation names just yet
-    [SerializeField] public bool isIntensive;
+    [SerializeField] public string windAnimationState;//will need to rename this to just actionState at some point, not done rn cus i dont want to reinput all the animation names just yet
+
+    [Header("Intensity")]
+    [SerializeField] public IntensityType intensityType;
+    [SerializeField] public int intensityMaxUses;
 
     [Header("Winding")]
     [SerializeField] public bool useWind;

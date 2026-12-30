@@ -5,7 +5,9 @@ using UnityEngine;
 public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 {
     [SerializeField] ActionSO baseAttackSO;
+    [SerializeField] ActionSO sprintAttackSO;
     [SerializeField] ActionSO dashActionSO;
+    [SerializeField] ActionSO backStepSO;
     [SerializeField] HealingActionSO healingActionSO;
     [SerializeField] ActionSO parryActionSO;
     [SerializeField] VestigeSO vestigeAbilitySO;
@@ -62,7 +64,7 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     public void CueAttack(bool isPressed) {
         if (isPressed) {
-            currAttackAction = actionQueuer.QueueAction(baseAttackSO);
+            currAttackAction = actionQueuer.QueueAction(pData.movementState==BaseMoveState.Sprint?sprintAttackSO: baseAttackSO);
         } else {
             if (currAttackAction != null) {
                 currAttackAction.skipWind = true;
@@ -72,9 +74,9 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     public void CueDash() {
         if (pData.actionState is ActionState.StunnedCancellable) {
-            pData.playerRef.playerActionManager.PlayActionInstantly(dashActionSO);
+            pData.playerRef.playerActionManager.PlayActionInstantly(pData.moveInputDirection == Vector2.zero?backStepSO:dashActionSO);
         } else {
-            actionQueuer.QueueAction(dashActionSO);
+            actionQueuer.QueueAction(pData.moveInputDirection == Vector2.zero ? backStepSO : dashActionSO);
         }
     }
 
