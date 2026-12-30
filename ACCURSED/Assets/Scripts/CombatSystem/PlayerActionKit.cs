@@ -64,7 +64,7 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     public void CueAttack(bool isPressed) {
         if (isPressed) {
-            currAttackAction = actionQueuer.QueueAction(pData.movementState==BaseMoveState.Sprint?sprintAttackSO: baseAttackSO);
+            currAttackAction = actionQueuer.QueueAction(pData.movementState is BaseMoveState.Sprint ?sprintAttackSO: baseAttackSO);
         } else {
             if (currAttackAction != null) {
                 currAttackAction.skipWind = true;

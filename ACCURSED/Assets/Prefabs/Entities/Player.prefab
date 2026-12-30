@@ -971,7 +971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _id:
-    Value: 44b7e9bd-3d08-4623-bb0a-2e6161edebe7
+    Value: dc053b0b-ae85-4a7a-92bb-6d38f3752af7
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   colliders:
@@ -1165,6 +1165,7 @@ MonoBehaviour:
   baseMovementSpeed: 9
   fasterMovementSpeed: 12
   slowerMovementSpeed: 3
+  sprintSpeedUpInterpolateRate: 10
 --- !u!114 &5270921034517983034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1252,6 +1253,7 @@ MonoBehaviour:
   maxHealCharge: 3
   maxVitality: 10
   freezeDrainPerSecond: 0.7
+  sprintTransitionDuration: 0.7
   currentHealCharge: 0
   currentVitality: 0
   currentRemembranceCharge: 0

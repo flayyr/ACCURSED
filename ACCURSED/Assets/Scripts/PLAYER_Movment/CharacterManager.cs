@@ -3,24 +3,6 @@ using System.Collections.Generic;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 
-[Serializable]
-public struct CharacterReference
-{
-    public SpriteRenderer spriteRenderer;
-    public HurtBox hurtBox;
-    public HitBox hitBox;
-    public CharacterStatistics cStats;
-    public CharacterManager cManager;
-    public VFXSpawner vfxSpawner;
-    public CharacterData cData;
-    public CharacterMovement cMovement;
-    public CharacterMovementNew cMovementNew;
-    public CharacterDeath cDeath;
-    public ActionManager cActionManager;
-}
-public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
-public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3 }
-
 public class CharacterManager : MonoBehaviour
 {
     //This script processes actions from actionQueuer. It handles both movement and combat

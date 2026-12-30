@@ -123,12 +123,10 @@ public class CharacterAnimatorNew : MonoBehaviour
 
     public void SetStunned(bool stunned) {
         anim.SetBool("Stunned", stunned);
-        anim.SetTrigger("StunTrigger");
     }
 
     public void SetStagger(bool stagger) {
         anim.SetBool("Stagger", stagger);
-        anim.SetTrigger("StaggerTrigger");
     }
 
     public void SetDead(bool dead) {
@@ -141,10 +139,6 @@ public class CharacterAnimatorNew : MonoBehaviour
         } else {
             anim.SetTrigger("EndRest");
         }
-    }
-
-    public void SetDashing() {
-        anim.SetTrigger("Dashing");
     }
 
     public void SetMoveState(int moveState) {

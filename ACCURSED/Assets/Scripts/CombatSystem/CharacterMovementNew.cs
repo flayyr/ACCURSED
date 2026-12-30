@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class CharacterMovementNew : MonoBehaviour
 {
@@ -7,13 +6,15 @@ public class CharacterMovementNew : MonoBehaviour
     [SerializeField] private float baseMovementSpeed;
     [SerializeField] private float fasterMovementSpeed;
     [SerializeField] private float slowerMovementSpeed;
+    [SerializeField] private float sprintSpeedUpInterpolateRate = 10f;
 
     private float speedMultiplier = 1;
     private float movementSpeed;
+    private float targetMovementSpeed;
 
     CharacterData cData;
 
-    #region Refrences
+    #region References
     Rigidbody2D rb;
     #endregion
 
@@ -32,6 +33,7 @@ public class CharacterMovementNew : MonoBehaviour
             SetMoveSpeed(cData.movementState);
             BaseMove(cData.moveInputDirection);
         } else {
+            SetMoveSpeed(cData.movementState);
             BaseMove(Vector2.zero);
 
             if(cData.currentAction != null) {
@@ -42,6 +44,10 @@ public class CharacterMovementNew : MonoBehaviour
 
     #region Basic Movement
     public void BaseMove(Vector2 moveInput) {
+        if(targetMovementSpeed>movementSpeed)
+            movementSpeed = Mathf.Lerp(movementSpeed, targetMovementSpeed, 1 - Mathf.Exp(-sprintSpeedUpInterpolateRate * Time.deltaTime));
+        else
+            movementSpeed = targetMovementSpeed;
         Vector2 targetVelocity = moveInput.normalized * movementSpeed * speedMultiplier;
 
         rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, moveAcceleration * Time.deltaTime);
@@ -50,13 +56,16 @@ public class CharacterMovementNew : MonoBehaviour
     public void SetMoveSpeed(BaseMoveState moveState) {
         switch (moveState) {
             case BaseMoveState.Walk:
-                movementSpeed = slowerMovementSpeed;
+                targetMovementSpeed = slowerMovementSpeed;
                 break;
             case BaseMoveState.Run:
-                movementSpeed = baseMovementSpeed;
+                targetMovementSpeed = baseMovementSpeed;
                 break;
             case BaseMoveState.Sprint:
-                movementSpeed = fasterMovementSpeed;
+                targetMovementSpeed = fasterMovementSpeed;
+                break;
+            case BaseMoveState.None:
+                targetMovementSpeed = baseMovementSpeed;
                 break;
         }
     }

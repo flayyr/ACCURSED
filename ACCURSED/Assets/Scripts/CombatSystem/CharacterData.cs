@@ -2,6 +2,24 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
+public struct CharacterReference
+{
+    public SpriteRenderer spriteRenderer;
+    public HurtBox hurtBox;
+    public HitBox hitBox;
+    public CharacterStatistics cStats;
+    public CharacterManager cManager;
+    public VFXSpawner vfxSpawner;
+    public CharacterData cData;
+    public CharacterMovement cMovement;
+    public CharacterMovementNew cMovementNew;
+    public CharacterDeath cDeath;
+    public ActionManager cActionManager;
+}
+public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
+public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3, SprintTransition = 4 }
+
 public class CharacterData : MonoBehaviour
 {
     const float _horizontalDirectionalPriority = 0.03f;
@@ -17,12 +35,12 @@ public class CharacterData : MonoBehaviour
     [SerializeField] public ActionState actionState;
     public bool isIdle { get { return actionState == ActionState.Idle; } }
     public BaseMoveState movementState { get; set; }
-    public bool sprintInput { private get; set; } = false;
-    public bool walkInput { private get; set; } = false;
+    public bool sprintInput { protected get; set; } = false;
+    public bool walkInput { protected get; set; } = false;
 
     #region directions
     //current direction, cannot be zero
-    public Vector2 currDirection { get; private set; } = Vector2.down;
+    public Vector2 currDirection { get; protected set; } = Vector2.down;
 
     //currently inputted direction, can be zero
     public Vector2 moveInputDirection {  get; private set; }
@@ -59,7 +77,7 @@ public class CharacterData : MonoBehaviour
         }
     }
 
-    protected void UpdateMovementState() {
+    protected virtual void UpdateMovementState() {
         if (isIdle && moveInputDirection != Vector2.zero) {
             currDirection = moveInputDirection;
             if(sprintInput) {
