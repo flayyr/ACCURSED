@@ -14,9 +14,12 @@ public class ActionManager : MonoBehaviour
     protected float windTimer;
     protected float stunTimer = 0;
     protected float stunCancelTimer = 0;
+
     [Header("Attack Refs")]
     [SerializeField] protected Transform attackRotator;
     [SerializeField] protected LayerMask targetHurtboxLayer;
+    [Header("Stunning")]
+    [SerializeField] protected float afterStunGetUpDuration;
 
     protected virtual void Awake() {
         actionQueuer = GetComponent<ActionQueuer>();
@@ -219,9 +222,14 @@ public class ActionManager : MonoBehaviour
             if (stunTimer <= 0) {
                 stunTimer = 0;
                 cAnimator.SetStunned(false);
-                cData.actionState = ActionState.Idle;
+                Invoke("SetIdle", afterStunGetUpDuration);
             }
         }
+    }
+
+    private void SetIdle()
+    {
+        cData.actionState = ActionState.Idle;
     }
     #endregion
 

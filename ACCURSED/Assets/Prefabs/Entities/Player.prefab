@@ -829,7 +829,6 @@ GameObject:
   - component: {fileID: 5539548039264058925}
   - component: {fileID: 4056418394226062369}
   - component: {fileID: 3301359449626185784}
-  - component: {fileID: 1687550025878255668}
   - component: {fileID: 1018752092888719776}
   - component: {fileID: 8454866569928607305}
   - component: {fileID: 4063455138948093159}
@@ -971,7 +970,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _id:
-    Value: dc053b0b-ae85-4a7a-92bb-6d38f3752af7
+    Value: 
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   colliders:
@@ -1027,22 +1026,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 2455061190491922457}
---- !u!114 &1687550025878255668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2455061190491922457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ad080a36fe65924db5a4803e6becc84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHitter
-  attackList:
-  - {fileID: 11400000, guid: 2e11228bcf10f7542b98016bc0a107ef, type: 2}
-  - {fileID: 11400000, guid: 1eac571b22be33b458efa26b052a0d65, type: 2}
-  - {fileID: 11400000, guid: 5f35715d7f7d3404a9560feea5e55f3a, type: 2}
 --- !u!114 &1018752092888719776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1231,11 +1214,8 @@ MonoBehaviour:
     spriteRenderer: {fileID: 8983585331856704828}
     hurtBox: {fileID: 5795173447739569033}
     hitBox: {fileID: 8493094304067043643}
-    cStats: {fileID: 0}
-    cManager: {fileID: 0}
     vfxSpawner: {fileID: 7721115622144080065}
     cData: {fileID: 5233884255321455180}
-    cMovement: {fileID: 0}
     cMovementNew: {fileID: 5380446676196363662}
     cDeath: {fileID: 5539548039264058925}
     cActionManager: {fileID: 5855842049535170656}
@@ -1244,8 +1224,6 @@ MonoBehaviour:
   playerRef:
     hurtBox: {fileID: 5795173447739569033}
     hitBox: {fileID: 8493094304067043643}
-    playerStats: {fileID: 0}
-    playerManager: {fileID: 0}
     hitFeedback: {fileID: 0}
     playerData: {fileID: 5233884255321455180}
     playerActionManager: {fileID: 5855842049535170656}
