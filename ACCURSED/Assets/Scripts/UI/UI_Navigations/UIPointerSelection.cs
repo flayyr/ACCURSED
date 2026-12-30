@@ -33,8 +33,10 @@ internal sealed class UIPointerSubscriptions
             return;
 
         UIPointerSelection listener = button.GetComponent<UIPointerSelection>();
+
         if (listener == null)
             listener = button.gameObject.AddComponent<UIPointerSelection>();
+            
         listener.Entered += callback;
         listeners.Add(button, listener);
     }
