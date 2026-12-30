@@ -74,6 +74,8 @@ public class PlayerActionKit : MonoBehaviour  //replaces PlayerAbilities
 
     public void CueDash() {
         if (pData.actionState is ActionState.StunnedCancellable) {
+            pData.characterRef.cAnimator.SetStunned(false);
+            pData.actionState = ActionState.Idle;
             pData.playerRef.playerActionManager.PlayActionInstantly(pData.moveInputDirection == Vector2.zero?backStepSO:dashActionSO);
         } else {
             actionQueuer.QueueAction(pData.moveInputDirection == Vector2.zero ? backStepSO : dashActionSO);

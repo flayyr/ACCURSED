@@ -13,6 +13,7 @@ public struct CharacterReference
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
     public ActionManager cActionManager;
+    public CharacterAnimatorNew cAnimator;
 }
 public enum ActionState { Idle, Winding, Acting, Stunned, StunnedCancellable }
 public enum BaseMoveState { None = 0, Walk = 1, Run = 2, Sprint = 3, SprintTransition = 4 }
@@ -143,8 +144,8 @@ public class CharacterData : MonoBehaviour
     #endregion
 
     #region HP
-    public float UpdateHealth(float healthChange) {
-        if (dead) return currHP;
+    public virtual void UpdateHealth(float healthChange) {
+        if (dead) return;
 
         currHP += healthChange;
         currHP = Mathf.Clamp(currHP, 0, maxHP);
@@ -155,8 +156,6 @@ public class CharacterData : MonoBehaviour
         }
 
         OnHealthUpdate?.Invoke();
-
-        return currHP;
     }
 
     public virtual void Reset() {

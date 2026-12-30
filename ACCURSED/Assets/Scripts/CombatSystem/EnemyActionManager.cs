@@ -39,17 +39,20 @@ public class EnemyActionManager : ActionManager
     {
         if (staggerValue <= 0) return;
 
-        if (cData is EnemyData enemyData && enemyData.AddStagger(staggerValue))
+        if (cData is EnemyData enemyData)
         {
-            if(enemyData.staggerDuration<= 0) return;
+            if (enemyData.AddStagger(staggerValue))
+            {
+                if (enemyData.staggerDuration <= 0) return;
 
-            cData.actionState = ActionState.Stunned;
-            cAnimator.SetStagger(true);//for stagger animations
+                cData.actionState = ActionState.Stunned;
+                cAnimator.SetStagger(true);//for stagger animations
 
-            InterruptCurrentAction();
+                InterruptCurrentAction();
 
-            staggerTimer =enemyData.staggerDuration;
-            stunTimer = Mathf.Max(staggerTimer, stunTimer);
+                staggerTimer = enemyData.staggerDuration;
+                stunTimer = Mathf.Max(staggerTimer, stunTimer);
+            }
         }
     }
 }

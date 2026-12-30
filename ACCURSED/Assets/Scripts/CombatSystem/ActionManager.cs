@@ -64,13 +64,15 @@ public class ActionManager : MonoBehaviour
         }
     }
 
-    //currently only used for dashing. meant to play an action instantly, without queuing it. interrupts any current action.
-    public void PlayActionInstantly(ActionSO actionSO, ActionInstance.FunctionCall func = null) {
-        InterruptCurrentAction();
-        cAnimator.SetStunned(false);
-        cData.actionState = ActionState.Idle;
+    //play an action instantly, without queuing it. interrupts any current action.
+    public void PlayActionInstantly(ActionSO actionSO, ActionInstance.FunctionCall finishFunc = null, ActionInstance.FunctionCall startFunc = null) {
+        if (cData.actionState is ActionState.Stunned or ActionState.StunnedCancellable)
+            return;
 
-        cData.currentAction = new ActionInstance(actionSO, Time.time, func);
+        InterruptCurrentAction();
+
+        cData.currentAction = new ActionInstance(actionSO, Time.time, finishFunc);
+        startFunc?.Invoke();
         PerformAction();
     }
 
