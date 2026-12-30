@@ -29,6 +29,9 @@ public class EscMenuController : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Escape) || SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.Menu))
         {
             // if other menus are not open
@@ -67,6 +70,12 @@ public class EscMenuController : MonoBehaviour
         Canvas.ForceUpdateCanvases();
         menuAppear = StartCoroutine(MenuOpenRoutine());
 
+        if (GlobalUIController.Coordinated)
+        {
+            GlobalUIController.Instance.Open(this, CloseMenu, true, false, escMenu);
+            return;
+        }
+
         //GamePauseController.Instance.PauseGame();
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
         PersistentPlayer.playerDataInstance.SetControlEnabled(false);
@@ -78,6 +87,11 @@ public class EscMenuController : MonoBehaviour
         isOpen = false;
         menuAppear = StartCoroutine(MenuCloseRoutine());
 
+        if (GlobalUIController.Coordinated)
+        {
+            GlobalUIController.Instance.Close(this);
+            return;
+        }
 
         //GamePauseController.Instance.ResumeGame();
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
@@ -100,11 +114,25 @@ public class EscMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
-        //
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        if (Instance == this)
+            Instance = null;
     }
 
     public void OpenStatus()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            StatusPanelController status = FindFirstObjectByType<StatusPanelController>();
+            if (status == null)
+            {
+                Debug.LogError("EscMenuController: StatusPanelController was not found.", this);
+                return;
+            }
+            status.OpenStatus();
+            return;
+        }
         statusUI.SetActive(true);
     }
 

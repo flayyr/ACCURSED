@@ -114,9 +114,15 @@ public class PlayerControllerNew : MonoBehaviour //replacing PlayerController
 
     public void OnInteract(InputValue value) {
         //if (state is PlayerControlState.Disabled) return;
+        if (GlobalUIController.Coordinated) return;
         if (!pData.controlEnabled) return;
 
         if (value.isPressed)
+            InteractKeyPressed?.Invoke();
+    }
+
+    public void TriggerCoordinatedInteract(bool allowBlocked = false) {
+        if (pData != null && (allowBlocked || pData.controlEnabled))
             InteractKeyPressed?.Invoke();
     }
 

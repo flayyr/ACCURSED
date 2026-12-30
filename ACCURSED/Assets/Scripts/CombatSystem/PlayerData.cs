@@ -10,6 +10,10 @@ public class PlayerData : CharacterData
     public event Action<BuffType> OnDebuffApplied;
 
     public bool controlEnabled { get; private set; } = true;
+    // Keep gameplay requests independent from temporary UI locks.
+    private bool controlRequested = true;
+    private bool uiControlBlocked;
+    public bool ControlRequested => controlRequested;
 
     [Header("Player Data")]
     [SerializeField] public PlayerReference playerRef;
@@ -57,8 +61,19 @@ public class PlayerData : CharacterData
     }
 
     public void SetControlEnabled(bool enabled) {
+        controlRequested = enabled;
+        ApplyControlState();
+    }
+
+    public void SetUIControlBlocked(bool blocked) {
+        if (uiControlBlocked == blocked) return;
+        uiControlBlocked = blocked;
+        ApplyControlState();
+    }
+
+    private void ApplyControlState() {
         SetMoveInputDirection(Vector2.zero);
-        controlEnabled = enabled;
+        controlEnabled = controlRequested && !uiControlBlocked;
     }
 
 

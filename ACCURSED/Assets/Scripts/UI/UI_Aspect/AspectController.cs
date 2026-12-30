@@ -33,6 +33,9 @@ public class AspectController : MonoBehaviour
 
     void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (isOpen && Input.GetKeyDown(KeyCode.Escape) && !otherUIOpen())
         {
             EscPressedThisFrame = true;
@@ -53,8 +56,11 @@ public class AspectController : MonoBehaviour
         isOpen = true;
 
         menuAppear = StartCoroutine(MenuOpenRoutine());
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Open(this, CloseMenu, true, false, aspectMenu);
+        else
+            PersistentPlayer.playerDataInstance.SetControlEnabled(false);
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
-        PersistentPlayer.playerDataInstance.SetControlEnabled(false);
         PersistentPlayer.playerDataInstance.playerRef.playerActionManager.OnStartRest();
     }
 
@@ -64,8 +70,11 @@ public class AspectController : MonoBehaviour
         isOpen = false;
 
         menuAppear = StartCoroutine(MenuCloseRoutine());
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        else
+            PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
-        PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         PersistentPlayer.playerDataInstance.playerRef.playerActionManager.OnStopRest();
     }
     private IEnumerator MenuOpenRoutine()
@@ -90,6 +99,14 @@ public class AspectController : MonoBehaviour
     public bool getIsOpen()
     {
         return isOpen;
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        if (Instance == this)
+            Instance = null;
     }
 
     private bool otherUIOpen()

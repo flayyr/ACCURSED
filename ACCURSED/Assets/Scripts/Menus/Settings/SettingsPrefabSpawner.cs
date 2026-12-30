@@ -63,6 +63,14 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            // The coordinator owns pause/control state; this component only maintains legacy scene-object visibility.
+            if (isOpen)
+                DisableSceneObjects();
+            return;
+        }
+
         GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
 
         if (playerObject != null)
@@ -182,7 +190,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         isOpen = true;
 
-        if (!inStartMenu)
+        if (!inStartMenu && !GlobalUIController.Coordinated)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
 
@@ -203,6 +211,10 @@ public class SettingsPrefabSpawner : MonoBehaviour
             startMenuManager.SetSettingsInputBlocked(true);
 
         SpawnSettingsPrefab();
+
+        if (GlobalUIController.Coordinated && settingsInstance != null)
+            // Register settings as one screen owner so Back and pause follow the shared screen stack.
+            GlobalUIController.Instance.Open(this, HandleCoordinatedBack, !inStartMenu, true, settingsCanvasObject);
 
         if (settingsInstance != null)
             settingsInstance.SetActive(true);
@@ -258,7 +270,10 @@ public class SettingsPrefabSpawner : MonoBehaviour
         isOpen = false;
         closedFrame = Time.frameCount;
 
-        if (!inStartMenu)
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+
+        if (!inStartMenu && !GlobalUIController.Coordinated)
         {
             GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
 
@@ -279,6 +294,50 @@ public class SettingsPrefabSpawner : MonoBehaviour
             startMenuManager.SetSettingsInputBlocked(false);
 
         EnableSceneObjects();
+    }
+
+    private void HandleCoordinatedBack()
+    {
+        bool keyboardBack = SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.Menu);
+        bool gamepadBack = SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.Menu) ||
+            (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+
+        if (settingsNavigator != null && settingsNavigator.GameConfirmationBlocksInput)
+        {
+            settingsNavigator.CancelGameConfirmation();
+            return;
+        }
+
+        if (settingsNavigator != null && (settingsNavigator.IsListeningForControllerBinding ||
+            settingsNavigator.ControllerBindingHandledThisFrame))
+            return;
+
+        if (settingsNavigator != null)
+        {
+            if (gamepadBack && settingsNavigator.IsListeningForBinding)
+            {
+                settingsNavigator.CancelKeybindListen();
+                return;
+            }
+            if (settingsNavigator.IsAdjustingSlider)
+            {
+                settingsNavigator.StopSliderAdjustMode();
+                return;
+            }
+            if (keyboardBack && settingsNavigator.IsListeningForBinding)
+                return;
+            if (settingsNavigator.ReturnFromControllerBindings())
+                return;
+        }
+
+        if (gamepadBack || (keyboardBack && closeWithEscape))
+            CloseSettings();
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
     }
 
     public void ToggleSettings()

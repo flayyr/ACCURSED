@@ -12,6 +12,7 @@ public class InventoryController : MonoBehaviour
     private bool isOpen;
     public static bool EscPressedThisFrame = false;
     private Coroutine menuAppear;
+    private bool returnToEscMenu;
 
     void Awake()
     {
@@ -31,6 +32,9 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         EscPressedThisFrame = false;
         if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {
@@ -44,6 +48,13 @@ public class InventoryController : MonoBehaviour
 
     public void OpenInventory()
     {
+        if (GlobalUIController.Coordinated && !isOpen)
+        {
+            returnToEscMenu = EscMenuController.Instance != null &&
+                EscMenuController.Instance.getIsOpen() &&
+                (StatusEquipmentSelection.Instance == null || !StatusEquipmentSelection.Instance.IsSelecting);
+            GlobalUIController.Instance.Open(this, HandleBack, true, false, ui);
+        }
         StopCurrentTransition();
         ui.SetActive(true);
         isOpen = true;
@@ -53,6 +64,14 @@ public class InventoryController : MonoBehaviour
 
     public void CloseInventory()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            if (returnToEscMenu && GlobalUIController.Instance.HasFocus(this) &&
+                EscMenuController.Instance != null)
+                EscMenuController.Instance.OpenMenu();
+            GlobalUIController.Instance.Close(this);
+            returnToEscMenu = false;
+        }
         StopCurrentTransition();
         isOpen = false;
 
@@ -76,6 +95,22 @@ public class InventoryController : MonoBehaviour
     public bool getIsOpen()
     {
         return isOpen;
+    }
+
+    private void HandleBack()
+    {
+        if (RightClickOptions.Instance != null && RightClickOptions.Instance.GetIsOpen())
+            RightClickOptions.Instance.Close();
+        else
+            CloseInventory();
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        if (Instance == this)
+            Instance = null;
     }
 
     private void StopCurrentTransition()

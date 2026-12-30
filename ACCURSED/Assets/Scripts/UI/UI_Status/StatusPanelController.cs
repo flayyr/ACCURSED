@@ -19,6 +19,9 @@ public class StatusPanelController : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (StatusEquipmentSelection.Instance != null &&
             StatusEquipmentSelection.Instance.IsSelecting) return;
 
@@ -37,6 +40,9 @@ public class StatusPanelController : MonoBehaviour
 
     public void OpenStatus()
     {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Open(this, HandleBack, true, false, statusPanel);
+
         if (StatusUnequipPopup.Instance != null) 
             StatusUnequipPopup.Instance.Close();
 
@@ -61,13 +67,21 @@ public class StatusPanelController : MonoBehaviour
 
     public void CloseStatus()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            if (GlobalUIController.Instance.HasFocus(this) && openEscMenuWhenStatusCloses &&
+                escMenuRoot != null && EscMenuController.Instance != null)
+                EscMenuController.Instance.OpenMenu();
+            GlobalUIController.Instance.Close(this);
+        }
+
         if (StatusUnequipPopup.Instance != null) 
             StatusUnequipPopup.Instance.Close();
 
         if (statusPanel != null) 
             statusPanel.SetActive(false);
 
-        if (openEscMenuWhenStatusCloses && escMenuRoot != null)
+        if (!GlobalUIController.Coordinated && openEscMenuWhenStatusCloses && escMenuRoot != null)
             StartCoroutine(ShowEscMenuNextFrame());
     }
 
@@ -75,7 +89,23 @@ public class StatusPanelController : MonoBehaviour
     {
         yield return null;
 
-        if (escMenuRoot != null) 
+        if (escMenuRoot != null)
             escMenuRoot.SetActive(true);
+    }
+
+    private void HandleBack()
+    {
+        if (StatusEquipmentSelection.Instance != null && StatusEquipmentSelection.Instance.IsSelecting)
+            return;
+        if (StatusUnequipPopup.Instance != null && StatusUnequipPopup.Instance.IsOpen)
+            StatusUnequipPopup.Instance.Close();
+        else
+            CloseStatus();
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
     }
 }

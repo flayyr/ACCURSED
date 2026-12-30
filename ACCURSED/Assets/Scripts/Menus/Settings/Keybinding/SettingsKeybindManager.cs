@@ -93,18 +93,30 @@ public struct SettingsKeybind
 
 public class SettingsKeybindManager : MonoBehaviour
 {
+    private const string DefaultPlayerPrefsPrefix = "SettingsKeybind_";
+
     [Header("Saving")]
     [Tooltip("Stores the displayed keybind choices between sessions.")]
     [SerializeField] private bool saveWithPlayerPrefs = true;
 
-    [SerializeField] private string playerPrefsPrefix = "SettingsKeybind_";
+    [SerializeField] private string playerPrefsPrefix = DefaultPlayerPrefsPrefix;
 
     private readonly Dictionary<SettingsKeybindAction, SettingsKeybind>
         currentBindings = new Dictionary<SettingsKeybindAction, SettingsKeybind>();
 
     private readonly List<SettingsKeybindRow> registeredRows = new List<SettingsKeybindRow>();
 
+    private static readonly Dictionary<SettingsKeybindAction, SettingsKeybind> runtimeBindings =
+        new Dictionary<SettingsKeybindAction, SettingsKeybind>();
+    private static bool runtimeInitialized;
     private bool initialized;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRuntimeBindings()
+    {
+        runtimeBindings.Clear();
+        runtimeInitialized = false;
+    }
 
     private void Awake()
     {
@@ -153,6 +165,8 @@ public class SettingsKeybindManager : MonoBehaviour
         EnsureInitialized();
 
         currentBindings[action] = newBinding;
+        EnsureRuntimeInitialized();
+        runtimeBindings[action] = newBinding;
         SaveBinding(action, newBinding);
         RefreshAllRows();
     }
@@ -166,6 +180,8 @@ public class SettingsKeybindManager : MonoBehaviour
             SettingsKeybind defaultBinding = GetDefaultBinding(action);
 
             currentBindings[action] = defaultBinding;
+            EnsureRuntimeInitialized();
+            runtimeBindings[action] = defaultBinding;
             SaveBinding(action, defaultBinding, false);
         }
 
@@ -208,6 +224,60 @@ public class SettingsKeybindManager : MonoBehaviour
         bool modifierSatisfied = binding.Modifier == KeyCode.None || GetKeyEquivalent(binding.Modifier);
 
         return modifierSatisfied && GetKeyDownEquivalent(binding.Trigger);
+    }
+
+    public static bool WasRuntimeBindingPressed(SettingsKeybindAction action)
+    {
+        SettingsKeybind binding = GetRuntimeBinding(action);
+        return binding.IsValid &&
+            (binding.Modifier == KeyCode.None || GetKeyEquivalent(binding.Modifier)) &&
+            GetKeyDownEquivalent(binding.Trigger);
+    }
+
+    public static bool IsRuntimeBindingHeld(SettingsKeybindAction action)
+    {
+        SettingsKeybind binding = GetRuntimeBinding(action);
+        return binding.IsValid &&
+            (binding.Modifier == KeyCode.None || GetKeyEquivalent(binding.Modifier)) &&
+            GetKeyEquivalent(binding.Trigger);
+    }
+
+    public static SettingsKeybind GetRuntimeBinding(SettingsKeybindAction action)
+    {
+        EnsureRuntimeInitialized();
+        if (!runtimeBindings.TryGetValue(action, out SettingsKeybind binding))
+            throw new ArgumentOutOfRangeException(nameof(action), action, "Unknown keyboard binding action.");
+        return binding;
+    }
+
+    public static string GetRuntimeBindingDisplayName(SettingsKeybindAction action)
+    {
+        SettingsKeybind binding = GetRuntimeBinding(action);
+        return binding.IsChord
+            ? FormatKeyDisplayName(binding.Modifier) + " + " + FormatKeyDisplayName(binding.Trigger)
+            : FormatKeyDisplayName(binding.Trigger);
+    }
+
+    private static void EnsureRuntimeInitialized()
+    {
+        if (runtimeInitialized)
+            return;
+
+        // Load saved bindings here so gameplay UI can read them even when the settings prefab is closed.
+        foreach (SettingsKeybindAction action in Enum.GetValues(typeof(SettingsKeybindAction)))
+        {
+            SettingsKeybind defaults = GetDefaultBindingCore(action);
+            string key = DefaultPlayerPrefsPrefix + action;
+            int modifier = PlayerPrefs.GetInt(key + "_Modifier", (int)defaults.Modifier);
+            int trigger = PlayerPrefs.HasKey(key + "_Trigger")
+                ? PlayerPrefs.GetInt(key + "_Trigger")
+                : PlayerPrefs.GetInt(key, (int)defaults.Trigger);
+            runtimeBindings[action] = new SettingsKeybind(
+                Enum.IsDefined(typeof(KeyCode), modifier) ? (KeyCode)modifier : defaults.Modifier,
+                Enum.IsDefined(typeof(KeyCode), trigger) ? (KeyCode)trigger : defaults.Trigger);
+        }
+
+        runtimeInitialized = true;
     }
 
     /// <summary>
@@ -254,6 +324,10 @@ public class SettingsKeybindManager : MonoBehaviour
 
             currentBindings[action] = LoadBinding(action, defaultBinding);
         }
+
+        EnsureRuntimeInitialized();
+        foreach (KeyValuePair<SettingsKeybindAction, SettingsKeybind> binding in currentBindings)
+            runtimeBindings[binding.Key] = binding.Value;
 
         initialized = true;
     }
@@ -331,6 +405,11 @@ public class SettingsKeybindManager : MonoBehaviour
     // For action with two keys:
     //     return new SettingsKeybind.(KeyCode.[action key 1], KeyCode.[action key 2]); 
     public SettingsKeybind GetDefaultBinding(SettingsKeybindAction action)
+    {
+        return GetDefaultBindingCore(action);
+    }
+
+    private static SettingsKeybind GetDefaultBindingCore(SettingsKeybindAction action)
     {
         switch (action)
         {
@@ -473,6 +552,11 @@ public class SettingsKeybindManager : MonoBehaviour
     // case KeyCode.[KeyCode of that key]:
     //     return "[display name for that key]";
     public string GetKeyDisplayName(KeyCode key)
+    {
+        return FormatKeyDisplayName(key);
+    }
+
+    private static string FormatKeyDisplayName(KeyCode key)
     {
         switch (key)
         {

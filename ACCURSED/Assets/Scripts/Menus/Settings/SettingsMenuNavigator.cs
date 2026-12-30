@@ -156,6 +156,12 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     private void Update()
     {
+        // Only the focused settings screen may consume input while coordination is active.
+        if (GlobalUIController.Coordinated &&
+            (!(GlobalUIController.Instance.FocusedOwner is SettingsPrefabSpawner) ||
+             !GlobalUIController.Instance.CanConfirm(GlobalUIController.Instance.FocusedOwner)))
+            return;
+
         if (GameConfirmationBlocksInput)
             return;
 
@@ -197,27 +203,22 @@ public class SettingsMenuNavigator : MonoBehaviour
         float currentTime = Time.unscaledTime;
         if (currentTime >= nextNavigationTime)
         {
+            // Shared navigation input resolves the active remapped keyboard/controller bindings.
             if (currentArea == NavigationArea.Tabs)
             {
-                if (Input.GetKeyDown(KeyCode.LeftArrow) ||
-                    (Gamepad.current != null && Gamepad.current.leftStick.left.ReadValue() > 0.5f) ||
-                    (Gamepad.current != null && Gamepad.current.dpad.left.wasPressedThisFrame))
+                if (UINavigationInput.Left())
                 {
                     SelectTab(selectedTabIndex - 1, true);
                     nextNavigationTime = currentTime + navigationCooldown;
                 }
 
-                if (Input.GetKeyDown(KeyCode.RightArrow) ||
-                    (Gamepad.current != null && Gamepad.current.leftStick.right.ReadValue() > 0.5f) ||
-                    (Gamepad.current != null && Gamepad.current.dpad.right.wasPressedThisFrame))
+                if (UINavigationInput.Right())
                 {
                     SelectTab(selectedTabIndex + 1, true);
                     nextNavigationTime = currentTime + navigationCooldown;
                 }
 
-                if (Input.GetKeyDown(KeyCode.DownArrow) ||
-                    (Gamepad.current != null && Gamepad.current.leftStick.down.ReadValue() > 0.5f) ||
-                    (Gamepad.current != null && Gamepad.current.dpad.down.wasPressedThisFrame))
+                if (UINavigationInput.Down())
                 {
                     MoveFromTabsToOptions();
                     nextNavigationTime = currentTime + navigationCooldown;
@@ -235,9 +236,7 @@ public class SettingsMenuNavigator : MonoBehaviour
 
                 if (selectedKeybindRow != null)
                 {
-                    if (Input.GetKeyDown(KeyCode.LeftArrow) ||
-                        (Gamepad.current != null && Gamepad.current.leftStick.left.ReadValue() > 0.5f) ||
-                        (Gamepad.current != null && Gamepad.current.dpad.left.wasPressedThisFrame))
+                    if (UINavigationInput.Left())
                     {
                         if (selectedKeybindRow.MoveGamepadBindingFocus(-1))
                             nextNavigationTime = currentTime + navigationCooldown;
@@ -245,9 +244,7 @@ public class SettingsMenuNavigator : MonoBehaviour
                         return;
                     }
 
-                    if (Input.GetKeyDown(KeyCode.RightArrow) ||
-                        (Gamepad.current != null && Gamepad.current.leftStick.right.ReadValue() > 0.5f) ||
-                        (Gamepad.current != null && Gamepad.current.dpad.right.wasPressedThisFrame))
+                    if (UINavigationInput.Right())
                     {
                         if (selectedKeybindRow.MoveGamepadBindingFocus(1))
                             nextNavigationTime = currentTime + navigationCooldown;
@@ -257,17 +254,13 @@ public class SettingsMenuNavigator : MonoBehaviour
                 }
             }
 
-            if (Input.GetKeyDown(KeyCode.DownArrow) ||
-                (Gamepad.current != null && Gamepad.current.leftStick.down.ReadValue() > 0.5f) ||
-                (Gamepad.current != null && Gamepad.current.dpad.down.wasPressedThisFrame))
+            if (UINavigationInput.Down())
             {
                 SelectOption(selectedOptionIndex + 1);
                 nextNavigationTime = currentTime + navigationCooldown;
             }
 
-            if (Input.GetKeyDown(KeyCode.UpArrow) ||
-                (Gamepad.current != null && Gamepad.current.leftStick.up.ReadValue() > 0.5f) ||
-                (Gamepad.current != null && Gamepad.current.dpad.up.wasPressedThisFrame))
+            if (UINavigationInput.Up())
             {
                 if (selectedOptionIndex <= 0)
                 {
@@ -285,8 +278,11 @@ public class SettingsMenuNavigator : MonoBehaviour
 
     private void HandleConfirmInput()
     {
-        if (!Input.GetKeyDown(KeyCode.Return) && !Input.GetKeyDown(KeyCode.Space) &&
-            (Gamepad.current == null || !Gamepad.current.buttonSouth.wasPressedThisFrame))
+        bool confirmed = GlobalUIController.Coordinated
+            ? GlobalUIController.ConfirmPressed()
+            : Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) ||
+              (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
+        if (!confirmed)
             return;
 
         if (currentArea == NavigationArea.Tabs)
@@ -307,19 +303,26 @@ public class SettingsMenuNavigator : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) ||
+        if (GlobalUIController.Coordinated ? GlobalUIController.ConfirmPressed() :
+            Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) ||
             (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame))
         {
             StopSliderAdjustMode();
             return;
         }
 
-        if (Input.GetKey(KeyCode.LeftArrow) ||
+        if ((GlobalUIController.Coordinated &&
+             (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveLeft) ||
+              SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveLeft))) ||
+            Input.GetKey(KeyCode.LeftArrow) ||
             (Gamepad.current != null && Gamepad.current.leftStick.left.ReadValue() > 0.5f) ||
             (Gamepad.current != null && Gamepad.current.dpad.left.isPressed))
             activeSlider.AdjustSlider(-sliderKeyboardSpeed * Time.unscaledDeltaTime);
 
-        if (Input.GetKey(KeyCode.RightArrow) ||
+        if ((GlobalUIController.Coordinated &&
+             (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveRight) ||
+              SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveRight))) ||
+            Input.GetKey(KeyCode.RightArrow) ||
             (Gamepad.current != null && Gamepad.current.leftStick.right.ReadValue() > 0.5f) ||
             (Gamepad.current != null && Gamepad.current.dpad.right.isPressed))
             activeSlider.AdjustSlider(sliderKeyboardSpeed * Time.unscaledDeltaTime);

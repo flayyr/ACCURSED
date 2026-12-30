@@ -55,6 +55,7 @@ public class UINavigator : MonoBehaviour
     private Color defaultHighlightColor;
     private Vector3 lastMousePosition;
     private readonly List<RaycastResult> raycastResults = new List<RaycastResult>();
+    private UIPointerSubscriptions pointerSubscriptions;
 
     private void Awake()
     {
@@ -72,6 +73,15 @@ public class UINavigator : MonoBehaviour
     private void OnEnable()
     {
         UINavigationInput.Acquire(this);
+        if (GlobalUIController.Coordinated)
+        {
+            if (pointerSubscriptions == null)
+                pointerSubscriptions = new UIPointerSubscriptions(OnPointerEntered);
+            foreach (SlotEntry entry in slots)
+                if (entry != null) pointerSubscriptions.Watch(entry.button);
+            foreach (NavigationEntry entry in popupButtons)
+                if (entry != null) pointerSubscriptions.Watch(entry.button);
+        }
         eventSystem = EventSystem.current;
         enabledFrame = Time.frameCount;
         selectedSlot = firstSlot;
@@ -94,6 +104,8 @@ public class UINavigator : MonoBehaviour
 
     private void OnDisable()
     {
+        if (pointerSubscriptions != null)
+            pointerSubscriptions.Clear();
         UINavigationInput.Release(this);
         eventSystem = null;
         if (slotHighlight != null)
@@ -123,8 +135,9 @@ public class UINavigator : MonoBehaviour
             RefreshHighlights();
         }
 
-        if (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
-            Input.GetMouseButtonDown(1))
+        if (!GlobalUIController.Coordinated &&
+            (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
+             Input.GetMouseButtonDown(1)))
         {
             lastMousePosition = Input.mousePosition;
             SelectUnderPointer(popupOpen);
@@ -163,6 +176,15 @@ public class UINavigator : MonoBehaviour
             slot.ActivateFromKeyboard();
         else
             current.onClick.Invoke();
+    }
+
+    private void OnPointerEntered(Button button)
+    {
+        if (!UINavigationInput.HasFocus(this) || button == null || !button.IsInteractable())
+            return;
+        bool popupOpen = popupRoot != null && popupRoot.activeInHierarchy;
+        if ((popupOpen ? FindEntry(popupButtons, button) : FindEntry(slots, button)) != null)
+            Select(button, popupOpen);
     }
 
     private void SelectUnderPointer(bool popupOpen)

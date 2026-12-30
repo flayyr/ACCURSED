@@ -7,6 +7,9 @@ public class PromptUI : MonoBehaviour
 
     public void SetText(string text)
     {
-        promptTextUI.text = "[F] " + text;
+        string key = GlobalUIController.Coordinated
+            ? SettingsKeybindManager.GetRuntimeBindingDisplayName(SettingsKeybindAction.Interact)
+            : "F";
+        promptTextUI.text = "[" + key + "] " + text;
     }
 }

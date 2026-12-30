@@ -59,7 +59,7 @@ public class RoomTransitionInteractable : MonoBehaviour
             ShowPrompt();
         }
 
-        if (promptOpen && Input.GetKeyDown(interactKey))
+        if (!GlobalUIController.Coordinated && promptOpen && Input.GetKeyDown(interactKey))
             StartCoroutine(EnterRoomRoutine(currentPlayer));
     }
 
@@ -187,7 +187,23 @@ public class RoomTransitionInteractable : MonoBehaviour
         promptOpen = true;
 
         // Room transitions only need the popup itself, so no InteractableItemSO is passed.
-        ToolTipManager.Instance.Prompt(promptText);
+        if (GlobalUIController.Coordinated)
+        {
+            string displayText = promptText;
+            int closingBracket = displayText.StartsWith("[") ? displayText.IndexOf(']') : -1;
+            if (closingBracket >= 0)
+                displayText = displayText.Substring(closingBracket + 1).TrimStart();
+            ToolTipManager.Instance.Prompt(displayText, EnterFromPrompt);
+        }
+        else
+            ToolTipManager.Instance.Prompt(promptText);
+    }
+
+    private void EnterFromPrompt()
+    {
+        if (promptOpen && currentPlayer != null && !isTransitioning &&
+            GlobalUIController.Coordinated && !GlobalUIController.Instance.HasScreens)
+            StartCoroutine(EnterRoomRoutine(currentPlayer));
     }
 
     private void HidePrompt()

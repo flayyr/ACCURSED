@@ -71,6 +71,7 @@ public class Textbox : MonoBehaviour
 
     //the coroutine that is currently running
     private Coroutine runningCo;
+    private UIDialogueChoices coordinatedChoices;
 
     private void Awake()
     {
@@ -80,6 +81,13 @@ public class Textbox : MonoBehaviour
 
     private void OnEnable()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            // Keep the textbox on the shared focus stack and register its existing choice buttons for navigation.
+            GlobalUIController.Instance.Open(this, null, true, false, gameObject);
+            UINavigationInput.Acquire(this);
+            coordinatedChoices = new UIDialogueChoices(this, buttons);
+        }
         stuff();
         //canv.scaleFactor = 0;
     }
@@ -118,7 +126,7 @@ public class Textbox : MonoBehaviour
 
     private void unfreezePlayer()
     {
-        if (PersistentPlayer.playerDataInstance != null)
+        if (!GlobalUIController.Coordinated && PersistentPlayer.playerDataInstance != null)
         {
             PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         }
@@ -126,6 +134,15 @@ public class Textbox : MonoBehaviour
 
     private void OnDisable()
     {
+        if (coordinatedChoices != null)
+        {
+            // Clean up owner-specific input state when this dialogue closes.
+            coordinatedChoices.Dispose();
+            coordinatedChoices = null;
+            UINavigationInput.Release(this);
+        }
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
         npcText.Clear();
         unfreezePlayer();
         index = 0;
@@ -307,8 +324,16 @@ public class Textbox : MonoBehaviour
 
     void Update()
     {
+        if (GlobalUIController.Coordinated && !textBoxAndText.activeInHierarchy)
+        {
+            if (GlobalUIController.Instance.CanConfirm(this))
+                coordinatedChoices?.Update();
+            return;
+        }
 
-        if (Input.GetKeyDown(inputKey))
+        if (GlobalUIController.Coordinated
+            ? GlobalUIController.Instance.CanConfirm(this) && GlobalUIController.ConfirmPressed()
+            : Input.GetKeyDown(inputKey))
         {
             if (textBoxAndText.activeInHierarchy)
             {

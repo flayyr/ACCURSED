@@ -33,6 +33,9 @@ public class TutorialController : MonoBehaviour
         //CheckIfClosed();
         DebugCommand(); //debug
 
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             HideTutorial();
@@ -54,7 +57,10 @@ public class TutorialController : MonoBehaviour
         
 
         isOpen = true;
-        GamePauseController.Instance.PauseGame();
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Open(this, HideTutorial, true, true, ui);
+        else
+            GamePauseController.Instance.PauseGame();
     }
 
     public void HideTutorial()
@@ -64,12 +70,23 @@ public class TutorialController : MonoBehaviour
         ui.SetActive(false);
 
         isOpen = false;
-        GamePauseController.Instance.ResumeGame();
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        else
+            GamePauseController.Instance.ResumeGame();
     }
     
     public bool getIsOpen()
     {
         return isOpen;
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        if (Instance == this)
+            Instance = null;
     }
 
     void DebugCommand() // press T for debug tutorial

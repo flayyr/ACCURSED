@@ -14,6 +14,7 @@ public class EscMenuNavigation : MonoBehaviour
     private float nextNavigationTime;
     private int enabledFrame;
     private Vector3 lastMousePosition;
+    private UIPointerSubscriptions pointerSubscriptions;
 
     private void OnEnable()
     {
@@ -26,6 +27,13 @@ public class EscMenuNavigation : MonoBehaviour
         }
 
         UINavigationInput.Acquire(this);
+        if (GlobalUIController.Coordinated)
+        {
+            if (pointerSubscriptions == null)
+                pointerSubscriptions = new UIPointerSubscriptions(OnPointerEntered);
+            foreach (Button button in buttons)
+                pointerSubscriptions.Watch(button);
+        }
         enabledFrame = Time.frameCount;
         nextNavigationTime = 0f;
         lastMousePosition = Input.mousePosition;
@@ -52,6 +60,8 @@ public class EscMenuNavigation : MonoBehaviour
 
     private void OnDisable()
     {
+        if (pointerSubscriptions != null)
+            pointerSubscriptions.Clear();
         SetHighlight(selected, false);
         EventSystem eventSystem = EventSystem.current;
         if (eventSystem != null && eventSystem.currentSelectedGameObject != null &&
@@ -67,8 +77,9 @@ public class EscMenuNavigation : MonoBehaviour
         if (!UINavigationInput.HasFocus(this) || Time.frameCount == enabledFrame)
             return;
 
-        if (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
-            Input.GetMouseButtonDown(1))
+        if (!GlobalUIController.Coordinated &&
+            (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
+             Input.GetMouseButtonDown(1)))
         {
             lastMousePosition = Input.mousePosition;
             SelectUnderPointer();
@@ -84,6 +95,12 @@ public class EscMenuNavigation : MonoBehaviour
 
         if (UINavigationInput.Submit() && IsAvailable(selected))
             selected.onClick.Invoke();
+    }
+
+    private void OnPointerEntered(Button button)
+    {
+        if (UINavigationInput.HasFocus(this) && buttons.Contains(button) && IsAvailable(button))
+            Select(button);
     }
 
     private bool SelectNeighbor(int direction)
@@ -154,33 +171,48 @@ internal static class UINavigationInput
     public static bool Up()
     {
         Gamepad gamepad = Gamepad.current;
-        return Input.GetKeyDown(KeyCode.UpArrow) ||
+        return (GlobalUIController.Coordinated &&
+            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveForwards) ||
+             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveForwards))) ||
+            Input.GetKeyDown(KeyCode.UpArrow) ||
             (gamepad != null && (gamepad.leftStick.up.ReadValue() > 0.5f || gamepad.dpad.up.wasPressedThisFrame));
     }
 
     public static bool Down()
     {
         Gamepad gamepad = Gamepad.current;
-        return Input.GetKeyDown(KeyCode.DownArrow) ||
+        return (GlobalUIController.Coordinated &&
+            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveBackwards) ||
+             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveBackwards))) ||
+            Input.GetKeyDown(KeyCode.DownArrow) ||
             (gamepad != null && (gamepad.leftStick.down.ReadValue() > 0.5f || gamepad.dpad.down.wasPressedThisFrame));
     }
 
     public static bool Left()
     {
         Gamepad gamepad = Gamepad.current;
-        return Input.GetKeyDown(KeyCode.LeftArrow) ||
+        return (GlobalUIController.Coordinated &&
+            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveLeft) ||
+             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveLeft))) ||
+            Input.GetKeyDown(KeyCode.LeftArrow) ||
             (gamepad != null && (gamepad.leftStick.left.ReadValue() > 0.5f || gamepad.dpad.left.wasPressedThisFrame));
     }
 
     public static bool Right()
     {
         Gamepad gamepad = Gamepad.current;
-        return Input.GetKeyDown(KeyCode.RightArrow) ||
+        return (GlobalUIController.Coordinated &&
+            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveRight) ||
+             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveRight))) ||
+            Input.GetKeyDown(KeyCode.RightArrow) ||
             (gamepad != null && (gamepad.leftStick.right.ReadValue() > 0.5f || gamepad.dpad.right.wasPressedThisFrame));
     }
 
     public static bool Submit()
     {
+        if (GlobalUIController.Coordinated)
+            return GlobalUIController.ConfirmPressed();
+
         Gamepad gamepad = Gamepad.current;
         return Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
             Input.GetKeyDown(KeyCode.Space) || (gamepad != null && gamepad.buttonSouth.wasPressedThisFrame);
@@ -207,7 +239,8 @@ internal static class UINavigationInput
 
     public static bool HasFocus(MonoBehaviour owner)
     {
-        return owners.Count > 0 && owners[owners.Count - 1] == owner;
+        return owners.Count > 0 && owners[owners.Count - 1] == owner &&
+            (!GlobalUIController.Coordinated || GlobalUIController.Instance.ContainsFocus(owner.transform));
     }
 
     public static void EnsureEventSystem()

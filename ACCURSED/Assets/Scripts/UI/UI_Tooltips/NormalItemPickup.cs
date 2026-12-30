@@ -11,6 +11,7 @@ public class NormalItemPickup : ItemPickup
     public Queue<NormalItemPickupUI> itemPickupQueue = new Queue<NormalItemPickupUI>();
 
     private bool addedNewObjectThisUpdate = false;
+    private int addedFrame = -1;
 
     private PlayerControllerNew playerController;
     private bool subscribedToPlayer;
@@ -59,7 +60,7 @@ public class NormalItemPickup : ItemPickup
             return;
 
         // This was the same button press that CREATED the pickup popup. Don't immediately remove it.
-        if (addedNewObjectThisUpdate)
+        if (GlobalUIController.Coordinated ? Time.frameCount == addedFrame : addedNewObjectThisUpdate)
             return;
 
         ConfirmItem();
@@ -114,6 +115,7 @@ public class NormalItemPickup : ItemPickup
 
 
         addedNewObjectThisUpdate = true;
+        addedFrame = Time.frameCount;
 
 
         // Creates the normal "OK" interaction prompt.
@@ -122,6 +124,7 @@ public class NormalItemPickup : ItemPickup
         if (tooltip != null)
         {
             tooltip.Prompt("OK");
+            tooltip.BeginPickupConfirmation();
         }
     }
 
@@ -133,11 +136,19 @@ public class NormalItemPickup : ItemPickup
         NormalItemPickupUI ui = itemPickupQueue.Dequeue();
 
         if (ui == null)
+        {
+            ToolTipManager owner = GetComponent<ToolTipManager>();
+            if (owner != null)
+                owner.EndPickupConfirmationIfEmpty();
             return;
+        }
 
         ui.inQueue = false;
 
         ui.Confirmed();
+        ToolTipManager tooltip = GetComponent<ToolTipManager>();
+        if (tooltip != null)
+            tooltip.EndPickupConfirmationIfEmpty();
     }
 
     public int GetQueuePosition(NormalItemPickupUI target)

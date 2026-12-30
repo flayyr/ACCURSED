@@ -140,6 +140,9 @@ public class StatusEquipmentSelection : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (!selecting || Time.frameCount <= selectionStartedFrame)
             return;
 
