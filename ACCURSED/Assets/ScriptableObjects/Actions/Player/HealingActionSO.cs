@@ -9,12 +9,6 @@ public class HealingActionSO : ActionSO
     public override void PlayerActionTrigger(ref PlayerReference playerRef) {
         base.PlayerActionTrigger(ref playerRef);
 
-        if (playerRef.playerStats != null) { 
-            if (playerRef.playerStats.UseHealCharge()) {
-                playerRef.hurtBox.InvincibleForSeconds(healingInvincibleDuration);
-            }
-        }
-
         if (playerRef.playerData != null) {
             if (playerRef.playerData.UseHealCharge()) {
                 playerRef.hurtBox.InvincibleForSeconds(healingInvincibleDuration);

@@ -38,7 +38,6 @@ public class StatueStateController : MonoBehaviourID
 
     [Header("References")]
     [SerializeField] private Transform player;
-    [SerializeField] private string playerTag = "Player";
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private StatueSeeingField seeingField;
 
@@ -316,8 +315,10 @@ public class StatueStateController : MonoBehaviourID
     }
 
 #if UNITY_EDITOR
-    private void OnValidate()
+    protected override void OnValidate()
     {
+        base.OnValidate();
+
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
 

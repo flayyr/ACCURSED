@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[Obsolete]
 public class PlayerStatistics : CharacterStatistics
 {
     public event Action OnHealChargeUpdate;

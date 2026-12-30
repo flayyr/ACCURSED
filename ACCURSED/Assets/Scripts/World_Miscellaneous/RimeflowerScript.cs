@@ -13,13 +13,11 @@ public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
 
     public State state = State.bloom;
     private bool picked;
-    private PlayerStatistics pStats;
 
     private void Start()
     {
         SwitchState(state);
         OnPromptTriggered += PickFlower;
-        pStats = PersistentPlayer.Instance.gameObject.GetComponent<PlayerStatistics>();
         ResetObjectsManager.Instance.AddResetable(this);
         CullManager.instance.AddObject(this, transform.position);
     }
@@ -64,7 +62,6 @@ public class RimeflowerScript : InteractableObjectManager, IResetable, ICullable
         }
 
         SwitchState(State.picked);
-        pStats.UpdateVitality(griefGain);
     }
 
     private void SwitchState(State s)

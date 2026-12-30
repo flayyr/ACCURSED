@@ -21,7 +21,6 @@ public class HitBox : MonoBehaviour
     [HideInInspector] public GameObject originObject;
 
     CircleCollider2D c_cc;
-    CharacterManager cManager;
 
     ActionManager cActionManager;
     CharacterData cData;
@@ -34,7 +33,6 @@ public class HitBox : MonoBehaviour
     private void Start()
     {
         c_cc = GetComponent<CircleCollider2D>();
-        cManager = GetComponentInParent<CharacterManager>();
         cActionManager = GetComponentInParent<ActionManager>();
         if(cData==null)
             cData = GetComponentInParent<CharacterData>();
@@ -113,8 +111,6 @@ public class HitBox : MonoBehaviour
 
     public void Parried()
     {
-        if(cManager != null)
-            cManager.Stun(parryStunDuration, 0f);
         if(cActionManager != null)
             cActionManager.Stun(parryStunDuration, 0f);
 

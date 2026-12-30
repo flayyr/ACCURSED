@@ -10,6 +10,7 @@ using UnityEngine.InputSystem.LowLevel;
 //    Normal, Disabled
 //}
 
+[Obsolete]
 public class DEPRECATED_PlayerController : MonoBehaviour
 {
     //#region References
