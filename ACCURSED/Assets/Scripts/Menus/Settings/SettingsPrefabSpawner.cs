@@ -39,7 +39,6 @@ public class SettingsPrefabSpawner : MonoBehaviour
     [Header("Start Menu Input")]
     [SerializeField] private bool inStartMenu;
     [SerializeField] private StartMenuManager startMenuManager;
-    [SerializeField] private string playerTag = "Player";
 
     private GameObject settingsInstance;
     private GameObject settingsCanvasObject;
@@ -63,11 +62,11 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
     private void Update()
     {
-        GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
+        GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
         if (playerObject != null)
         {
-            CharacterMovement scriptToDisable = playerObject.GetComponent<CharacterMovement>();
+            //CharacterMovement scriptToDisable = playerObject.GetComponent<CharacterMovement>();
 
             //Debug.Log("Time.timeScale = " + Time.timeScale);
             //Debug.Log("ScriptToDisable = " + scriptToDisable.enabled);
@@ -184,15 +183,15 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         if (!inStartMenu)
         {
-            GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
+            GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
             if (playerObject != null)
             {
-                CharacterMovement characterMovement = playerObject.GetComponent<CharacterMovement>();
+                //CharacterMovement characterMovement = playerObject.GetComponent<CharacterMovement>();
                 PlayerInput playerInput = playerObject.GetComponent<PlayerInput>();
 
-                if (characterMovement != null)
-                    characterMovement.enabled = false;
+                //if (characterMovement != null)
+                //    characterMovement.enabled = false;
 
                 if (playerInput != null)
                     playerInput.enabled = false;
@@ -260,15 +259,15 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         if (!inStartMenu)
         {
-            GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
+            GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
             if (playerObject != null)
             {
-                CharacterMovement characterMovement = playerObject.GetComponent<CharacterMovement>();
+                //CharacterMovement characterMovement = playerObject.GetComponent<CharacterMovement>();
                 PlayerInput playerInput = playerObject.GetComponent<PlayerInput>();
 
-                if (characterMovement != null)
-                    characterMovement.enabled = true;
+                //if (characterMovement != null)
+                //    characterMovement.enabled = true;
 
                 if (playerInput != null)
                     playerInput.enabled = true;

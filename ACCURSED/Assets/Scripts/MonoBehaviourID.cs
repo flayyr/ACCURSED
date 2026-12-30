@@ -21,12 +21,13 @@ public class MonoBehaviourID : MonoBehaviour {
         return Resources.FindObjectsOfTypeAll<MonoBehaviourID>().Count(x => x.ID == ID) == 1;
     }
 
-    protected void OnValidate() {
+    protected virtual void OnValidate() {
         //If scene is not valid, the gameobject is most likely not instantiated (ex. prefabs)
-        //if (!gameObject.scene.IsValid()) {
-        //    _id.Value = string.Empty;
-        //    return;
-        //}
+        if (!gameObject.scene.IsValid())
+        {
+            _id.Value = string.Empty;
+            return;
+        }
 
         if (string.IsNullOrEmpty(ID) || !IsUnique(ID)) {
             ResetId();

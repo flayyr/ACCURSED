@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[Obsolete]
 public class PlayerMovement : MonoBehaviour
 {
     //DEPRECATED SCRIPT

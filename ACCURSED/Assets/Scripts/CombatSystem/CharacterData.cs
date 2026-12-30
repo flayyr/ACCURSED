@@ -8,11 +8,8 @@ public struct CharacterReference
     public SpriteRenderer spriteRenderer;
     public HurtBox hurtBox;
     public HitBox hitBox;
-    public CharacterStatistics cStats;
-    public CharacterManager cManager;
     public VFXSpawner vfxSpawner;
     public CharacterData cData;
-    public CharacterMovement cMovement;
     public CharacterMovementNew cMovementNew;
     public CharacterDeath cDeath;
     public ActionManager cActionManager;

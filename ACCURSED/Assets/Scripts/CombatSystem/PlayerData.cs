@@ -1,6 +1,19 @@
 using System;
 using System.Security.Claims;
+using MoreMountains.Feedbacks;
 using UnityEngine;
+
+[Serializable]
+public struct PlayerReference
+{
+    public HurtBox hurtBox;
+    public HitBox hitBox;
+    public MMF_Player hitFeedback;
+
+    public PlayerData playerData;
+    public PlayerActionManager playerActionManager;
+    public PlayerActionKit playerActionKit;
+}
 
 public class PlayerData : CharacterData
 {
