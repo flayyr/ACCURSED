@@ -18,6 +18,7 @@ public class GlobalUIController : MonoBehaviour
     private bool ownsPause;
     private float previousTimeScale;
     private int backFrame = -1;
+    private int uiSortingLayerID = -1;
 
     private sealed class Screen
     {
@@ -61,6 +62,16 @@ public class GlobalUIController : MonoBehaviour
 
         Instance = this;
 
+        uiSortingLayerID = SortingLayer.NameToID("UI");
+        if (uiSortingLayerID < 0)
+        {
+            Debug.LogError("GlobalUIController: The 'UI' sorting layer is not defined.");
+            return;
+        }
+
+        foreach (Canvas canvas in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            ApplyTopSortingLayer(canvas);
+
     }
 
     void Update()
@@ -101,7 +112,8 @@ public class GlobalUIController : MonoBehaviour
     public static bool BackPressed()
     {
         Gamepad gamepad = Gamepad.current;
-        bool defaultCancel = gamepad != null && gamepad.buttonEast.wasPressedThisFrame &&
+        bool defaultCancel = Coordinated && Instance.HasScreens &&
+            gamepad != null && gamepad.buttonEast.wasPressedThisFrame &&
             SettingsControllerBindingManager.GetRuntimeControl(SettingsKeybindAction.Interact) != gamepad.buttonEast;
         SettingsKeybind binding = SettingsKeybindManager.GetRuntimeBinding(SettingsKeybindAction.Menu);
         bool pointerBinding = binding.Trigger >= KeyCode.Mouse0 && binding.Trigger <= KeyCode.Mouse6;
@@ -143,6 +155,13 @@ public class GlobalUIController : MonoBehaviour
             throw new ArgumentNullException(nameof(owner));
 
         Close(owner);
+        if (root != null)
+        {
+            ApplyTopSortingLayer(root.GetComponentInParent<Canvas>());
+            foreach (Canvas canvas in root.GetComponentsInChildren<Canvas>(true))
+                ApplyTopSortingLayer(canvas);
+        }
+
         Screen screen = new Screen
         {
             owner = owner,
@@ -164,6 +183,12 @@ public class GlobalUIController : MonoBehaviour
         screens.Add(screen);
         RefreshFocus();
         RefreshOwnership();
+    }
+
+    private void ApplyTopSortingLayer(Canvas canvas)
+    {
+        if (canvas != null && canvas.renderMode != RenderMode.WorldSpace && uiSortingLayerID >= 0)
+            canvas.sortingLayerID = uiSortingLayerID;
     }
 
     public void Close(UnityEngine.Object owner)

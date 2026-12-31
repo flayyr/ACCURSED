@@ -209,9 +209,7 @@ public class UIInventoryNavigator : MonoBehaviour
             else
                 current.onClick.Invoke();
         }
-        else if (slot != null && slot.isActiveAndEnabled && eventSystem != null)
-            slot.OnPointerClick(new PointerEventData(eventSystem) { button = PointerEventData.InputButton.Right });
-        else if (slot == null)
+        else
             current.onClick.Invoke();
     }
 

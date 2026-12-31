@@ -172,40 +172,40 @@ internal static class UINavigationInput
     {
         Gamepad gamepad = Gamepad.current;
         return (GlobalUIController.Coordinated &&
-            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveForwards) ||
-             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveForwards))) ||
-            Input.GetKeyDown(KeyCode.UpArrow) ||
-            (gamepad != null && (gamepad.leftStick.up.ReadValue() > 0.5f || gamepad.dpad.up.wasPressedThisFrame));
+            (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveForwards) ||
+             SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveForwards))) ||
+            Input.GetKey(KeyCode.UpArrow) ||
+            (gamepad != null && (gamepad.leftStick.up.ReadValue() > 0.5f || gamepad.dpad.up.isPressed));
     }
 
     public static bool Down()
     {
         Gamepad gamepad = Gamepad.current;
         return (GlobalUIController.Coordinated &&
-            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveBackwards) ||
-             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveBackwards))) ||
-            Input.GetKeyDown(KeyCode.DownArrow) ||
-            (gamepad != null && (gamepad.leftStick.down.ReadValue() > 0.5f || gamepad.dpad.down.wasPressedThisFrame));
+            (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveBackwards) ||
+             SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveBackwards))) ||
+            Input.GetKey(KeyCode.DownArrow) ||
+            (gamepad != null && (gamepad.leftStick.down.ReadValue() > 0.5f || gamepad.dpad.down.isPressed));
     }
 
     public static bool Left()
     {
         Gamepad gamepad = Gamepad.current;
         return (GlobalUIController.Coordinated &&
-            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveLeft) ||
-             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveLeft))) ||
-            Input.GetKeyDown(KeyCode.LeftArrow) ||
-            (gamepad != null && (gamepad.leftStick.left.ReadValue() > 0.5f || gamepad.dpad.left.wasPressedThisFrame));
+            (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveLeft) ||
+             SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveLeft))) ||
+            Input.GetKey(KeyCode.LeftArrow) ||
+            (gamepad != null && (gamepad.leftStick.left.ReadValue() > 0.5f || gamepad.dpad.left.isPressed));
     }
 
     public static bool Right()
     {
         Gamepad gamepad = Gamepad.current;
         return (GlobalUIController.Coordinated &&
-            (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveRight) ||
-             SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveRight))) ||
-            Input.GetKeyDown(KeyCode.RightArrow) ||
-            (gamepad != null && (gamepad.leftStick.right.ReadValue() > 0.5f || gamepad.dpad.right.wasPressedThisFrame));
+            (SettingsKeybindManager.IsRuntimeBindingHeld(SettingsKeybindAction.MoveRight) ||
+             SettingsControllerBindingManager.IsHeld(SettingsKeybindAction.MoveRight))) ||
+            Input.GetKey(KeyCode.RightArrow) ||
+            (gamepad != null && (gamepad.leftStick.right.ReadValue() > 0.5f || gamepad.dpad.right.isPressed));
     }
 
     public static bool Submit()

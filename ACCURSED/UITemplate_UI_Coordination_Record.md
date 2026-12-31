@@ -164,3 +164,22 @@ non-obvious ownership and interaction behavior.
   settings rebinding/sliders/confirmation, dialogue choices and advancement,
   pickup queues, room transitions, mouse and controller navigation, and
   swapping/undoing in a disposable scene.
+
+## Menu input follow-up
+
+- Directional keyboard and controller input repeats while held, using the
+  existing unscaled navigation cooldowns.
+- East remains a Back button for open screens but no longer opens the escape
+  menu by default during gameplay. An explicitly remapped Menu button still
+  opens it.
+- The settings spawner now participates in coordinated focus and pause
+  ownership, returning to the underlying menu on close. Its nested Back
+  handling still covers confirmation, rebinding and slider adjustment.
+
+## Follow-up UI behavior
+
+- Screen-space canvases use the project's top `UI` sorting layer, including
+  canvases opened after scene setup.
+- Combat HUD fades are suppressed while a coordinated screen is open.
+- Settings screens register with the UI coordinator, and inventory submit
+  selects an item just like its regular click action.
