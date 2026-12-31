@@ -10,17 +10,37 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d0af707d8eb21b4db8b0bb335318f77, type: 3}
-  m_Name: EnemyAttack1
+  m_Name: DodgeAttack
   m_EditorClassIdentifier: Assembly-CSharp::ActionSO
-  actionName: Attack 1
-  windAnimationState: Attack1Wind
-  isIntensive: 0
+  actionName: 
+  windAnimationState: DashAttack
+  intensityType: 0
+  intensityMaxUses: 0
   useWind: 0
-  windDuration: 1.5
+  windDuration: 0
   allowDirectionUpdate: 0
+  useMouseDirection: 1
   HorizontalDisplacement:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 13.198257
+      outSlope: 13.198257
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.14521262
+      value: 1.9165535
+      inSlope: 13.198257
+      outSlope: 13.198257
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
@@ -28,21 +48,28 @@ MonoBehaviour:
     attackDamage: 1
     knockbackPower: 0
     knockbackDirectionType: 0
-    stunDuration: 1.2
+    stunDuration: 0
     staggerAmount: 10
     vitalityBuildUp: 1
     continuousAttack: 0
-    parryLeniency: 0.6
+    parryLeniency: 0.5
     useAutoAim: 1
     stepAmount: 0
     attackLength: 3
     attackWidth: 1
     buffDataList: []
+  selfAppliedBuffs: []
   chainedActions: []
   windFeedback: {fileID: 0}
   attackFeedback: {fileID: 0}
   attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
-  SFX: []
+  SFX:
+  - Guid:
+      Data1: 737784531
+      Data2: 1275152210
+      Data3: -673718862
+      Data4: -1418634104
+    Path: event:/Footsteps/SFX/Demo_attack
   attackConnectSFX:
     Guid:
       Data1: 667952738

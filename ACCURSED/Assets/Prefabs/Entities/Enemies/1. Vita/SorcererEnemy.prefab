@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1
@@ -399,6 +400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1
@@ -605,6 +607,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1
@@ -759,6 +762,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 30468286803923876, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
+      propertyPath: afterStunGetUpDuration
+      value: 0.33
+      objectReference: {fileID: 0}
     - target: {fileID: 570480073606449248, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: m_Name
       value: SorcererEnemy
@@ -1081,7 +1088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8092288681416459019, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: _id.Value
-      value: 603610d3-5abd-4901-a796-67a707454627
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8261027392750130425, guid: ae4d3986d5ae9d146a4ed27d66f9f29e, type: 3}
       propertyPath: m_SpriteLibraryAsset

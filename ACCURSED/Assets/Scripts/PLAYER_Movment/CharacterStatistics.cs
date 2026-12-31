@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[Obsolete]
 public class CharacterStatistics : MonoBehaviour
 {
     public event Action OnHealthUpdate;

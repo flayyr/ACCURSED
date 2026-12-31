@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0af707d8eb21b4db8b0bb335318f77, type: 3}
+  m_Name: BackStepAttack
+  m_EditorClassIdentifier: Assembly-CSharp::ActionSO
+  actionName: 
+  windAnimationState: BackStepAttack
+  intensityType: 0
+  intensityMaxUses: 0
+  useWind: 0
+  windDuration: 0
+  allowDirectionUpdate: 0
+  useMouseDirection: 1
+  HorizontalDisplacement:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 14.4421215
+      outSlope: 14.4421215
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.14380881
+      value: 2.0769043
+      inSlope: 14.4421215
+      outSlope: 14.4421215
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  attackData:
+    attackDamage: 1
+    knockbackPower: 0
+    knockbackDirectionType: 0
+    stunDuration: 0
+    staggerAmount: 10
+    vitalityBuildUp: 1
+    continuousAttack: 0
+    parryLeniency: 0.5
+    useAutoAim: 1
+    stepAmount: 0
+    attackLength: 3
+    attackWidth: 1
+    buffDataList: []
+  selfAppliedBuffs: []
+  chainedActions: []
+  windFeedback: {fileID: 0}
+  attackFeedback: {fileID: 0}
+  attackHitFeedback: {fileID: 348020824145329058, guid: f0cc677f1cc326b408b4874945f9666c, type: 3}
+  SFX:
+  - Guid:
+      Data1: 737784531
+      Data2: 1275152210
+      Data3: -673718862
+      Data4: -1418634104
+    Path: event:/Footsteps/SFX/Demo_attack
+  attackConnectSFX:
+    Guid:
+      Data1: 667952738
+      Data2: 1217566296
+      Data3: 1830521525
+      Data4: 715016667
+    Path: event:/Footsteps/SFX/Demo_HIT

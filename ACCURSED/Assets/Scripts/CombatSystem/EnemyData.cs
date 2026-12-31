@@ -11,9 +11,18 @@ public class EnemyData : CharacterData
     [SerializeField] private float staggerRecoveryDelay = 1;
     [SerializeField] private float staggerDecay = 2;
     [SerializeField] public float staggerDuration = 0.5f;
+    [Header("Revenge")]
+    [SerializeField] private float revengeMaxValue = 1500;
+    [SerializeField] private float revengeCutOff = 500;
+    [SerializeField] private float revengeCooldownDuration = 5;
+
     public float currStagger { get; private set; }
     private float maxStagger;
     private float staggerRecoveryTimer = 0f;
+
+    public bool canRevenge { get; set; } = false;
+    private float currRevenge = 0f;
+    private float revengeCoolDownTimer = 0f;
 
     EnemyControllerNew eController;
 
@@ -26,6 +35,7 @@ public class EnemyData : CharacterData
     {
         base.Update();
         UpdateStagger();
+        UpdateRevenge();
     }
 
     public override void Reset() {
@@ -57,6 +67,33 @@ public class EnemyData : CharacterData
             return true;
         }
         return false;
+    }
+
+    private void UpdateRevenge()
+    {
+        if (revengeCoolDownTimer > 0)
+            revengeCoolDownTimer -= Time.deltaTime;
+    }
+
+    public override void UpdateHealth(float healthChange)
+    {
+        base.UpdateHealth(healthChange);
+        if(healthChange<0)
+            AddRevenge(-healthChange);
+    }
+
+    private void AddRevenge(float amount)
+    {
+        currRevenge += amount;
+        if (currRevenge >= revengeCutOff)
+        {
+            if(Random.value < currRevenge / revengeMaxValue)
+            {
+                canRevenge = true;
+                currRevenge = 0;
+                revengeCoolDownTimer = revengeCooldownDuration;
+            }
+        }
     }
 
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,13 +8,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[System.Serializable]
+[System.Serializable, Obsolete]
 public class Combo
 {
     [SerializeField] public string name;
     [Table] public List<Attack> attacks;
 }
-[System.Serializable]
+[System.Serializable, Obsolete]
 public class Attack
 {
     [SerializeField] public string name;
@@ -21,6 +22,7 @@ public class Attack
     [SerializeField] public float enemyWindMax;
 }
 
+[Obsolete]
 public class CharacterCombat : MonoBehaviour
 {
     //DEPRECATED SCRIPT
