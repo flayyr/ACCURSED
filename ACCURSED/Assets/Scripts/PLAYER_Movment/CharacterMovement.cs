@@ -8,6 +8,7 @@ using SaintsField.Playa;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[Obsolete]
 public class CharacterMovement : MonoBehaviour
 {
     /*

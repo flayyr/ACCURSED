@@ -199,7 +199,7 @@ public class EnemyControllerNew : MonoBehaviour//replaces character controller f
                 }
             }
 
-            if(restTimer<=0)
+            if(restTimer<=0 && !(cData.actionState is ActionState.Stunned or ActionState.StunnedCancellable))
                 enemyActionKit.TryQueueAction();
         } else {
             // Out of range: only break off if we aren't mid-combo, then close the gap.

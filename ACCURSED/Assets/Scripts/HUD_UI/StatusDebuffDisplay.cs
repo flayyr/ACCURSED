@@ -19,7 +19,6 @@ public class StatusDebuffDisplay : MonoBehaviour
     [SerializeField] Button debugFrozenButton;
     [SerializeField, Min(0.01f)] float debugFreezeAmount = 10f;
 
-    PlayerStatistics stats;
     PlayerData pData;
 
     private void Awake()
@@ -28,19 +27,6 @@ public class StatusDebuffDisplay : MonoBehaviour
         {
             debuff.image.sprite = debuff.sprite;
             SetAlpha(debuff.image, 0f);
-        }
-    }
-
-    public void Initialize(PlayerStatistics playerStats)
-    {
-        if (stats != null)
-            stats.OnDebuffApplied -= ShowDebuff;
-        stats = playerStats;
-        if (isActiveAndEnabled && stats != null)
-        {
-            stats.OnDebuffApplied += ShowDebuff;
-            if (stats.currentVitalityFreeze > 0)
-                ShowDebuff(BuffType.RimeflowerFreeze);
         }
     }
 
@@ -59,8 +45,6 @@ public class StatusDebuffDisplay : MonoBehaviour
 
     private void OnEnable()
     {
-        if (stats != null)
-            stats.OnDebuffApplied += ShowDebuff;
         if (pData != null)
             pData.OnDebuffApplied += ShowDebuff;
         debugFrozenButton.onClick.AddListener(ApplyDebugFrozen);
@@ -70,8 +54,6 @@ public class StatusDebuffDisplay : MonoBehaviour
 
     private void OnDisable()
     {
-        if (stats != null)
-            stats.OnDebuffApplied -= ShowDebuff;
         if (pData != null)
             pData.OnDebuffApplied -= ShowDebuff;
         debugFrozenButton.onClick.RemoveListener(ApplyDebugFrozen);
@@ -89,8 +71,6 @@ public class StatusDebuffDisplay : MonoBehaviour
     {
         if (pData != null)
             pData.SetVitalityFreeze(debugFreezeAmount);
-        else if (stats != null)
-            stats.SetVitalityFreeze(debugFreezeAmount);
         else
             Debug.LogWarning("Cannot apply Frozen: the player has not been initialized.", this);
     }
@@ -127,8 +107,7 @@ public class StatusDebuffDisplay : MonoBehaviour
         switch (type)
         {
             case BuffType.RimeflowerFreeze:
-                return (stats != null && stats.currentVitalityFreeze > 0f)
-                    || (pData != null && pData.currentVitalityFreeze > 0f);
+                return (pData != null && pData.currentVitalityFreeze > 0f);
             default:
                 return false;
         }

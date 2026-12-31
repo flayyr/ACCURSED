@@ -157,8 +157,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
   _id:
-    Value: 272d28de-3a32-488b-a9de-b0143e521b28
+    Value: 
   canRespawn: 1
+  currencyReward: 50
+  enemyDrops: []
 --- !u!195 &6535484220340442889
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -231,6 +233,7 @@ MonoBehaviour:
   baseMovementSpeed: 3
   fasterMovementSpeed: 3
   slowerMovementSpeed: 12
+  sprintSpeedUpInterpolateRate: 10
 --- !u!114 &2533781288435608434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,14 +311,12 @@ MonoBehaviour:
     spriteRenderer: {fileID: 918228876629180601}
     hurtBox: {fileID: 6440752397604289887}
     hitBox: {fileID: 2764828416485624817}
-    cStats: {fileID: 0}
-    cManager: {fileID: 0}
     vfxSpawner: {fileID: 7212975560189488193}
     cData: {fileID: 5639728848930292416}
-    cMovement: {fileID: 0}
     cMovementNew: {fileID: 1189218277467973793}
     cDeath: {fileID: 8092288681416459019}
-    cActionManager: {fileID: 0}
+    cActionManager: {fileID: 30468286803923876}
+    cAnimator: {fileID: 7797530002693693161}
   maxHP: 2000
   actionState: 0
   isBoss: 0
@@ -325,6 +326,9 @@ MonoBehaviour:
   staggerRecoveryDelay: 1
   staggerDecay: 2
   staggerDuration: 0.5
+  revengeMaxValue: 1500
+  revengeCutOff: 500
+  revengeCooldownDuration: 5
 --- !u!114 &30468286803923876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341,6 +345,7 @@ MonoBehaviour:
   targetHurtboxLayer:
     serializedVersion: 2
     m_Bits: 128
+  afterStunGetUpDuration: 0
 --- !u!1 &594256019564726694
 GameObject:
   m_ObjectHideFlags: 0
@@ -6167,6 +6172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1

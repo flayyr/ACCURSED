@@ -481,6 +481,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomDynamicLit
   canMove: 1
+  sortsDepth: 1
   cullingChunkSize:
     x: 1
     y: 1
@@ -828,7 +829,6 @@ GameObject:
   - component: {fileID: 5539548039264058925}
   - component: {fileID: 4056418394226062369}
   - component: {fileID: 3301359449626185784}
-  - component: {fileID: 1687550025878255668}
   - component: {fileID: 1018752092888719776}
   - component: {fileID: 8454866569928607305}
   - component: {fileID: 4063455138948093159}
@@ -970,7 +970,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _id:
-    Value: f46cfec7-ca16-4135-aad7-27a39d08451c
+    Value: 
   respawnAspect: {fileID: 11400000, guid: 3e85a0221bbf5dd4e9b31f829ad8ce3d, type: 2}
   deathWaitBeforeFadeTime: 2
   colliders:
@@ -1026,22 +1026,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 2455061190491922457}
---- !u!114 &1687550025878255668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2455061190491922457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ad080a36fe65924db5a4803e6becc84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHitter
-  attackList:
-  - {fileID: 11400000, guid: 2e11228bcf10f7542b98016bc0a107ef, type: 2}
-  - {fileID: 11400000, guid: 1eac571b22be33b458efa26b052a0d65, type: 2}
-  - {fileID: 11400000, guid: 5f35715d7f7d3404a9560feea5e55f3a, type: 2}
 --- !u!114 &1018752092888719776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1164,6 +1148,7 @@ MonoBehaviour:
   baseMovementSpeed: 9
   fasterMovementSpeed: 12
   slowerMovementSpeed: 3
+  sprintSpeedUpInterpolateRate: 10
 --- !u!114 &5270921034517983034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1189,7 +1174,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionKit
   baseAttackSO: {fileID: 11400000, guid: 2e11228bcf10f7542b98016bc0a107ef, type: 2}
+  sprintAttackSO: {fileID: 11400000, guid: 7c1beab63eded7a4c95f4acdd0590a61, type: 2}
   dashActionSO: {fileID: 11400000, guid: ac376dfa5d0f9d642bdf41cc579627b4, type: 2}
+  backStepSO: {fileID: 11400000, guid: d645631c9831c5f4096732b1286e7fab, type: 2}
   healingActionSO: {fileID: 11400000, guid: 4031b5dd3d605ad4dab4a2abbbc97b95, type: 2}
   parryActionSO: {fileID: 11400000, guid: 259ebed5e6e56c042b53c768bbb2e8e1, type: 2}
   vestigeAbilitySO: {fileID: 11400000, guid: 6dcaae1234e06bf4599e6936aaaf2944, type: 2}
@@ -1227,21 +1214,17 @@ MonoBehaviour:
     spriteRenderer: {fileID: 8983585331856704828}
     hurtBox: {fileID: 5795173447739569033}
     hitBox: {fileID: 8493094304067043643}
-    cStats: {fileID: 0}
-    cManager: {fileID: 0}
     vfxSpawner: {fileID: 7721115622144080065}
     cData: {fileID: 5233884255321455180}
-    cMovement: {fileID: 0}
     cMovementNew: {fileID: 5380446676196363662}
     cDeath: {fileID: 5539548039264058925}
     cActionManager: {fileID: 5855842049535170656}
+    cAnimator: {fileID: 3746896503069393331}
   maxHP: 2
   actionState: 0
   playerRef:
     hurtBox: {fileID: 5795173447739569033}
     hitBox: {fileID: 8493094304067043643}
-    playerStats: {fileID: 0}
-    playerManager: {fileID: 0}
     hitFeedback: {fileID: 0}
     playerData: {fileID: 5233884255321455180}
     playerActionManager: {fileID: 5855842049535170656}
@@ -1249,6 +1232,7 @@ MonoBehaviour:
   maxHealCharge: 3
   maxVitality: 10
   freezeDrainPerSecond: 0.7
+  sprintTransitionDuration: 0.7
   currentHealCharge: 0
   currentVitality: 0
   currentRemembranceCharge: 0
@@ -1270,8 +1254,9 @@ MonoBehaviour:
   targetHurtboxLayer:
     serializedVersion: 2
     m_Bits: 65536
+  afterStunGetUpDuration: 0
   spriteRenderer: {fileID: 8983585331856704828}
-  timeBetweenIntensiveActions: 1
+  intensiveActionCooldownDuration: 3
 --- !u!1 &4302151455216106951
 GameObject:
   m_ObjectHideFlags: 0

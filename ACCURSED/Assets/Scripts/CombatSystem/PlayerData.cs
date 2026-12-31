@@ -1,6 +1,19 @@
 using System;
 using System.Security.Claims;
+using MoreMountains.Feedbacks;
 using UnityEngine;
+
+[Serializable]
+public struct PlayerReference
+{
+    public HurtBox hurtBox;
+    public HitBox hitBox;
+    public MMF_Player hitFeedback;
+
+    public PlayerData playerData;
+    public PlayerActionManager playerActionManager;
+    public PlayerActionKit playerActionKit;
+}
 
 public class PlayerData : CharacterData
 {
@@ -17,6 +30,8 @@ public class PlayerData : CharacterData
     [SerializeField] private int maxHealCharge = 3;
     [SerializeField] public float maxVitality = 10;
     [SerializeField] public float freezeDrainPerSecond = 0.5f;
+    [Space]
+    [SerializeField] float sprintTransitionDuration = .5f; 
 
     private float maxRemembranceCharge;
 
@@ -28,6 +43,8 @@ public class PlayerData : CharacterData
     [HideInInspector] public float totalVitalityFreeze = 1;
 
     public int pursuingEnemyCount { get; set; }
+
+    float sprintProgress;
 
     protected override void Start() {
         base.Start();
@@ -61,6 +78,34 @@ public class PlayerData : CharacterData
         controlEnabled = enabled;
     }
 
+
+    protected override void UpdateMovementState()
+    {
+        if (isIdle && moveInputDirection != Vector2.zero)
+        {
+            currDirection = moveInputDirection;
+            if (sprintInput)
+            {
+                sprintProgress += Time.deltaTime;
+                movementState = sprintProgress > sprintTransitionDuration ? BaseMoveState.Sprint : BaseMoveState.SprintTransition;
+            }
+            else if (walkInput)
+            {
+                movementState = BaseMoveState.Walk;
+                sprintProgress = 0;
+            }
+            else
+            {
+                movementState = BaseMoveState.Run;
+                sprintProgress = 0;
+            }
+        }
+        else
+        {
+            movementState = BaseMoveState.None;
+            sprintProgress = 0;
+        }
+    }
 
 
     public bool UseHealCharge() {

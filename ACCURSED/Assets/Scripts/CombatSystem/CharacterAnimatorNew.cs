@@ -143,10 +143,6 @@ public class CharacterAnimatorNew : MonoBehaviour
         }
     }
 
-    public void SetDashing() {
-        anim.SetTrigger("Dashing");
-    }
-
     public void SetMoveState(int moveState) {
         anim.SetInteger("MoveState", moveState);
     }

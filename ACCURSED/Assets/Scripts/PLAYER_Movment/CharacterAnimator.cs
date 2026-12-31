@@ -10,6 +10,7 @@ using UnityEngine.U2D.Animation;
 // Central animator bridge — all other character scripts call into here instead of touching Animator directly.
 // Appends "_dir{1-8}" to every animation name before playing it, where direction is:
 // 1=Up, 2=UpRight, 3=Right, 4=DownRight, 5=Down, 6=DownLeft, 7=Left, 8=UpLeft
+[Obsolete]
 public class CharacterAnimator : MonoBehaviour
 {
     // Actions invoked to be used by other scripts

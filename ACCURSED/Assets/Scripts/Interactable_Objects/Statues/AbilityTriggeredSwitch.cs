@@ -58,7 +58,6 @@ public class AbilityTriggeredSwitch : MonoBehaviourID
     public Action OnStateChanged;
     public Action OnStateChangedFromInteraction;
 
-    private PlayerAbilities playerAbilities;
     private Transform playerTransform;
 
     public bool IsActivated => isActivated;

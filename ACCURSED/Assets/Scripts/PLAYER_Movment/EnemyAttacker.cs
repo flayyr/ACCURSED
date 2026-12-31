@@ -1,6 +1,9 @@
+using System;
 using Unity.VisualScripting.Antlr3.Runtime.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
+[Obsolete]
 public class EnemyAttacker : MonoBehaviour
 {
     [SerializeField] ActionSO[] attackList;
