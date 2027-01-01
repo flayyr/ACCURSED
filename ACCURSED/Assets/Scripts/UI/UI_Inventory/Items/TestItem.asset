@@ -9,13 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: beac283cc04d8164dac7d30591466fb0, type: 3}
+  m_Script: {fileID: 11500000, guid: 72dcb8b7de73b8a4280ef1d3d27aed66, type: 3}
   m_Name: TestItem
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory_ItemSO
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickupSO
+  itemID: test-item
   itemSpr: {fileID: 5076983523797069765, guid: ba96f2d1d1aafdf49b747309398f2774, type: 3}
   itemName: Test Item
-  itemType: Consumable
   itemDesc: This is a test item
   isSpecialItem: 0
-  itemQuantity: 0
-  itemQuantityMax: 10
+  isImportantItem: 0
+  itemCategory: 5
+  canUse: 0
+  maxStackSize: 10

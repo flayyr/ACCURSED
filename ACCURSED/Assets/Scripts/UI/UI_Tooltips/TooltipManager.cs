@@ -237,14 +237,7 @@ public class ToolTipManager : MonoBehaviour
             {
                 StackedItem stackedItem = entry.Value;
 
-                ItemPickupSO newItem =
-                    ScriptableObject.CreateInstance<ItemPickupSO>();
-
-                newItem.itemName = stackedItem.itemName;
-                newItem.itemQuantity = stackedItem.itemQuantity;
-                newItem.itemSpr = stackedItem.itemSpr;
-
-                GetComponent<NormalItemPickup>().AddItem(newItem);
+                GetComponent<NormalItemPickup>().AddItem(stackedItem.item, stackedItem.quantity);
             }
         };
     }
@@ -296,7 +289,7 @@ public class ToolTipManager : MonoBehaviour
         // if (too far away) { PromptDisappear }
     }
 
-    public void ShowNormalItemPickup(ItemPickupSO item)
+    public void ShowNormalItemPickup(ItemPickupSO item, int quantity)
     {
         if (item == null)
             return;
@@ -310,7 +303,7 @@ public class ToolTipManager : MonoBehaviour
             return;
         }
 
-        normalPickup.AddItem(item);
+        normalPickup.AddItem(item, quantity);
     }
 
     private void ToolTipDebug() 
@@ -337,17 +330,22 @@ public class ToolTipManager : MonoBehaviour
 
         foreach (ItemPickupSO item in items)
         {
-            if (stacked.ContainsKey(item.itemName))
+            if (item == null || string.IsNullOrWhiteSpace(item.itemID))
             {
-                stacked[item.itemName].itemQuantity += item.itemQuantity;
+                Debug.LogError("Cannot display an item without a definition and item ID.", item);
+                continue;
+            }
+
+            if (stacked.ContainsKey(item.itemID))
+            {
+                stacked[item.itemID].quantity++;
             }
             else
             {
-                stacked[item.itemName] = new StackedItem
+                stacked[item.itemID] = new StackedItem
                 {
-                    itemName = item.itemName,
-                    itemQuantity = item.itemQuantity,
-                    itemSpr = item.itemSpr
+                    item = item,
+                    quantity = 1
                 };
             }
         }

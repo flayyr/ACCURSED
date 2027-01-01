@@ -12,6 +12,7 @@ public class SpecialItemPickup : ItemPickup
     private int addedFrame = -1;
 
     private ItemPickupSO specialItem;
+    private GameObject itemShowcase;
     public bool HasItem => specialItem != null;
     private PlayerControllerNew playerController;
     void Awake()
@@ -56,8 +57,7 @@ public class SpecialItemPickup : ItemPickup
         GetComponent<ToolTipManager>().Prompt("OK");
 
         // instantiate normal item showcase
-        GameObject itemShowcase = Instantiate(UISpecialItemPickup, container, false);
-        NormalItemPickupUI normalItemShowcaseProperties = itemShowcase.GetComponent<NormalItemPickupUI>(); // this line might be useless but keeping here for security
+        itemShowcase = Instantiate(UISpecialItemPickup, container, false);
         
         addedNewObjectThisUpdate = true;
         addedFrame = Time.frameCount;
@@ -66,7 +66,6 @@ public class SpecialItemPickup : ItemPickup
 
         // assign to item
         specialItem = item;
-        specialItem.itemShowcaseUIObj = itemShowcase;
         GetComponent<ToolTipManager>().BeginPickupConfirmation();
     }
 
@@ -74,7 +73,8 @@ public class SpecialItemPickup : ItemPickup
     {
         // pseudocode: add item to inventory
         
-        Destroy(specialItem.itemShowcaseUIObj);
+        Destroy(itemShowcase);
+        itemShowcase = null;
         specialItem = null;
         GetComponent<ToolTipManager>().EndPickupConfirmationIfEmpty();
 

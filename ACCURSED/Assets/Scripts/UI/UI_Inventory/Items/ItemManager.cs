@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class ItemManager : MonoBehaviour
 {
@@ -53,17 +52,17 @@ public class ItemManager : MonoBehaviour
     }
 
     // Called by WorldItemPickup when it becomes active.
-    public void RegisterWorldItem(WorldItemPickup worldItem)
+    public bool RegisterWorldItem(WorldItemPickup worldItem)
     {
         if (worldItem == null)
-            return;
+            return false;
 
         string id = worldItem.WorldPickupID;
 
-        if (string.IsNullOrEmpty(id))
+        if (string.IsNullOrWhiteSpace(id))
         {
             Debug.LogError("World item '" + worldItem.gameObject.name + "' has no World Pickup ID. ", worldItem);
-            return;
+            return false;
         }
 
         // Detect accidental duplicate IDs
@@ -78,15 +77,19 @@ public class ItemManager : MonoBehaviour
                     "ID: " + id,
                     worldItem);
 
-                return;
+                return false;
             }
         }
 
-        registeredWorldItems[id] = worldItem;
-
         // This object was collected during an earlier visit to this scene
         if (HasBeenCollected(id))
+        {
             worldItem.ApplyCollectedState();
+            return false;
+        }
+
+        registeredWorldItems[id] = worldItem;
+        return true;
     }
 
     // Called when a world item is disabled or its scene unloads
@@ -131,6 +134,12 @@ public class ItemManager : MonoBehaviour
             return false;
         }
 
+        if (!registeredWorldItems.TryGetValue(worldID, out WorldItemPickup registered) || registered != worldItem)
+        {
+            Debug.LogError(worldItem.name + " is not registered with a unique World Pickup ID.", worldItem);
+            return false;
+        }
+
         if (string.IsNullOrWhiteSpace(item.itemID))
         {
             Debug.LogError(item.name + " has no itemID.", item);
@@ -151,7 +160,12 @@ public class ItemManager : MonoBehaviour
             return false;
         }
 
-        int quantity = Mathf.Max(1, item.itemQuantity);
+        int quantity = worldItem.Quantity;
+        if (quantity < 1)
+        {
+            Debug.LogError(worldItem.name + " has an invalid pickup quantity.", worldItem);
+            return false;
+        }
 
         if (!inventory.AddItem(item, quantity))
             return false;
@@ -161,7 +175,7 @@ public class ItemManager : MonoBehaviour
             worldPickupID = worldID,
             item = item,
             quantity = quantity,
-            sceneName = SceneManager.GetActiveScene().name
+            sceneName = worldItem.gameObject.scene.name
         };
 
         collectedItems.Add(record);
@@ -170,7 +184,7 @@ public class ItemManager : MonoBehaviour
         worldItem.ApplyCollectedState();
 
         if (ToolTipManager.Instance != null)
-            ToolTipManager.Instance.ShowNormalItemPickup(item);
+            ToolTipManager.Instance.ShowNormalItemPickup(item, quantity);
 
         Debug.Log("Collected " + item.itemName + " x" + quantity + " | Item ID: " + item.itemID + " | World ID: " + worldID);
 
@@ -209,30 +223,6 @@ public class ItemManager : MonoBehaviour
         }
     }
 
-    private void ShowNormalItemPickup(ItemPickupSO item)
-    {
-        Debug.Log("ItemManager: attempting pickup UI for " + item.itemName);
-
-        if (ToolTipManager.Instance == null)
-        {
-            Debug.LogError("ItemManager: ToolTipManager.Instance is NULL.");
-
-            return;
-        }
-
-        NormalItemPickup normalPickup = ToolTipManager.Instance.GetComponent<NormalItemPickup>();
-
-        if (normalPickup == null)
-        {
-            Debug.LogError("ItemManager: NormalItemPickup is NOT attached " + "to the ToolTipManager GameObject.");
-
-            return;
-        }
-
-        Debug.Log("ItemManager: calling NormalItemPickup.AddItem().");
-
-        normalPickup.AddItem(item);
-    }
 }
 
 [Serializable]

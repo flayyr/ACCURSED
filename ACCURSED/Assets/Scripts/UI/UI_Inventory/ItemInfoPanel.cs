@@ -12,7 +12,6 @@ public class ItemInfoPanel : MonoBehaviour
     [SerializeField] public GameObject numberHeld;
     [SerializeField] public GameObject itemDesc;
 
-    public Inventory_ItemSO currentItemDisplay;
     [SerializeField] private Image itemDisplay;
 
     private void Awake()
@@ -29,42 +28,26 @@ public class ItemInfoPanel : MonoBehaviour
 
         //Debug.Log("MY NAME IS INFO PANEL AND I EXIST");
 
-        UpdateDisplay(null, 0);
+        ClearDisplay();
 
     }
-    public void UpdateDisplay(Inventory_ItemSO item, int quantity)
+    private void ClearDisplay()
     {
-        currentItemDisplay = item;
-
-        if (item != null) {
-            Debug.Log(item.name);
-            labelingText.SetActive(true);
-
-            itemName.GetComponent<TextMeshProUGUI>().text = currentItemDisplay.itemName;
-            itemType.GetComponent<TextMeshProUGUI>().text = currentItemDisplay.itemType;
-            //itemQuantity.GetComponent<TextMeshProUGUI>().text = currentItemDisplay.currentItemDisplay..ToString() + " / " + currentItemDisplay.itemQuantityMax.ToString();
-            numberHeld.GetComponent<TextMeshProUGUI>().text = quantity.ToString() + " / " + currentItemDisplay.itemQuantityMax.ToString();
-            itemDesc.GetComponent<TextMeshProUGUI>().text = currentItemDisplay.itemDesc;
-        }
-        else
-        {
-            //Debug.Log("null");
+        if (labelingText != null)
             labelingText.SetActive(false);
 
-            itemName.GetComponent<TextMeshProUGUI>().text = "";
-            itemType.GetComponent<TextMeshProUGUI>().text = "";
-            //itemQuantity.GetComponent<TextMeshProUGUI>().text = "";
-            numberHeld.GetComponent<TextMeshProUGUI>().text = "";
-            itemDesc.GetComponent<TextMeshProUGUI>().text = "";
-        }
+        SetText(itemName, "");
+        SetText(itemType, "");
+        SetText(numberHeld, "");
+        SetText(itemDesc, "");
+        if (itemDisplay != null)
+            itemDisplay.enabled = false;
     }
 
     public void Display(ItemPickupSO item, int totalHeld)
     {
         if (item == null)
             return;
-
-        currentItemDisplay = null;
 
         if (labelingText != null)
             labelingText.SetActive(true);

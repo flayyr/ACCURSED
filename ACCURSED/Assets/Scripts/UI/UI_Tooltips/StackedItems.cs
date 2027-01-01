@@ -1,8 +1,5 @@
-using UnityEngine;
-
 public class StackedItem
 {
-    public string itemName;
-    public Sprite itemSpr;
-    public int itemQuantity;
+    public ItemPickupSO item;
+    public int quantity;
 }

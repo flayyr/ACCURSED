@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class Inventory_ItemSlot : MonoBehaviour, IPointerClickHandler
 {
 
     [SerializeField] public GameObject itemSlot;
@@ -13,11 +13,9 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
     [SerializeField] public GameObject quantityText;
     [SerializeField] public GameObject selectedHue;
 
-    private Inventory_ItemSO item;
     private bool isEmpty;
     ButtonHighlight highlight;
     private int quantity;
-    bool isMouseHovering;
 
     public static GameObject selectedSlot;
     public static GameObject rightClickOptions;
@@ -43,48 +41,11 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         selectedHue.SetActive(false);
         selectedSlot = null;
-        isMouseHovering = false;
-    }
-
-    // Registers there is an item in this item slot
-    public void SetItem(Inventory_ItemSO newItem)
-    {
-        item = newItem;
-
-        if (item != null)
-        {
-            isEmpty = false;
-
-            Image itemImage = itemSprDisplay.GetComponent<Image>();
-
-            itemImage.sprite = item.itemSpr;
-            itemImage.color = Color.white;
-            itemBox.GetComponent<Image>().color = new Color32(30, 30, 30, 255);
-        }
-        else
-        {
-            isEmpty = true;
-
-            Image itemImage = itemSprDisplay.GetComponent<Image>();
-
-            itemImage.sprite = null;
-            itemImage.color = new Color(0f, 0f, 0f, 0f);
-            itemBox.GetComponent<Image>().color = Color.black;
-        }
     }
 
     // Executes when the ItemSlot is left-clicked, updates the Info Panel
     void ExecuteTask()
     {
-        /*
-        if (!isEmpty && !CheckIfSelected()) {
-            //Debug.Log("Update Item Before");
-            ItemInfoPanel.Instance.UpdateDisplay(item, quantity);
-            SetSelected();
-            //Debug.Log("Update Item");
-        }
-        */
-
         if (isEmpty)
             return;
 
@@ -137,13 +98,6 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         UpdateActivity();
         ManageSelectionProperties();
-        if (!GlobalUIController.Coordinated)
-            CheckRightClick();
-    }
-
-    public Inventory_ItemSO GetItem()
-    {
-        return item;
     }
 
     public bool CheckIfEmpty()
@@ -199,26 +153,6 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
         }
     }
     
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        isMouseHovering = true;
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        isMouseHovering = false;
-    }
-
-    //Right Click
-    public void CheckRightClick()
-    {
-        if (isMouseHovering && Input.GetMouseButtonDown(1) && item != null) {
-            //Debug.Log("MenuCalledOpen");
-            RightClickOptions.Instance.Open(this);
-     
-        }
-    }
 
     public void Bind(InventoryStack newStack, PlayerInventory newInventory, ItemInfoPanel infoPanelOverride = null)
     {

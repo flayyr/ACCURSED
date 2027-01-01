@@ -1,10 +1,11 @@
 using UnityEngine;
-using System;
 
 public class WorldItemPickup : MonoBehaviour
 {
     [Header("Item")]
     [SerializeField] private ItemPickupSO item;
+    [Tooltip("Number of items awarded by this particular pickup.")]
+    [Min(1)] [SerializeField] private int quantity = 1;
 
     [Header("Visual")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -19,12 +20,15 @@ public class WorldItemPickup : MonoBehaviour
     [SerializeField] private string playerTag = "Player";
 
     [Header("World Identity")]
+    [Tooltip("Identifies this placed pickup across scene visits. Assigned when the scene is saved.")]
     [SerializeField] private string worldPickupID;
 
     private bool registeredWithItemManager;
+    private bool registrationAttempted;
 
     public string WorldPickupID => worldPickupID;
     public ItemPickupSO Item => item;
+    public int Quantity => quantity;
 
     private bool ownsPrompt;
     private bool pickedUp;
@@ -53,6 +57,13 @@ public class WorldItemPickup : MonoBehaviour
         // This pickup has already been collected locally.
         if (pickedUp)
             return;
+
+        if (!registeredWithItemManager)
+        {
+            TryRegisterWithItemManager();
+            if (!registeredWithItemManager || pickedUp)
+                return;
+        }
 
         // Extra protection: ItemManager already knows this exact world pickup was taken.
         if (ItemManager.Instance != null && ItemManager.Instance.HasBeenCollected(worldPickupID))
@@ -91,10 +102,11 @@ public class WorldItemPickup : MonoBehaviour
         if (ItemManager.Instance == null)
             return;
 
+        if (registrationAttempted)
+            return;
 
-        ItemManager.Instance.RegisterWorldItem(this);
-
-        registeredWithItemManager = true;
+        registrationAttempted = true;
+        registeredWithItemManager = ItemManager.Instance.RegisterWorldItem(this);
     }
 
     private void TryOpenPrompt()
@@ -219,23 +231,13 @@ public class WorldItemPickup : MonoBehaviour
             ItemManager.Instance.UnregisterWorldItem(this);
 
         registeredWithItemManager = false;
+        registrationAttempted = false;
     }
 
 #if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(transform.position, pickupDistance);
-    }
-
-    private void OnValidate()
-    {
-        // Don't assign an ID to the prefab asset itself.
-        // Individual placed instances need their own IDs.
-        if (UnityEditor.PrefabUtility.IsPartOfPrefabAsset(gameObject))
-            return;
-
-        if (!gameObject.scene.IsValid())
-            return;
     }
 
 #endif

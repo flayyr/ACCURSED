@@ -131,7 +131,7 @@ public class DroppedImportantItemPickup : MonoBehaviour
         ClosePrompt();
 
         if (ToolTipManager.Instance != null)
-            ToolTipManager.Instance.ShowNormalItemPickup(item);
+            ToolTipManager.Instance.ShowNormalItemPickup(item, quantity);
 
         Destroy(gameObject);
     }

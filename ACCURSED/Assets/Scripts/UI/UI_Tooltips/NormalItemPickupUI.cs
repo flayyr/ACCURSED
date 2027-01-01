@@ -19,7 +19,7 @@ public class NormalItemPickupUI : MonoBehaviour
 
     public bool inQueue = true;
 
-    public void Initialize(ItemPickupSO item, NormalItemPickup manager)
+    public void Initialize(ItemPickupSO item, int quantity, NormalItemPickup manager)
     {
         this.item = item;
         this.manager = manager;
@@ -29,9 +29,7 @@ public class NormalItemPickupUI : MonoBehaviour
 
         nameUI.GetComponent<TextMeshProUGUI>().text = item.itemName;
 
-        quantityUI.GetComponent<TextMeshProUGUI>().text = item.itemQuantity > 0
-            ? $"x{item.itemQuantity}"
-            : "x1";
+        quantityUI.GetComponent<TextMeshProUGUI>().text = $"x{quantity}";
 
         StartCoroutine(UITransitions.Instance.FadeTransition(
             canvas,

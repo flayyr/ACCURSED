@@ -16,7 +16,6 @@ public class SkillItemSO : ItemPickupSO
 
     private void OnValidate()
     {
-        itemQuantity = 1;
         maxStackSize = 1;
         
         isSpecialItem = true;

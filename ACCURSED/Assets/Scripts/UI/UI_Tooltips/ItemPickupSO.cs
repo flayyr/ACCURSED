@@ -16,8 +16,8 @@ public enum ItemCategory
 public class ItemPickupSO : ScriptableObject
 {
     [Header("Identity")]
+    [Tooltip("Stable identity shared by every copy of this item. Do not change it after the item is in use.")]
     public string itemID;
-    public GameObject itemShowcaseUIObj;
 
     [Header("Display")]
     public string itemName;
@@ -25,9 +25,7 @@ public class ItemPickupSO : ScriptableObject
 
     [TextArea(2, 5)] public string itemDesc;
 
-    [Header("Pickup")]
-    [Min(1)] public int itemQuantity = 1;
-
+    [Header("Pickup presentation")]
     public bool isSpecialItem;
     public bool isImportantItem;
 
@@ -38,23 +36,3 @@ public class ItemPickupSO : ScriptableObject
 
     [Min(1)] public int maxStackSize = 10;
 }
-
-// OLD VERSION BELOW
-
-/*
-using UnityEngine;
-
-[CreateAssetMenu(fileName = "ItemPickupSO", menuName = "Scriptable Objects/ItemPickupSO")]
-public class ItemPickupSO : ScriptableObject
-{
-    public Sprite itemSpr;
-    public string itemName;
-    public string itemDesc;
-    public bool isSpecialItem;
-    public int itemQuantity = 1; // WIP: to be implemented to be assigned from TooltipManager, not manually
-    public string itemID;
-
-    //public GameObject promptUIObj;
-    public GameObject itemShowcaseUIObj;
-}
-*/

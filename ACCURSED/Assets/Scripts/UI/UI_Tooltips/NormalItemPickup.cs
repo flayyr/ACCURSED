@@ -68,6 +68,11 @@ public class NormalItemPickup : ItemPickup
 
     public override void AddItem(ItemPickupSO item)
     {
+        AddItem(item, 1);
+    }
+
+    public void AddItem(ItemPickupSO item, int quantity)
+    {
         if (item == null)
         {
             Debug.LogError("NormalItemPickup received a null ItemPickupSO.");
@@ -111,7 +116,7 @@ public class NormalItemPickup : ItemPickup
         itemPickupQueue.Enqueue(ui);
 
 
-        ui.Initialize(item, this);
+        ui.Initialize(item, quantity, this);
 
 
         addedNewObjectThisUpdate = true;
