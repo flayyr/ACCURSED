@@ -34,6 +34,9 @@ public class TravelMenuController : MonoBehaviour
 
     void Update()
     {
+        if (GlobalUIController.Coordinated)
+            return;
+
         if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             EscPressedThisFrame = true;
@@ -53,6 +56,8 @@ public class TravelMenuController : MonoBehaviour
         isOpen = true;
 
         menuAppear = StartCoroutine(MenuOpenRoutine());
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Open(this, CloseMenu, true, false, travelMenu);
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Disabled);
     }
 
@@ -62,6 +67,8 @@ public class TravelMenuController : MonoBehaviour
         isOpen = false;
 
         menuAppear = StartCoroutine(MenuCloseRoutine());
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
         //PersistentPlayer.controllerInstance.SetState(PlayerControlState.Normal);
     }
 
@@ -87,6 +94,14 @@ public class TravelMenuController : MonoBehaviour
     public bool getIsOpen()
     {
         return isOpen;
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+        if (Instance == this)
+            Instance = null;
     }
     private void StopCurrentTransition()
     {

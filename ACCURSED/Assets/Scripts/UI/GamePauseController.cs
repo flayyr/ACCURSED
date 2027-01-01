@@ -22,19 +22,25 @@ public class GamePauseController : MonoBehaviour
 
     public bool CheckIfPaused()
     {
-        return isPaused;
+        return isPaused || (GlobalUIController.Coordinated && GlobalUIController.Instance.HasPause);
     }
 
     public void PauseGame()
     {
         isPaused = true;
-        Time.timeScale = 0f;
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.SetGamePaused(true);
+        else
+            Time.timeScale = 0f;
     }
 
     public void ResumeGame()
     {
         isPaused = false;
-        Time.timeScale = 1f;
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.SetGamePaused(false);
+        else
+            Time.timeScale = 1f;
     }
 
     void Update()

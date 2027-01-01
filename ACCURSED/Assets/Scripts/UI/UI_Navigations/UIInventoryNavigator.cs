@@ -25,6 +25,7 @@ public class UIInventoryNavigator : MonoBehaviour
     private int enabledFrame;
     private Vector3 lastMousePosition;
     private RectTransform filterHighlight;
+    private UIPointerSubscriptions pointerSubscriptions;
 
     private void OnEnable()
     {
@@ -37,6 +38,8 @@ public class UIInventoryNavigator : MonoBehaviour
         }
 
         UINavigationInput.Acquire(this);
+        if (GlobalUIController.Coordinated && pointerSubscriptions == null)
+            pointerSubscriptions = new UIPointerSubscriptions(OnPointerEntered);
         eventSystem = EventSystem.current;
         enabledFrame = Time.frameCount;
         if (filterHighlight == null)
@@ -69,6 +72,8 @@ public class UIInventoryNavigator : MonoBehaviour
 
     private void OnDisable()
     {
+        if (pointerSubscriptions != null)
+            pointerSubscriptions.Clear();
         if (storage != null)
             storage.InventoryRebuilt -= RefreshItems;
         SetHighlight(selected, false);
@@ -92,7 +97,11 @@ public class UIInventoryNavigator : MonoBehaviour
         {
             Button button = child.GetComponent<Button>();
             if (button != null && child.GetComponent<InventorySortByButton>() != null)
+            {
                 filters.Add(button);
+                if (GlobalUIController.Coordinated)
+                    pointerSubscriptions.Watch(button);
+            }
         }
     }
 
@@ -108,7 +117,11 @@ public class UIInventoryNavigator : MonoBehaviour
             Inventory_ItemSlot slot = child.GetComponent<Inventory_ItemSlot>();
             Button button = child.GetComponent<Button>();
             if (child.gameObject.activeSelf && slot != null && button != null && slot.BoundItem != null)
+            {
                 items.Add(button);
+                if (GlobalUIController.Coordinated)
+                    pointerSubscriptions.Watch(button);
+            }
         }
 
         if (itemWasSelected)
@@ -158,8 +171,9 @@ public class UIInventoryNavigator : MonoBehaviour
         }
         popupWasOpen = popupOpen;
 
-        if (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
-            Input.GetMouseButtonDown(1))
+        if (!GlobalUIController.Coordinated &&
+            (Input.mousePosition != lastMousePosition || Input.GetMouseButtonDown(0) ||
+             Input.GetMouseButtonDown(1)))
         {
             lastMousePosition = Input.mousePosition;
             SelectUnderPointer(popupOpen);
@@ -189,10 +203,13 @@ public class UIInventoryNavigator : MonoBehaviour
 
         Inventory_ItemSlot slot = popupOpen ? null : current.GetComponent<Inventory_ItemSlot>();
         if (slot != null && StatusEquipmentSelection.Instance != null && StatusEquipmentSelection.Instance.IsSelecting)
-            current.onClick.Invoke();
-        else if (slot != null && slot.isActiveAndEnabled && eventSystem != null)
-            slot.OnPointerClick(new PointerEventData(eventSystem) { button = PointerEventData.InputButton.Right });
-        else if (slot == null)
+        {
+            if (GlobalUIController.Coordinated && eventSystem != null)
+                slot.OnPointerClick(new PointerEventData(eventSystem) { button = PointerEventData.InputButton.Left });
+            else
+                current.onClick.Invoke();
+        }
+        else
             current.onClick.Invoke();
     }
 
@@ -234,7 +251,11 @@ public class UIInventoryNavigator : MonoBehaviour
         foreach (Button button in options.ui.GetComponentsInChildren<Button>())
         {
             if (IsAvailable(button))
+            {
                 popupButtons.Add(button);
+                if (GlobalUIController.Coordinated)
+                    pointerSubscriptions.Watch(button);
+            }
         }
     }
 
@@ -296,6 +317,17 @@ public class UIInventoryNavigator : MonoBehaviour
         Inventory_ItemSlot slot = hit.GetComponentInParent<Inventory_ItemSlot>();
         Button button = slot != null ? slot.GetComponent<Button>() : hit.GetComponentInParent<Button>();
         if (IsAvailable(button) && (popupOpen ? popupButtons.Contains(button) : filters.Contains(button) || items.Contains(button)))
+            Select(button, popupOpen);
+    }
+
+    private void OnPointerEntered(Button button)
+    {
+        if (!UINavigationInput.HasFocus(this) || !IsAvailable(button))
+            return;
+        bool popupOpen = options.GetIsOpen();
+        if (popupOpen)
+            RefreshPopupButtons();
+        if (popupOpen ? popupButtons.Contains(button) : filters.Contains(button) || items.Contains(button))
             Select(button, popupOpen);
     }
 

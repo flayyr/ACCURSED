@@ -52,9 +52,17 @@ public class SideBar : MonoBehaviour
     public int tempRefIndex;
 
     public List<NPCDialogue> bunchaDialogues;
+    private UIDialogueChoices coordinatedChoices;
 
     private void OnEnable()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            // Register this choice panel as the focused dialogue owner and attach shared choice navigation.
+            GlobalUIController.Instance.Open(this, null, true, false, gameObject);
+            UINavigationInput.Acquire(this);
+            coordinatedChoices = new UIDialogueChoices(this, buttonPrefab);
+        }
         greatNPCHighway = new List<NPCDialogue>(refParent.GetComponent<DialogueSpawner>().placeholder);
         nameDisplay.text = NPCName;
 
@@ -93,6 +101,9 @@ public class SideBar : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated && GlobalUIController.Instance.CanConfirm(this))
+            coordinatedChoices?.Update();
+
         if(buttonClicked != -3 && buttonClicked != -2)
         {
             if (dialogueOrShop[buttonClicked])
@@ -107,7 +118,7 @@ public class SideBar : MonoBehaviour
                 //sourceSpawner.baseIndex = 0;
                 source.npcText.Clear();
                 //source.placeholder = null;
-                if (PersistentPlayer.playerDataInstance != null)
+                if (!GlobalUIController.Coordinated && PersistentPlayer.playerDataInstance != null)
                 {
                     PersistentPlayer.playerDataInstance.SetControlEnabled(true);
                 }
@@ -133,7 +144,7 @@ public class SideBar : MonoBehaviour
             //sourceSpawner.baseIndex = 0;
             source.npcText.Clear();
             //source.placeholder = null;
-            if (PersistentPlayer.playerDataInstance != null)
+            if (!GlobalUIController.Coordinated && PersistentPlayer.playerDataInstance != null)
             {
                 PersistentPlayer.playerDataInstance.SetControlEnabled(true);
             }
@@ -181,6 +192,15 @@ public class SideBar : MonoBehaviour
 
     private void OnDisable()
     {
+        if (coordinatedChoices != null)
+        {
+            // Release shared navigation when the panel closes so it cannot retain focus or input.
+            coordinatedChoices.Dispose();
+            coordinatedChoices = null;
+            UINavigationInput.Release(this);
+        }
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
         //Debug.Log("OR THIS");
         if (refParent != null)
         {

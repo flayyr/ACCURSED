@@ -65,6 +65,8 @@ public class SettingsSoundManager : MonoBehaviour
 
         SettingChanged?.Invoke(setting, value);
 
+        if (AudioManager.instance != null) AudioManager.instance.ApplyVolume();
+
         RefreshAllRows();
     }
 
@@ -89,6 +91,8 @@ public class SettingsSoundManager : MonoBehaviour
 
         if (saveWithPlayerPrefs)
             PlayerPrefs.Save();
+
+        if (AudioManager.instance != null) AudioManager.instance.ApplyVolume();
 
         RefreshAllRows();
     }

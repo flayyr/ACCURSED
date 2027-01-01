@@ -79,7 +79,7 @@ public class DisableWhenInMenus : MonoBehaviour
             return;
 
         bodyWasSimulated = body.simulated;
-        inputWasEnabled = pData.controlEnabled;
+        inputWasEnabled = pData.ControlRequested;
         playerDisabled = true;
 
         pActionManager.InterruptCurrentAction();

@@ -87,6 +87,9 @@ public class RightClickOptions : MonoBehaviour
 
     private void CheckLeftClick()
     {
+        if (GlobalUIController.Coordinated && !GlobalUIController.Instance.ContainsFocus(transform))
+            return;
+
         if (!GetIsOpen() || !Input.GetMouseButtonDown(0))
             return;
 

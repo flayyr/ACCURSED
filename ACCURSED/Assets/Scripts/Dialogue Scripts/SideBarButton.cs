@@ -42,7 +42,8 @@ public class SideBarButton : MonoBehaviour
 
     private void unfreezePlayer()
     {
-        if (PersistentPlayer.playerDataInstance != null)
+        // In coordinated scenes, the coordinator releases its control block when the dialogue owner closes.
+        if (!GlobalUIController.Coordinated && PersistentPlayer.playerDataInstance != null)
         {
             PersistentPlayer.playerDataInstance.SetControlEnabled(true);
         }

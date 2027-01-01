@@ -32,6 +32,30 @@ public class ToolTipManager : MonoBehaviour
     private Action promptTriggeredAction;
     private GameObject currentPrompt;
 
+    public void BeginPickupConfirmation()
+    {
+        if (GlobalUIController.Coordinated && !GlobalUIController.Instance.HasFocus(this))
+            GlobalUIController.Instance.Open(this, null, false, false, null, ConfirmPickup);
+    }
+
+    public void EndPickupConfirmationIfEmpty()
+    {
+        if (!GlobalUIController.Coordinated)
+            return;
+        NormalItemPickup normal = GetComponent<NormalItemPickup>();
+        SpecialItemPickup special = GetComponent<SpecialItemPickup>();
+        if ((normal == null || normal.itemPickupQueue.Count == 0) &&
+            (special == null || !special.HasItem))
+            GlobalUIController.Instance.Close(this);
+    }
+
+    private void ConfirmPickup()
+    {
+        if (PersistentPlayer.Instance != null &&
+            PersistentPlayer.Instance.TryGetComponent(out PlayerControllerNew player))
+            player.TriggerCoordinatedInteract(true);
+    }
+
     void Awake()
     {
         promptOpen = false;
@@ -58,6 +82,8 @@ public class ToolTipManager : MonoBehaviour
     }
     private void OnDisable()
     {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
         if(PersistentPlayer.Instance != null && PersistentPlayer.Instance.GetComponent<PlayerControllerNew>() != null)
             PersistentPlayer.Instance.GetComponent<PlayerControllerNew>().InteractKeyPressed -= CheckPromptTrigger;
     }
@@ -139,6 +165,10 @@ public class ToolTipManager : MonoBehaviour
 
     private void CheckPromptTrigger()
     {
+        // Pickup confirmation broadcasts the same player event; do not activate an underlying world prompt.
+        if (GlobalUIController.Coordinated && GlobalUIController.Instance.HasFocus(this))
+            return;
+
         if (promptOpen)
         {
             if (GetComponent<NormalItemPickup>().itemPickupQueue.Count < 2)

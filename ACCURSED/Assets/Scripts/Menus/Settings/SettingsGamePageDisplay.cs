@@ -61,11 +61,17 @@ public class SettingsGamePageDisplay : MonoBehaviour
 
     private void Update()
     {
+        // A quit confirmation belongs to the settings owner and must not act behind another screen.
+        if (GlobalUIController.Coordinated &&
+            !(GlobalUIController.Instance.FocusedOwner is SettingsPrefabSpawner))
+            return;
+
         if (!IsConfirmationOpen || Time.frameCount == openedFrame)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Escape) ||
+        if (!GlobalUIController.Coordinated && (Input.GetKeyDown(KeyCode.Escape) ||
             (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame))
+           )
         {
             CancelConfirmation();
             return;
@@ -74,7 +80,17 @@ public class SettingsGamePageDisplay : MonoBehaviour
         bool stickMoved = Gamepad.current != null &&
             (Mathf.Abs(Gamepad.current.leftStick.x.ReadValue()) > 0.5f ||
              Mathf.Abs(Gamepad.current.leftStick.y.ReadValue()) > 0.5f);
-        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow) ||
+        // The confirmation popup keeps its own two-choice selection, but coordinated mode reads saved bindings.
+        if ((GlobalUIController.Coordinated &&
+             (SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveLeft) ||
+              SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveRight) ||
+              SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveForwards) ||
+              SettingsKeybindManager.WasRuntimeBindingPressed(SettingsKeybindAction.MoveBackwards) ||
+              SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveLeft) ||
+              SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveRight) ||
+              SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveForwards) ||
+              SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.MoveBackwards))) ||
+            Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow) ||
             Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
             (stickMoved && !stickActive) ||
             (Gamepad.current != null && (Gamepad.current.dpad.left.wasPressedThisFrame ||
@@ -85,7 +101,8 @@ public class SettingsGamePageDisplay : MonoBehaviour
         }
         stickActive = stickMoved;
 
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
+        if (GlobalUIController.Coordinated ? GlobalUIController.ConfirmPressed() :
+            Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
             Input.GetKeyDown(KeyCode.Space) ||
             (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame))
         {

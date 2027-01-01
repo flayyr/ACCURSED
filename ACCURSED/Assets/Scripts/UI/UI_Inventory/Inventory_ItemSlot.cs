@@ -137,7 +137,8 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         UpdateActivity();
         ManageSelectionProperties();
-        CheckRightClick();
+        if (!GlobalUIController.Coordinated)
+            CheckRightClick();
     }
 
     public Inventory_ItemSO GetItem()
@@ -312,6 +313,13 @@ public class Inventory_ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         if (stack == null || stack.item == null)
             return;
+
+        if (GlobalUIController.Coordinated && eventData.button == PointerEventData.InputButton.Left &&
+            StatusEquipmentSelection.Instance != null && StatusEquipmentSelection.Instance.IsSelecting)
+        {
+            StatusEquipmentSelection.Instance.OnInventorySlotClicked(this);
+            return;
+        }
 
         if (eventData.button != PointerEventData.InputButton.Right)
             return;

@@ -241,7 +241,7 @@ public class CharacterAnimatorNew : MonoBehaviour
         if (!IsOneShot(description)) return;
 
         // Creates an instance, starts it, and releases it. FMOD frees a released instance only once it finishes playing
-        RuntimeManager.PlayOneShot(sfx, transform.position);
+        AudioManager.instance.PlayOneShot(sfx, transform.position);
     }
 
     private static bool IsOneShot(EventDescription description) {

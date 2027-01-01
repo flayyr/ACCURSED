@@ -68,6 +68,7 @@ public class NPCManager : MonoBehaviour
     private readonly HashSet<Collider2D> playerColliders = new HashSet<Collider2D>();
     private Transform currentPlayer;
     bool promptOpen;
+    private PlayerControllerNew coordinatedPlayer;
 
     [SerializeField] protected NPCSpawnState currentState;
 
@@ -106,6 +107,11 @@ public class NPCManager : MonoBehaviour
 
     private void InteractionUpdate()
     {
+        if (GlobalUIController.Coordinated && coordinatedPlayer == null &&
+            PersistentPlayer.Instance != null &&
+            PersistentPlayer.Instance.TryGetComponent(out coordinatedPlayer))
+            coordinatedPlayer.InteractKeyPressed += OnCoordinatedInteract;
+
         if (currentPlayer == null || currentState == null)
         {
             HidePrompt();
@@ -115,7 +121,14 @@ public class NPCManager : MonoBehaviour
         if (!promptOpen && !InteractableObjectManager.promptOpen && !GlobalUIController.Instance.CheckIfOtherUIOpen())
             ShowPrompt();
 
-        if (promptOpen && Input.GetKeyDown(interactKey))
+        if (!GlobalUIController.Coordinated && promptOpen && Input.GetKeyDown(interactKey))
+            Interact();
+    }
+
+    private void OnCoordinatedInteract()
+    {
+        if (promptOpen && currentPlayer != null && currentState != null &&
+            GlobalUIController.Coordinated && !GlobalUIController.Instance.HasScreens)
             Interact();
     }
 
@@ -306,6 +319,9 @@ public class NPCManager : MonoBehaviour
 
     private void OnDisable()
     {
+        if (coordinatedPlayer != null)
+            coordinatedPlayer.InteractKeyPressed -= OnCoordinatedInteract;
+        coordinatedPlayer = null;
         playerColliders.Clear();
         currentPlayer = null;
 

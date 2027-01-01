@@ -62,6 +62,13 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalUIController.Coordinated)
+        {
+            if (isOpen)
+                DisableSceneObjects();
+            return;
+        }
+
         GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
         if (playerObject != null)
@@ -181,7 +188,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         isOpen = true;
 
-        if (!inStartMenu)
+        if (!inStartMenu && !GlobalUIController.Coordinated)
         {
             GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
@@ -205,6 +212,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
 
         if (settingsInstance != null)
             settingsInstance.SetActive(true);
+
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Open(this, HandleCoordinatedBack, !inStartMenu, true, settingsInstance);
 
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(null);
@@ -239,6 +249,9 @@ public class SettingsPrefabSpawner : MonoBehaviour
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(null);
 
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
+
         if (settingsInstance != null)
         {
             // Disable immediately so the two menus cannot both
@@ -257,7 +270,7 @@ public class SettingsPrefabSpawner : MonoBehaviour
         isOpen = false;
         closedFrame = Time.frameCount;
 
-        if (!inStartMenu)
+        if (!inStartMenu && !GlobalUIController.Coordinated)
         {
             GameObject playerObject = PersistentPlayer.Instance.gameObject;
 
@@ -278,6 +291,54 @@ public class SettingsPrefabSpawner : MonoBehaviour
             startMenuManager.SetSettingsInputBlocked(false);
 
         EnableSceneObjects();
+    }
+
+    private void HandleCoordinatedBack()
+    {
+        if (settingsNavigator != null)
+        {
+            if (settingsNavigator.GameConfirmationBlocksInput)
+            {
+                settingsNavigator.CancelGameConfirmation();
+                return;
+            }
+
+            if (settingsNavigator.IsListeningForControllerBinding ||
+                settingsNavigator.ControllerBindingHandledThisFrame)
+                return;
+
+            if (!closeWithEscape && Input.GetKeyDown(KeyCode.Escape) &&
+                !SettingsControllerBindingManager.WasPressed(SettingsKeybindAction.Menu) &&
+                (Gamepad.current == null || !Gamepad.current.buttonEast.wasPressedThisFrame))
+            {
+                settingsNavigator.ReturnFromControllerBindings();
+                return;
+            }
+
+            if (settingsNavigator.IsListeningForBinding)
+            {
+                if (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)
+                    settingsNavigator.CancelKeybindListen();
+                return;
+            }
+
+            if (settingsNavigator.IsAdjustingSlider)
+            {
+                settingsNavigator.StopSliderAdjustMode();
+                return;
+            }
+
+            if (settingsNavigator.ReturnFromControllerBindings())
+                return;
+        }
+
+        CloseSettings();
+    }
+
+    private void OnDestroy()
+    {
+        if (GlobalUIController.Coordinated)
+            GlobalUIController.Instance.Close(this);
     }
 
     public void ToggleSettings()

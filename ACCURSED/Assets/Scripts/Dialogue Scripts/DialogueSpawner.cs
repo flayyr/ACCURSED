@@ -256,7 +256,8 @@ public class DialogueSpawner : MonoBehaviour
 
     private void freezePlayer()
     {
-        if (PersistentPlayer.playerDataInstance != null)
+        // Coordinated scenes let the screen owner manage control; retain this behavior for the old template.
+        if (!GlobalUIController.Coordinated && PersistentPlayer.playerDataInstance != null)
         {
             PersistentPlayer.playerDataInstance.SetControlEnabled(false);
         }
@@ -374,7 +375,8 @@ public class DialogueSpawner : MonoBehaviour
 
         if (!textBoxPrefab.activeInHierarchy && !sideBarPrefab.activeInHierarchy)
         {
-            if (Input.GetKeyDown(KeyCode.F))
+            // The coordinator dispatches Interact in the new template; legacy scenes still use F.
+            if (GlobalUIController.Coordinated || Input.GetKeyDown(KeyCode.F))
             {
                 //Debug.Log("happening");
                 spawnText();

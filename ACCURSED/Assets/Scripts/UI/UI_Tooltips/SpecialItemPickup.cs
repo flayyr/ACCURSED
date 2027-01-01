@@ -9,8 +9,11 @@ public class SpecialItemPickup : ItemPickup
 
     public Queue<ItemPickupSO> itemPickupQueue;
     bool addedNewObjectThisUpdate = false;
+    private int addedFrame = -1;
 
     private ItemPickupSO specialItem;
+    public bool HasItem => specialItem != null;
+    private PlayerControllerNew playerController;
     void Awake()
     {
 
@@ -18,7 +21,12 @@ public class SpecialItemPickup : ItemPickup
 
     public void Update()
     {
-        if (specialItem != null && Input.GetKeyDown(KeyCode.E) && !addedNewObjectThisUpdate)
+        if (GlobalUIController.Coordinated && playerController == null &&
+            PersistentPlayer.Instance != null &&
+            PersistentPlayer.Instance.TryGetComponent(out playerController))
+            playerController.InteractKeyPressed += OnInteractPressed;
+
+        if (!GlobalUIController.Coordinated && specialItem != null && Input.GetKeyDown(KeyCode.E) && !addedNewObjectThisUpdate)
         {
             ConfirmItem();
         }
@@ -30,6 +38,19 @@ public class SpecialItemPickup : ItemPickup
         }
     }
 
+    private void OnInteractPressed()
+    {
+        if (GlobalUIController.Coordinated && specialItem != null && Time.frameCount != addedFrame)
+            ConfirmItem();
+    }
+
+    private void OnDisable()
+    {
+        if (playerController != null)
+            playerController.InteractKeyPressed -= OnInteractPressed;
+        playerController = null;
+    }
+
     public override void AddItem(ItemPickupSO item)
     {
         GetComponent<ToolTipManager>().Prompt("OK");
@@ -39,12 +60,14 @@ public class SpecialItemPickup : ItemPickup
         NormalItemPickupUI normalItemShowcaseProperties = itemShowcase.GetComponent<NormalItemPickupUI>(); // this line might be useless but keeping here for security
         
         addedNewObjectThisUpdate = true;
+        addedFrame = Time.frameCount;
         
         itemShowcase.GetComponent<SpecialItemPickupUI>().Initialize(item);
 
         // assign to item
         specialItem = item;
         specialItem.itemShowcaseUIObj = itemShowcase;
+        GetComponent<ToolTipManager>().BeginPickupConfirmation();
     }
 
     public override void ConfirmItem()
@@ -53,6 +76,7 @@ public class SpecialItemPickup : ItemPickup
         
         Destroy(specialItem.itemShowcaseUIObj);
         specialItem = null;
+        GetComponent<ToolTipManager>().EndPickupConfirmationIfEmpty();
 
     }
 }

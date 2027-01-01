@@ -71,6 +71,17 @@ public class CombatHUD : MonoBehaviour
     }
 
     private void Update() {
+        if (IsBlockedByUI())
+        {
+            if (currFade != null)
+                StopCoroutine(currFade);
+            currFade = null;
+            showing = false;
+            currentShowingTime = 0f;
+            canvasGroup.alpha = 0f;
+            return;
+        }
+
         if (showing && pData.pursuingEnemyCount <= 0) {
             currentShowingTime += Time.deltaTime;
             if (currentShowingTime > idleTimeBeforeFade) {
@@ -90,6 +101,16 @@ public class CombatHUD : MonoBehaviour
     public void Show()
     {
         currentShowingTime = 0;
+        if (IsBlockedByUI())
+        {
+            if (currFade != null)
+                StopCoroutine(currFade);
+            currFade = null;
+            showing = false;
+            canvasGroup.alpha = 0f;
+            return;
+        }
+
         if(showing)
             return;
 
@@ -98,6 +119,11 @@ public class CombatHUD : MonoBehaviour
         if (currFade != null)
             StopCoroutine(currFade);
         currFade = StartCoroutine(Fade(0, 1, fadeInTime));
+    }
+
+    private static bool IsBlockedByUI()
+    {
+        return GlobalUIController.Coordinated && GlobalUIController.Instance.HasScreens;
     }
 
     IEnumerator Fade(float from, float to, float fadeTime)
