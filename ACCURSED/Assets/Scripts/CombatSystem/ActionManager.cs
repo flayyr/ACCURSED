@@ -6,6 +6,8 @@ using static UnityEngine.Rendering.DebugUI;
 
 public class ActionManager : MonoBehaviour
 {
+    public Action OnEndAction;
+
     protected ActionQueuer actionQueuer;
     protected CharacterData cData;
     protected CharacterMovementNew cMove;
@@ -16,7 +18,7 @@ public class ActionManager : MonoBehaviour
     protected float stunCancelTimer = 0;
 
     [Header("Attack Refs")]
-    [SerializeField] protected Transform attackRotator;
+    //[SerializeField] protected Transform attackRotator;
     [SerializeField] protected LayerMask targetHurtboxLayer;
     [Header("Stunning")]
     [SerializeField] protected float afterStunGetUpDuration;
@@ -96,7 +98,7 @@ public class ActionManager : MonoBehaviour
             }
         }
         cData.characterRef.hitBox.SetAttackData(cData, cData.currentAction.actionSO);
-        attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
+        //attackRotator.up = -cData.facingDirection; //updates the orientation of the hitbox. might want to change how this works in the future.
 
         SetUpWinding();
         
@@ -115,6 +117,8 @@ public class ActionManager : MonoBehaviour
         cData.currentAction.onFinish?.Invoke();
 
         cData.actionState = ActionState.Idle;
+
+        OnEndAction?.Invoke();
 
         GetNextAction(cData.currentAction.actionSO);
     }
@@ -196,6 +200,8 @@ public class ActionManager : MonoBehaviour
 
     public void InterruptCurrentAction() {
         actionQueuer.ClearActions();
+        OnEndAction?.Invoke();
+
         cData.characterRef.hitBox.gameObject.SetActive(false);
 
         windTimer = 0;

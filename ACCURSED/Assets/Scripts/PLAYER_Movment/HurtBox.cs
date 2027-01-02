@@ -59,35 +59,31 @@ public class HurtBox : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision) {
         if (!invincible) {
-            HitBox hitBox = null;
-            if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer && !personalHitBoxes.Contains(collision.gameObject)) {
-                hitBox = collision.gameObject.GetComponent<HitBox>();
+            HitBox hitBox = collision.gameObject.GetComponentInParent<HitBox>();
+            if (hitBox == null) return;
+
+            if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer) {
                 if(hitBox.GetAttackData().continuousAttack)
                     HurtByHitbox(hitBox);
             }
 
-            if ((hitBox != null || collision.gameObject.TryGetComponent<HitBox>(out hitBox))
-                && !personalHitBoxes.Contains(collision.gameObject)) {
-                if (hitBox.GetAttackData().continuousAttack)
-                    ReceiveBuff(hitBox);
-            }
+            if (hitBox.GetAttackData().continuousAttack)
+                ReceiveBuff(hitBox);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        HitBox hitBox = null;
-        if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer && !personalHitBoxes.Contains(collision.gameObject))
+        HitBox hitBox = collision.gameObject.GetComponentInParent<HitBox>();
+
+        if(hitBox == null) return;
+
+        if ((lm_hitbox & 1 << collision.gameObject.layer) == 1 << collision.gameObject.layer)
         {
-            hitBox = collision.gameObject.GetComponent<HitBox>();
             HurtByHitbox(hitBox);
         }
 
-        if ((hitBox!=null || collision.gameObject.TryGetComponent<HitBox>(out hitBox))
-            && !personalHitBoxes.Contains(collision.gameObject)) {
-            //hitBox = collision.gameObject.GetComponent<HitBox>();
-            ReceiveBuff(hitBox);
-        }
+        ReceiveBuff(hitBox);
     }
 
     protected virtual void HurtByHitbox(HitBox hitBox) {
